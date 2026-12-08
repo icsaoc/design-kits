@@ -95,7 +95,14 @@ def disk_counts(kit_dir):
 
 def parse_readme(root):
     text = read(os.path.join(root, "README.md"))
-    badges = {k: int(v) for k, v in re.findall(r"badge/([a-z_]+)-(\d+)-", text)}
+    # Totals live in the Overview sentence, e.g. "**16 kits**, **150 component specs**".
+    labels = {"kits": "kits", "component_specs": "component specs", "preview_pages": "preview pages",
+              "ui_kit_pages": "UI kit pages", "svg_icons": "SVG icons"}
+    badges = {}
+    for key, label in labels.items():
+        m = re.search(r"\*\*([\d,]+) " + re.escape(label) + r"\*\*", text)
+        if m:
+            badges[key] = int(m.group(1).replace(",", ""))
     rows = {}
     for m in re.finditer(r"^\| \[([^\]]+)\]\([^)]+/\) \|[^|]*\| (\d+) \| (\d+) \| (\d+) \| (.*) \|$", text, re.M):
         kit, comps, prevs, icons, pages_cell = m.groups()
@@ -131,9 +138,9 @@ def check_readme(root, kits, counts):
     for badge, have in totals.items():
         want = badges.get(badge)
         if want is None:
-            report("FAIL", "README", f"badge '{badge}' not found")
+            report("FAIL", "README", f"total '{badge}' not found in Overview")
         elif want != have:
-            report("FAIL", "README", f"badge {badge} = {want}, disk = {have}")
+            report("FAIL", "README", f"total {badge} = {want}, disk = {have}")
 
 
 # ---------------------------------------------------------------- per kit

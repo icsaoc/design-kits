@@ -1,13 +1,35 @@
+<!-- XAOC README Kit v1.2.1 -->
+<h1 align="center">Design Kits</h1>
+<p align="center">Sixteen reconstructed design systems: tokens, component specs, isolated previews and full UI kits.</p>
+<p align="center">
+  <a href="LICENSE"><img src=".github/readme/badges/license.svg" height="20" alt="License: MIT" /></a>
+  <a href="https://github.com/icsaoc/design-kits/releases/tag/v1.0.0"><img src=".github/readme/badges/version.svg" height="20" alt="Version: v1.0.0" /></a>
+  <img src=".github/readme/badges/type.svg" height="20" alt="Type: Design Systems" />
+</p>
+<p align="center">
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#kit-index">Kit index</a> ·
+  <a href="NOTICE.md">NOTICE</a>
+</p>
+
 <div align="center">
 
-# Design Kits
+<sub>These are independent reconstructions built for reference and prototyping. They are **not** affiliated with, endorsed by, or official releases from the brands they are named after, and all product names, logos and brands remain the property of their respective owners. See [NOTICE](NOTICE.md).</sub>
 
-**Sixteen reconstructed design systems — tokens, component specs, isolated previews and full UI kits.**
+</div>
+
+<p align="center">
+  <img src=".github/readme/xaoc-divider.svg" width="400" alt="" />
+</p>
+
+## Overview
 
 Every kit is a self-contained folder of static files. No build step, no dependencies, no package manager:
 open an HTML file in a browser and it renders exactly as shipped.
 
-</div>
+The collection holds **16 kits**, **150 component specs**, **188 preview pages**, **34 UI kit pages** and
+**1,933 SVG icons**.
 
 <table>
 <tr>
@@ -32,23 +54,7 @@ open an HTML file in a browser and it renders exactly as shipped.
 </tr>
 </table>
 
-<div align="center">
-
-[![Kits](https://img.shields.io/badge/kits-16-1664ff?style=for-the-badge)](#kit-index)
-[![Components](https://img.shields.io/badge/component_specs-150-4B3FE3?style=for-the-badge)](#anatomy-of-a-kit)
-[![Previews](https://img.shields.io/badge/preview_pages-188-c96442?style=for-the-badge)](#anatomy-of-a-kit)
-[![UI kits](https://img.shields.io/badge/ui_kit_pages-34-E91E63?style=for-the-badge)](#gallery)
-[![Icons](https://img.shields.io/badge/svg_icons-1933-32F08C?style=for-the-badge)](#anatomy-of-a-kit)
-
-[**Gallery**](#gallery) · [**Quick start**](#quick-start) · [**Kit index**](#kit-index) · [**Anatomy of a kit**](#anatomy-of-a-kit) · [**Using a kit**](#using-a-kit) · [**Tooling**](#tooling) · [**NOTICE**](NOTICE.md)
-
-<sub>These are independent reconstructions built for reference and prototyping. They are **not** affiliated with, endorsed by, or official releases from the brands they are named after, and all product names, logos and brands remain the property of their respective owners. See [NOTICE](NOTICE.md).</sub>
-
-</div>
-
----
-
-## Gallery
+### Gallery
 
 Each thumbnail is a real screenshot of that kit's flagship UI kit page, captured at 1440×900.
 
@@ -215,9 +221,7 @@ Editorial dashboard with a real day/night mood shift. Analytics that still feel 
 </tr>
 </table>
 
----
-
-## Quick start
+## Quick Start
 
 ### The 20-second version
 
@@ -277,9 +281,55 @@ Then open <http://localhost:8899/Claude/ui_kits/website/index.html> — or any o
 Opening the HTML files directly over `file://` works for most kits too; a static server only matters where
 a page fetches JSON alongside it.
 
----
+## Usage
 
-## Kit index
+**Pick by product shape, not by brand.** Dashboard → 21th, Barbie, Doubao, GoldenTime, Google, Minimalist,
+MotionFit, Nerv, TRAE, TRAEWork, Vercel, VibeCamp. Chat or reading → Claude. Retail or marketing → Apple.
+Mobile feed → TikTok. B2B console → Volcengine.
+
+**Copy from `preview/`, not from `ui_kits/`.** The preview pages are the component contract: minimal,
+isolated and safe to lift. The UI kits are showrooms — they compose components into a scene and take
+layout liberties that do not belong in production markup.
+
+**Wire the tokens first.** Link `colors_and_type.css` (plus `components.css` where the kit ships one)
+before any component markup, so the copied HTML resolves its variables.
+
+```html
+<link rel="stylesheet" href="Claude/colors_and_type.css">
+<link rel="stylesheet" href="Claude/components.css">
+```
+
+**Generating UI with an agent?** Point it at `SKILL.md` rather than `README.md`. It states the same system
+as constraints — token names, allowed combinations, and what not to invent.
+
+## Project Structure
+
+Every kit follows the same layout. Entries marked optional are present in most kits but not all.
+
+```text
+Kit/
+├── README.md                 human documentation: intent, palette, typography, usage
+├── SKILL.md                  the same system as a contract for coding agents
+├── colors_and_type.css       design tokens — color, typography, spacing, radius
+├── css.json                  the token contract, machine-readable
+├── components.css            component styles                       (optional)
+├── components/
+│   ├── index.json            component catalogue
+│   └── <component>.json      one spec per component
+├── preview/
+│   └── component-<name>.html isolated, copy-ready markup per component
+├── ui_kits/
+│   └── <page>/index.html     full-page showcases
+├── assets/icons/*.svg        icon set
+└── library-consumption.json  routing hints for consumers            (optional)
+```
+
+The two source-of-truth files are `colors_and_type.css` and `css.json` — the same tokens expressed for
+humans and for tools respectively. Everything else builds on them.
+
+## Documentation
+
+### Kit index
 
 | Kit | Character | Components | Previews | Icons | UI kit pages |
 |---|---|--:|--:|--:|---|
@@ -315,59 +365,7 @@ a page fetches JSON alongside it.
 
 </details>
 
----
-
-## Anatomy of a kit
-
-Every kit follows the same layout. Entries marked optional are present in most kits but not all.
-
-```text
-Kit/
-├── README.md                 human documentation: intent, palette, typography, usage
-├── SKILL.md                  the same system as a contract for coding agents
-├── colors_and_type.css       design tokens — color, typography, spacing, radius
-├── css.json                  the token contract, machine-readable
-├── components.css            component styles                       (optional)
-├── components/
-│   ├── index.json            component catalogue
-│   └── <component>.json      one spec per component
-├── preview/
-│   └── component-<name>.html isolated, copy-ready markup per component
-├── ui_kits/
-│   └── <page>/index.html     full-page showcases
-├── assets/icons/*.svg        icon set
-└── library-consumption.json  routing hints for consumers            (optional)
-```
-
-The two source-of-truth files are `colors_and_type.css` and `css.json` — the same tokens expressed for
-humans and for tools respectively. Everything else builds on them.
-
----
-
-## Using a kit
-
-**Pick by product shape, not by brand.** Dashboard → 21th, Barbie, Doubao, GoldenTime, Google, Minimalist,
-MotionFit, Nerv, TRAE, TRAEWork, Vercel, VibeCamp. Chat or reading → Claude. Retail or marketing → Apple.
-Mobile feed → TikTok. B2B console → Volcengine.
-
-**Copy from `preview/`, not from `ui_kits/`.** The preview pages are the component contract: minimal,
-isolated and safe to lift. The UI kits are showrooms — they compose components into a scene and take
-layout liberties that do not belong in production markup.
-
-**Wire the tokens first.** Link `colors_and_type.css` (plus `components.css` where the kit ships one)
-before any component markup, so the copied HTML resolves its variables.
-
-```html
-<link rel="stylesheet" href="Claude/colors_and_type.css">
-<link rel="stylesheet" href="Claude/components.css">
-```
-
-**Generating UI with an agent?** Point it at `SKILL.md` rather than `README.md`. It states the same system
-as constraints — token names, allowed combinations, and what not to invent.
-
----
-
-## Trademarks and license
+## License
 
 Every kit here is an independent reconstruction. None is affiliated with, endorsed by, or an official
 release from the company whose name the folder carries. Product names and logos are trademarks of their
@@ -379,8 +377,6 @@ released under the [MIT License](LICENSE). Trademarks, brand-mark SVGs and fonts
 **[NOTICE.md](NOTICE.md) is the canonical statement**: what this repository is and is not, exactly which
 assets fall outside the MIT license, and how to request a removal. If you represent a rights holder,
 start there — removal requests go through [issues](../../issues).
-
----
 
 ## Tooling
 
@@ -401,9 +397,21 @@ The script drives a headless Chromium-based browser (Edge or Chrome), captures e
 1440×900, and writes 720×450 PNGs into `.github/screenshots/`. It needs Python with Pillow for the resize
 step; set `BROWSER_BIN` if your browser is not in a standard location.
 
----
-
 ## Notes
 
-- Counts in the badges and the kit index are as of `v1.0.0`.
+- Counts in this README describe the current `main` branch.
 - `__MACOSX/`, `.DS_Store` and editor cruft are ignored via [.gitignore](.gitignore).
+
+<p align="center">
+  <img src=".github/readme/xaoc-divider.svg" width="400" alt="" />
+</p>
+
+<p align="center">
+  <strong>XAOC</strong><br />
+  <a href="https://xaoc.bio/">xaoc.bio</a> ·
+  <a href="https://x.com/icsaoc">X</a>
+</p>
+
+<p align="center">
+  <img src=".github/readme/kaelis-signature-v1.png" width="48" height="48" alt="KAELIS pixel signature" />
+</p>
