@@ -5,8 +5,7 @@
 /* ============================================================
    Token model
    1) Primitives — 7 key color cards as 10-step scales (50→900).
-      These are the single source of truth (mirrored in the linshi
-      preview tool). The flagged "standard" step per group:
+      These are the single source of truth. The flagged "standard" step per group:
         brand-500 · text-800 · bg-100 · icon-700 · border-300 · success-500 · error-500
    2) Semantic tokens — reference the primitives above (no raw hex
       duplicates). These are the API consumed by preview / ui_kits /

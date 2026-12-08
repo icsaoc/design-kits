@@ -1,1 +1,198 @@
-{"id":"card","slug":"card","name":"Card","category":"container","description":"Cards frame dashboard content into readable editorial modules, supporting metrics, stories, approvals, filters, and activity summaries without breaking the calm premium tone of the system.","summary":"Use cards as the default content surface for grouped information. They should feel soft and intentional, with restrained borders, rounded corners, and enough spacing to let charts, numbers, and prose breathe.","anatomy":["surface","header","eyebrow","title","supporting text","body","footer","action area"],"variants":[{"name":"standard","useCase":"Most dashboard modules such as KPI summaries, notes, and review queues."},{"name":"highlighted","useCase":"Priority insights, featured reports, or selected account plans."},{"name":"interactive","useCase":"Clickable cards used for navigation, drill-down, or selection."}],"states":["default","hover","selected","focus-within","disabled"],"contentGuidelines":["Use a clear title and one supporting sentence before introducing complex data.","Keep KPI cards focused on one primary number and one explanatory detail.","Avoid stacking more than two competing actions inside the same card footer."],"cssVars":{"surface":"--card","text":"--card-foreground","subtleText":"--muted-foreground","highlightSurface":"--accent","highlightText":"--accent-foreground","neutralFill":"--muted","border":"--border","focusRing":"--ring","radius":"--radius","fontFamily":"--font-sans","shadowRest":"--shadow-xs","shadowHover":"--shadow-sm","spacingUnit":"--spacing"},"layoutGuidelines":{"padding":"Use multiple spacing units to preserve an airy editorial rhythm.","headerStructure":"Place the title before actions whenever the card communicates analysis or progress.","density":"Favor medium density; dense packing undermines the premium dashboard character."},"accessibility":{"landmarks":"Do not assign landmark roles unless the card meaningfully groups a region or contains actionable controls.","interactiveVariant":"When the whole card is clickable, preserve a visible focus state and a clear action label.","readingOrder":"Titles, values, annotations, and actions should follow a logical top-to-bottom sequence."},"compositionNotes":["Cards pair naturally with buttons, inputs, tables, and chart panels because they share the same surface, border, and radius language.","Highlighted cards should use accent sparingly so they stand out without turning the dashboard into a patchwork of saturated panels.","Shadow remains intentionally subtle; hierarchy should come from spacing, typography, and layout before elevation."]}
+{
+  "schemaVersion": 2,
+  "slug": "card",
+  "name": "Card",
+  "category": "container",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".card:focus-visible",
+      ".card.selected",
+      ".card.disabled",
+      ".eyebrow",
+      ".meta",
+      ".foot",
+      ".selected .eyebrow",
+      ".selected .meta",
+      ".selected .foot",
+      ".title",
+      ".metric"
+    ],
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover",
+      "selected"
+    ],
+    "evidence": {
+      "disabled": [
+        ".card.disabled"
+      ],
+      "focus-visible": [
+        ".card:focus-visible"
+      ],
+      "hover": [
+        ".card:hover"
+      ],
+      "selected": [
+        ".card.selected",
+        ".selected .eyebrow",
+        ".selected .meta",
+        ".selected .foot"
+      ]
+    }
+  },
+  "representativeVariants": [],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".meta",
+      ".foot",
+      ".title",
+      ".metric"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "[gen:copy-markup] Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "[gen:rendering-contract] Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover, selected. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "[gen:derived-from-preview] Original design evidence was not available; this contract is derived from the preview.",
+    "[gen:no-markers] Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--muted-foreground",
+    "--radius",
+    "--ring",
+    "--shadow-sm",
+    "--shadow-xs",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "card",
+        "disabled",
+        "eyebrow",
+        "foot",
+        "meta",
+        "metric",
+        "selected",
+        "title"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "surface",
+        "header",
+        "eyebrow",
+        "title",
+        "supporting text",
+        "body",
+        "footer",
+        "action area"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "id": "card",
+    "description": "Cards frame dashboard content into readable editorial modules, supporting metrics, stories, approvals, filters, and activity summaries without breaking the calm premium tone of the system.",
+    "summary": "Use cards as the default content surface for grouped information. They should feel soft and intentional, with restrained borders, rounded corners, and enough spacing to let charts, numbers, and prose breathe.",
+    "variants": [
+      {
+        "name": "standard",
+        "useCase": "Most dashboard modules such as KPI summaries, notes, and review queues."
+      },
+      {
+        "name": "highlighted",
+        "useCase": "Priority insights, featured reports, or selected account plans."
+      },
+      {
+        "name": "interactive",
+        "useCase": "Clickable cards used for navigation, drill-down, or selection."
+      }
+    ],
+    "states": [
+      "default",
+      "hover",
+      "selected",
+      "focus-within",
+      "disabled"
+    ],
+    "contentGuidelines": [
+      "Use a clear title and one supporting sentence before introducing complex data.",
+      "Keep KPI cards focused on one primary number and one explanatory detail.",
+      "Avoid stacking more than two competing actions inside the same card footer."
+    ],
+    "cssVars": {
+      "surface": "--card",
+      "text": "--card-foreground",
+      "subtleText": "--muted-foreground",
+      "highlightSurface": "--accent",
+      "highlightText": "--accent-foreground",
+      "neutralFill": "--muted",
+      "border": "--border",
+      "focusRing": "--ring",
+      "radius": "--radius",
+      "fontFamily": "--font-sans",
+      "shadowRest": "--shadow-xs",
+      "shadowHover": "--shadow-sm",
+      "spacingUnit": "--spacing"
+    },
+    "layoutGuidelines": {
+      "padding": "Use multiple spacing units to preserve an airy editorial rhythm.",
+      "headerStructure": "Place the title before actions whenever the card communicates analysis or progress.",
+      "density": "Favor medium density; dense packing undermines the premium dashboard character."
+    },
+    "accessibility": {
+      "landmarks": "Do not assign landmark roles unless the card meaningfully groups a region or contains actionable controls.",
+      "interactiveVariant": "When the whole card is clickable, preserve a visible focus state and a clear action label.",
+      "readingOrder": "Titles, values, annotations, and actions should follow a logical top-to-bottom sequence."
+    },
+    "compositionNotes": [
+      "Cards pair naturally with buttons, inputs, tables, and chart panels because they share the same surface, border, and radius language.",
+      "Highlighted cards should use accent sparingly so they stand out without turning the dashboard into a patchwork of saturated panels.",
+      "Shadow remains intentionally subtle; hierarchy should come from spacing, typography, and layout before elevation."
+    ]
+  }
+}

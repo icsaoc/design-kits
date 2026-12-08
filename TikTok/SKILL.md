@@ -35,7 +35,7 @@ Whenever this design theme/skill is used, **default to mobile output**: unless t
 | Previews | `preview/component-*.html` | One rendered HTML preview per component. |
 | App UI kit | `ui_kits/app/index.html` | Full click-through app reference for layout, density, and content tone. |
 
-> **How UI kit and components consume the foundation:** every preview and the app kit link `colors_and_type.css` for color/type and pull glyphs from `/icons`. When you reuse or extend them, keep that wiring — change a brand color by editing the token in `colors_and_type.css` (the visual token editor in `linshi/` writes back to this file), and swap an icon by referencing a different file in `/icons`.
+> **How UI kit and components consume the foundation:** every preview and the app kit link `colors_and_type.css` for color/type and pull glyphs from `/icons`. When you reuse or extend them, keep that wiring — change a brand color by editing the token in `colors_and_type.css`, and swap an icon by referencing a different file in `/icons`.
 
 ## Use by scene
 
@@ -65,7 +65,7 @@ Six documented components, each backed by a JSON spec and an HTML preview, all b
 | Web Video Card | `components/video-card.json` | `preview/component-video-card.html` | `circle-play`, `heart` |
 | Editorial Mag Cover | `components/editorial-cover.json` | `preview/component-editorial-cover.html` | minimal / none |
 
-To reuse: copy the preview markup, keep `<link rel="stylesheet" href=".../colors_and_type.css">`, inline icons from `/icons` (or load equivalents), and preserve the documented sizing/rhythm. The signature publish button (white fill, black `+`, red-cyan ±3px offset) and text-only top tabs must not be replaced with gradients.
+To reuse: copy the preview markup, keep `<link rel="stylesheet" href="../colors_and_type.css">`, inline icons from `/icons` (or load equivalents), and preserve the documented sizing/rhythm. The signature publish button (white fill, black `+`, red-cyan ±3px offset) and text-only top tabs must not be replaced with gradients.
 
 ## Essentials at a glance
 

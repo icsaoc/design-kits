@@ -1,1 +1,277 @@
-{"id":"chart-panel","slug":"chart-panel","name":"Chart Panel","category":"data-visualization","description":"Chart panels combine visualized data, contextual framing, and action controls into a premium analytical module suited to reporting dashboards, executive reviews, and performance storytelling.","summary":"Use the chart panel when a graph needs supporting context such as a title, period filter, comparison metric, legend, or takeaway note. The panel should feel like a composed editorial spread rather than a raw chart embed.","anatomy":["panel surface","eyebrow","title","headline metric","supporting note","action area","chart frame","legend","footer annotation"],"variants":[{"name":"trend","useCase":"Line or area charts showing movement over time."},{"name":"comparison","useCase":"Bar or grouped charts comparing categories, regions, or segments."},{"name":"distribution","useCase":"Stacked or segmented visuals that summarize composition or mix."}],"states":["rest","hovered data point","loading","filtered","empty"],"contentGuidelines":["Write titles as decision-supporting statements, not chart-type labels.","Use the supporting note to explain why the pattern matters or what changed.","Legends should use concise series names that are easy to distinguish both visually and verbally."],"cssVars":{"surface":"--card","text":"--card-foreground","subtleText":"--muted-foreground","subtleFill":"--muted","accentSurface":"--accent","accentText":"--accent-foreground","border":"--border","focusRing":"--ring","radius":"--radius","fontFamily":"--font-sans","shadow":"--shadow-sm","spacingUnit":"--spacing","series1":"--chart-1","series2":"--chart-2","series3":"--chart-3","series4":"--chart-4","series5":"--chart-5"},"dataVisualizationNotes":["Use the chart token sequence consistently across dashboards so users build memory for recurring series.","Headline metrics should not duplicate the axis story; they should interpret the most important movement or current value.","If a panel contains filters, keep them visually secondary to the chart title and metric."],"accessibility":{"summaryText":"Provide a concise textual takeaway for users who cannot rely on the chart alone.","colorUse":"Do not depend exclusively on series color to distinguish lines or bars; labels and patterns may be required.","focus":"Interactive legends and filters must retain visible focus using the ring token."},"compositionNotes":["Chart panels should sit comfortably beside cards and tables because they share the same surface and border structure.","Warm chart tokens allow analytical views to feel premium, but the order of the five series should remain consistent across the product.","Editorial spacing is especially important around legends and notes so the panel never feels cramped or overly technical."]}
+{
+  "schemaVersion": 2,
+  "slug": "chart-panel",
+  "name": "Chart Panel",
+  "category": "data-visualization",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "c modifier",
+      "root": "c",
+      "values": [
+        "k",
+        "n",
+        "a"
+      ],
+      "evidence": "Classes rendered together with .c in preview/component-chart-panel.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-chart-panel.html",
+    "representativeSelectors": [
+      ".p",
+      ".p:hover",
+      ".z",
+      ".m",
+      ".g",
+      ".e",
+      ".s",
+      ".t",
+      ".v",
+      ".x",
+      ".x:hover",
+      ".c",
+      ".k",
+      ".k i",
+      ".k i:hover",
+      ".h1",
+      ".h2",
+      ".h3",
+      ".h4",
+      ".h5",
+      ".n",
+      ".a",
+      ".b",
+      ".b i",
+      ".s1",
+      ".s2",
+      ".s3",
+      ".g b",
+      ".g .c2",
+      ".g .c5"
+    ],
+    "cssRuleCount": 31
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".z"
+      ],
+      "hover": [
+        ".p:hover",
+        ".x:hover",
+        ".k i:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".c.k",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".c.n",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".c.a",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-chart-panel.html",
+    "selectors": [
+      ".p",
+      ".m",
+      ".g",
+      ".e",
+      ".s",
+      ".t",
+      ".v",
+      ".x",
+      ".c",
+      ".h1",
+      ".h2",
+      ".h3",
+      ".h4",
+      ".h5",
+      ".b",
+      ".b i",
+      ".s1",
+      ".s2",
+      ".s3",
+      ".g b",
+      ".g .c2",
+      ".g .c5"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "[gen:copy-markup] Copy component markup from preview/component-chart-panel.html; keep page/demo-only styles outside shared component CSS.",
+    "[gen:rendering-contract] Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .c are .k, .n, .a. A modifier outside this list needs its own evidence in the preview (rendered with .c and styled in CSS) before it is used.",
+    "Preview scaffold classes (.d, .l, .r) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "[gen:derived-from-preview] Original design evidence was not available; this contract is derived from the preview.",
+    "[gen:no-markers] Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--chart-1",
+    "--chart-2",
+    "--chart-5",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--shadow-sm",
+    "--shadow-xs"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chart-panel.html",
+      "classes": [
+        "a",
+        "b",
+        "c",
+        "c2",
+        "c5",
+        "e",
+        "g",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "k",
+        "m",
+        "n",
+        "p",
+        "s",
+        "s1",
+        "s2",
+        "s3",
+        "t",
+        "v",
+        "x",
+        "z"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-chart-panel.html",
+    "source": "preview/component-chart-panel.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chart-panel"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "panel surface",
+        "eyebrow",
+        "title",
+        "headline metric",
+        "supporting note",
+        "action area",
+        "chart frame",
+        "legend",
+        "footer annotation"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "id": "chart-panel",
+    "description": "Chart panels combine visualized data, contextual framing, and action controls into a premium analytical module suited to reporting dashboards, executive reviews, and performance storytelling.",
+    "summary": "Use the chart panel when a graph needs supporting context such as a title, period filter, comparison metric, legend, or takeaway note. The panel should feel like a composed editorial spread rather than a raw chart embed.",
+    "variants": [
+      {
+        "name": "trend",
+        "useCase": "Line or area charts showing movement over time."
+      },
+      {
+        "name": "comparison",
+        "useCase": "Bar or grouped charts comparing categories, regions, or segments."
+      },
+      {
+        "name": "distribution",
+        "useCase": "Stacked or segmented visuals that summarize composition or mix."
+      }
+    ],
+    "states": [
+      "rest",
+      "hovered data point",
+      "loading",
+      "filtered",
+      "empty"
+    ],
+    "contentGuidelines": [
+      "Write titles as decision-supporting statements, not chart-type labels.",
+      "Use the supporting note to explain why the pattern matters or what changed.",
+      "Legends should use concise series names that are easy to distinguish both visually and verbally."
+    ],
+    "cssVars": {
+      "surface": "--card",
+      "text": "--card-foreground",
+      "subtleText": "--muted-foreground",
+      "subtleFill": "--muted",
+      "accentSurface": "--accent",
+      "accentText": "--accent-foreground",
+      "border": "--border",
+      "focusRing": "--ring",
+      "radius": "--radius",
+      "fontFamily": "--font-sans",
+      "shadow": "--shadow-sm",
+      "spacingUnit": "--spacing",
+      "series1": "--chart-1",
+      "series2": "--chart-2",
+      "series3": "--chart-3",
+      "series4": "--chart-4",
+      "series5": "--chart-5"
+    },
+    "dataVisualizationNotes": [
+      "Use the chart token sequence consistently across dashboards so users build memory for recurring series.",
+      "Headline metrics should not duplicate the axis story; they should interpret the most important movement or current value.",
+      "If a panel contains filters, keep them visually secondary to the chart title and metric."
+    ],
+    "accessibility": {
+      "summaryText": "Provide a concise textual takeaway for users who cannot rely on the chart alone.",
+      "colorUse": "Do not depend exclusively on series color to distinguish lines or bars; labels and patterns may be required.",
+      "focus": "Interactive legends and filters must retain visible focus using the ring token."
+    },
+    "compositionNotes": [
+      "Chart panels should sit comfortably beside cards and tables because they share the same surface and border structure.",
+      "Warm chart tokens allow analytical views to feel premium, but the order of the five series should remain consistent across the product.",
+      "Editorial spacing is especially important around legends and notes so the panel never feels cramped or overly technical."
+    ]
+  }
+}

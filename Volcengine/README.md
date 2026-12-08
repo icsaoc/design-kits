@@ -16,7 +16,7 @@ description: Design Library skill specification
 1. **禁止使用 Tailwind CSS** — 本库有完整自定义 class 体系（`.top-nav`、`.sidenav`、`.menu-item`、`.data-table` 等），不允许用 `class="text-sm px-4"` 等 Tailwind 工具类替代
 2. **禁止使用第三方图标库** — 不允许 Lucide/Heroicons/FontAwesome，本库有专属多色产品图标
 3. **组件 HTML 必须从 preview 文件直接复制** — `preview/component-{slug}.html` 是代码模板而非视觉参考，保留所有 class 命名和 DOM 结构
-4. **图标必须从片段库取** — Sidenav 图标从 `snippets/sidenav-icons.json` 按键取完整 SVG 内联
+4. **图标直接从 preview 复制** — Sidenav 图标已内联在 `preview/component-sidenav.html` 中，直接复制完整 SVG，无需另读片段库
 5. **样式通过 CSS 文件引入** — `colors_and_type.css` + `components.css`，不引入任何 CDN 框架
 
 ---
@@ -325,8 +325,6 @@ yuanli-page-generator-v2/
 |
 +-- snippets/                         # 片段库
 |   +-- nav-logo.html                 # TopNav Logo（浅色，引用 assets/logo.svg）
-|   +-- sidenav-icons.json            # Sidenav 图标片段库（53 个业务图标 SVG）
-|   +-- sidenav-icons.html            # Sidenav 图标可视化预览
 |
 +-- assets/                           # 静态资源
 |   +-- logo.svg                      # 浅色 Logo（SVG）
@@ -334,12 +332,15 @@ yuanli-page-generator-v2/
 |   |   +-- sidenav-icon/             # 侧边导航专用图标（53 个）
 |   |   +-- *.svg                     # 通用图标
 |
-+-- ui_kits/                          # 页面样板（5 个）
++-- ui_kits/                          # 页面样板（8 个）
     +-- detail-with-sidebar/index.html    # 带右侧信息模块的详情页
     +-- list-page/index.html   # 列表页
     +-- data-dashboard/index.html   # 数据看板页
     +-- detail-basic-page/index.html       # 基础详情页
     +-- config-page/index.html # 配置页
+    +-- detail-tab-page/index.html # 带标签页的详情页
+    +-- list-page-no-tabs/index.html # 无标签列表页
+    +-- app/index.html # 应用外壳示例
 ```
 
 ---

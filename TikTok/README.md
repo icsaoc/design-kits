@@ -35,7 +35,7 @@ This system can be used two ways, both built on the same foundation (`/icons` + 
 | **Web discovery** | `--background` (`#FAFAFA` / `#0B0B10`) | Web Video Card + sidebar + trending rail | `preview/component-video-card.html` |
 | **Editorial** | black-on-white / white-on-black | Editorial Mag Cover | `preview/component-editorial-cover.html` |
 
-Every preview links `colors_and_type.css` for color/type and pulls glyphs from `/icons`. To restyle the brand, edit the token in `colors_and_type.css` (the visual token editor in `linshi/` reads and writes back to this file); to change an icon, reference a different file in `/icons`.
+Every preview links `colors_and_type.css` for color/type and pulls glyphs from `/icons`. To restyle the brand, edit the token in `colors_and_type.css`; to change an icon, reference a different file in `/icons`.
 
 ## CONTENT FUNDAMENTALS
 
