@@ -1,38 +1,229 @@
 {
+  "schemaVersion": 2,
   "slug": "data-table",
   "name": "Data Table",
-  "purpose": "Structured multi-column reporting table for operators and analysts.",
-  "productContext": "analytics dashboard",
-  "uiCopySamples": [
-    "Workspace",
-    "Owner",
-    "Status",
-    "Variance"
+  "category": "component",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "chip modifier",
+      "root": "chip",
+      "values": [
+        "live"
+      ],
+      "evidence": "Classes rendered together with .chip in preview/component-data-table.html and styled in its marker block."
+    },
+    {
+      "name": "delta modifier",
+      "root": "delta",
+      "values": [
+        "up",
+        "down"
+      ],
+      "evidence": "Classes rendered together with .delta in preview/component-data-table.html and styled in its marker block."
+    },
+    {
+      "name": "sheet modifier",
+      "root": "sheet",
+      "values": [
+        "tight"
+      ],
+      "evidence": "Classes rendered together with .sheet in preview/component-data-table.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "rowType": ["default", "highlighted", "negative"],
-    "density": ["tight", "default"],
-    "state": ["rest", "hover", "selected"]
+  "coverageMatrix": {
+    "source": "preview/component-data-table.html",
+    "representativeSelectors": [
+      ".sheet",
+      ".sheet.disabled",
+      ".tight td",
+      ".tight th",
+      ".title",
+      "table",
+      "th",
+      "td",
+      "tbody tr:hover",
+      ".focus",
+      ".negative td:last-child",
+      ".chip",
+      ".chip.live",
+      ".delta",
+      ".up",
+      ".down"
+    ],
+    "cssRuleCount": 17
   },
-  "tokenUsage": [
-    "--background",
-    "--card",
-    "--foreground",
-    "--muted-foreground",
-    "--border",
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".sheet.disabled"
+      ],
+      "hover": [
+        "tbody tr:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".chip.live",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".delta.up",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".delta.down",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sheet.tight",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-data-table.html",
+    "selectors": [
+      ".sheet",
+      ".title",
+      "table",
+      "th",
+      "td",
+      ".focus",
+      ".chip",
+      ".delta"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-data-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .chip are .live. A modifier outside this list needs its own evidence in the preview (rendered with .chip and styled in CSS) before it is used.",
+    "Modifiers of .delta are .up, .down. A modifier outside this list needs its own evidence in the preview (rendered with .delta and styled in CSS) before it is used.",
+    "Modifiers of .sheet are .tight. A modifier outside this list needs its own evidence in the preview (rendered with .sheet and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
     "--accent",
+    "--accent-foreground",
+    "--border",
+    "--card",
     "--destructive",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
     "--shadow-xs"
   ],
-  "structures": [
-    {
-      "title": "Operations table",
-      "description": "A compact table with strong alignment, low ornamentation, and selective accent usage.",
-      "parts": ["header row", "data row", "status chip", "numeric delta"],
-      "sampleContent": {
-        "headline": "4 active workspaces flagged",
-        "body": "Use accent sparingly for positive signals and red for exceptions."
-      }
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-data-table.html",
+      "classes": [
+        "chip",
+        "delta",
+        "disabled",
+        "down",
+        "focus",
+        "live",
+        "negative",
+        "sheet",
+        "tight",
+        "title",
+        "up"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-data-table.html",
+    "source": "preview/component-data-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "data-table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "rowType": [
+          "default",
+          "highlighted",
+          "negative"
+        ],
+        "density": [
+          "tight",
+          "default"
+        ],
+        "state": [
+          "rest",
+          "hover",
+          "selected"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Structured multi-column reporting table for operators and analysts.",
+    "productContext": "analytics dashboard",
+    "uiCopySamples": [
+      "Workspace",
+      "Owner",
+      "Status",
+      "Variance"
+    ],
+    "tokenUsage": [
+      "--background",
+      "--card",
+      "--foreground",
+      "--muted-foreground",
+      "--border",
+      "--accent",
+      "--destructive",
+      "--shadow-xs"
+    ],
+    "structures": [
+      {
+        "title": "Operations table",
+        "description": "A compact table with strong alignment, low ornamentation, and selective accent usage.",
+        "parts": [
+          "header row",
+          "data row",
+          "status chip",
+          "numeric delta"
+        ],
+        "sampleContent": {
+          "headline": "4 active workspaces flagged",
+          "body": "Use accent sparingly for positive signals and red for exceptions."
+        }
+      }
+    ]
+  }
 }

@@ -1,60 +1,200 @@
 {
+  "schemaVersion": 2,
   "slug": "table",
   "name": "Table",
   "category": "data-display",
-  "variantCount": 6,
-  "primitiveCount": 6,
-  "cssVariables": [
-    "background",
-    "foreground",
-    "muted",
-    "muted-foreground",
-    "border",
-    "ring",
-    "space-4",
-    "radius-md"
-  ],
-  "variantDimensions": {
-    "density": [
-      "comfortable",
-      "compact"
-    ],
-    "state": [
-      "default",
-      "selected",
-      "empty"
-    ]
-  },
-  "anatomy": [
-    "table",
-    "header-row",
-    "body-row",
-    "cell",
-    "status-pill"
-  ],
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Comfortable, State=default",
-      "slots": [
-        "header-row",
-        "body-row"
-      ]
+      "name": "table modifier",
+      "root": "table",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .table in preview/component-table.html and styled in its marker block."
     },
     {
-      "name": "Compact, State=selected",
-      "slots": [
-        "header-row",
-        "body-row",
-        "status-pill"
-      ]
-    },
-    {
-      "name": "Comfortable, State=empty",
-      "slots": [
-        "table"
-      ]
+      "name": "table-card modifier",
+      "root": "table-card",
+      "values": [
+        "empty"
+      ],
+      "evidence": "Classes rendered together with .table-card in preview/component-table.html and styled in its marker block."
     }
   ],
-  "evidence": "AI-inferred for dashboard workflows requiring structured data and neutral borders.",
-  "keyInsight": "Tables should stay quietly structured, with subtle dividers and restrained state color."
+  "coverageMatrix": {
+    "source": "preview/component-table.html",
+    "representativeSelectors": [
+      ".table-card",
+      ".table-card.is-disabled",
+      ".table",
+      ".table th",
+      ".table td",
+      ".compact th",
+      ".compact td",
+      ".selected tbody tr:nth-child(2)",
+      ".pill",
+      ".empty"
+    ],
+    "cssRuleCount": 12
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "selected"
+    ],
+    "evidence": {
+      "disabled": [
+        ".table-card.is-disabled"
+      ],
+      "selected": [
+        ".selected tbody tr:nth-child(2)"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".table.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".table-card.empty",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-table.html",
+    "selectors": [
+      ".table-card",
+      ".table",
+      ".table th",
+      ".table td",
+      ".pill"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, selected. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .table are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .table and styled in CSS) before it is used.",
+    "Modifiers of .table-card are .empty. A modifier outside this list needs its own evidence in the preview (rendered with .table-card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--color-border",
+    "--color-primary",
+    "--color-primary-foreground",
+    "--color-surface",
+    "--color-surface-muted",
+    "--color-text",
+    "--color-text-muted",
+    "--radius-md",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-table.html",
+      "classes": [
+        "compact",
+        "empty",
+        "is-disabled",
+        "pill",
+        "selected",
+        "table",
+        "table-card"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-table.html",
+    "source": "preview/component-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "table",
+        "header-row",
+        "body-row",
+        "cell",
+        "status-pill"
+      ],
+      "variantDimensions": {
+        "density": [
+          "comfortable",
+          "compact"
+        ],
+        "state": [
+          "default",
+          "selected",
+          "empty"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 6,
+    "primitiveCount": 6,
+    "cssVariables": [
+      "background",
+      "foreground",
+      "muted",
+      "muted-foreground",
+      "border",
+      "ring",
+      "space-4",
+      "radius-md"
+    ],
+    "structures": [
+      {
+        "name": "Comfortable, State=default",
+        "slots": [
+          "header-row",
+          "body-row"
+        ]
+      },
+      {
+        "name": "Compact, State=selected",
+        "slots": [
+          "header-row",
+          "body-row",
+          "status-pill"
+        ]
+      },
+      {
+        "name": "Comfortable, State=empty",
+        "slots": [
+          "table"
+        ]
+      }
+    ],
+    "evidence": "AI-inferred for dashboard workflows requiring structured data and neutral borders.",
+    "keyInsight": "Tables should stay quietly structured, with subtle dividers and restrained state color."
+  }
 }

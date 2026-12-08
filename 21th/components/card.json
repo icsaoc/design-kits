@@ -1,39 +1,212 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
-  "purpose": "Surface container for metrics, summaries, and compact analytical modules.",
-  "productContext": "analytics dashboard",
-  "uiCopySamples": [
-    "Net Flow",
-    "Weekly Summary",
-    "Operations Health",
-    "Incident Watch"
+  "category": "component",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "metric",
+        "summary",
+        "alert"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "type": ["metric", "summary", "alert"],
-    "density": ["compact", "default"],
-    "state": ["default", "selected", "muted"]
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".eyebrow",
+      ".footer",
+      ".value",
+      ".meta",
+      ".metric .meta",
+      ".selected",
+      ".pill",
+      ".selected .pill",
+      ".summary .value",
+      ".alert .meta",
+      ".disabled",
+      ".disabled .value",
+      ".disabled .meta"
+    ],
+    "cssRuleCount": 14
   },
-  "tokenUsage": [
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "selected"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled",
+        ".disabled .value",
+        ".disabled .meta"
+      ],
+      "selected": [
+        ".selected",
+        ".selected .pill"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.metric",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.summary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.alert",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".footer",
+      ".value",
+      ".meta",
+      ".metric .meta",
+      ".pill",
+      ".summary .value",
+      ".alert .meta"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, selected. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .metric, .summary, .alert. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--border",
     "--card",
     "--card-foreground",
+    "--chart-1",
+    "--destructive",
     "--muted",
     "--muted-foreground",
-    "--border",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
     "--shadow",
     "--shadow-md",
-    "--chart-1",
-    "--destructive"
+    "--spacing"
   ],
-  "structures": [
-    {
-      "title": "Metric cards",
-      "description": "Flat cards with strong numeric emphasis, small labels, and rare accent highlights.",
-      "parts": ["eyebrow label", "large value", "trend note", "micro chart or status tag"],
-      "sampleContent": {
-        "headline": "47.8K",
-        "body": "+8.4% week over week"
-      }
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "alert",
+        "card",
+        "disabled",
+        "eyebrow",
+        "footer",
+        "meta",
+        "metric",
+        "pill",
+        "selected",
+        "summary",
+        "value"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "type": [
+          "metric",
+          "summary",
+          "alert"
+        ],
+        "density": [
+          "compact",
+          "default"
+        ],
+        "state": [
+          "default",
+          "selected",
+          "muted"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Surface container for metrics, summaries, and compact analytical modules.",
+    "productContext": "analytics dashboard",
+    "uiCopySamples": [
+      "Net Flow",
+      "Weekly Summary",
+      "Operations Health",
+      "Incident Watch"
+    ],
+    "tokenUsage": [
+      "--card",
+      "--card-foreground",
+      "--muted",
+      "--muted-foreground",
+      "--border",
+      "--shadow",
+      "--shadow-md",
+      "--chart-1",
+      "--destructive"
+    ],
+    "structures": [
+      {
+        "title": "Metric cards",
+        "description": "Flat cards with strong numeric emphasis, small labels, and rare accent highlights.",
+        "parts": [
+          "eyebrow label",
+          "large value",
+          "trend note",
+          "micro chart or status tag"
+        ],
+        "sampleContent": {
+          "headline": "47.8K",
+          "body": "+8.4% week over week"
+        }
+      }
+    ]
+  }
 }

@@ -1,1 +1,301 @@
-{"id":"sidebar-navigation","slug":"sidebar-navigation","name":"Sidebar Navigation","category":"navigation","description":"Sidebar navigation anchors the dashboard experience, presenting sections, account context, and utility links in a persistent frame that feels tailored, editorial, and premium.","summary":"Use sidebar navigation for desktop and large-tablet layouts where users need stable movement between overview, reports, clients, invoices, and settings. The active item should be unmistakable without overwhelming adjacent content.","anatomy":["sidebar surface","brand area","workspace label","section heading","navigation item","item icon","item badge","account footer"],"variants":[{"name":"expanded","useCase":"Primary desktop navigation with labels, icons, and footer account controls."},{"name":"compact","useCase":"Tighter desktop layouts that still preserve icon and tooltip support."},{"name":"sectioned","useCase":"Information-dense products that group navigation into editorial chapters."}],"states":["rest","hover","active","focus-visible","collapsed"],"contentGuidelines":["Use short nouns for destinations: Overview, Reports, Clients, Library, Settings.","Section headings should group by user mental model rather than backend structure.","Badges should highlight counts or plan context only when the information changes navigation priority."],"cssVars":{"surface":"--sidebar","text":"--sidebar-foreground","activeSurface":"--sidebar-primary","activeText":"--sidebar-primary-foreground","hoverSurface":"--sidebar-accent","hoverText":"--sidebar-accent-foreground","border":"--sidebar-border","focusRing":"--sidebar-ring","radius":"--radius","fontFamily":"--font-sans","letterSpacing":"--tracking-normal","spacingUnit":"--spacing"},"interactionNotes":["Active items should read as a persistent current location, not as a temporary hover state.","Collapsed sidebars require tooltips or an alternate reveal pattern so icons do not become ambiguous.","Account footers can include plan name, workspace identity, or quick switching as long as the region remains visually lighter than primary navigation."],"accessibility":{"semantics":"Use nav and list semantics so screen readers can move through the structure efficiently.","currentPage":"Mark the selected destination with aria-current when it represents the current page.","keyboardSupport":"All interactive items must be reachable and distinguishable by keyboard alone."},"compositionNotes":["The sidebar surface should remain visually quieter than primary dashboard cards so data content retains center stage.","Warm accent states help navigation feel tactile and elegant without introducing new color families.","Fraunces is distinctive, so long navigation labels should wrap rarely and only when the information architecture truly demands it."]}
+{
+  "schemaVersion": 2,
+  "slug": "sidebar-navigation",
+  "name": "Sidebar Navigation",
+  "category": "navigation",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "sidebar-demo modifier",
+      "root": "sidebar-demo",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .sidebar-demo in preview/component-sidebar-navigation.html and styled in its marker block."
+    },
+    {
+      "name": "nav-item modifier",
+      "root": "nav-item",
+      "values": [
+        "is-hover",
+        "is-focused"
+      ],
+      "evidence": "Classes rendered together with .nav-item in preview/component-sidebar-navigation.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-sidebar-navigation.html",
+    "representativeSelectors": [
+      "h1",
+      "h2",
+      "h3",
+      "p",
+      ".sidebar-demo",
+      ".sidebar-demo.compact",
+      ".sidebar-brand",
+      ".brand-lockup",
+      ".brand-mark",
+      ".nav-icon",
+      ".footer-avatar",
+      ".toggle-chip",
+      ".brand-copy",
+      ".brand-copy strong",
+      ".workspace-copy strong",
+      ".footer-copy strong",
+      ".brand-copy span",
+      ".workspace-copy span",
+      ".footer-copy span",
+      ".workspace-card",
+      ".footer-card",
+      ".workspace-copy",
+      ".workspace-badge",
+      ".nav-badge",
+      ".sidebar-nav",
+      ".nav-group",
+      ".nav-heading",
+      ".nav-list",
+      ".nav-item",
+      ".nav-main",
+      ".nav-label",
+      ".nav-item.is-hover",
+      ".nav-item.is-active",
+      ".nav-item.is-focused",
+      ".footer-copy",
+      ".sidebar-demo.compact .brand-copy",
+      ".sidebar-demo.compact .workspace-copy",
+      ".sidebar-demo.compact .nav-heading",
+      ".sidebar-demo.compact .nav-label",
+      ".sidebar-demo.compact .nav-badge",
+      ".sidebar-demo.compact .footer-copy",
+      ".sidebar-demo.compact .toggle-chip",
+      ".sidebar-demo.compact .sidebar-brand",
+      ".sidebar-demo.compact .workspace-card",
+      ".sidebar-demo.compact .nav-item",
+      ".sidebar-demo.compact .footer-card",
+      ".sidebar-demo.compact .brand-lockup",
+      ".sidebar-demo.compact .nav-main"
+    ],
+    "cssRuleCount": 60
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active"
+    ],
+    "evidence": {
+      "active": [
+        ".nav-item.is-active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".sidebar-demo.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".nav-item.is-hover",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".nav-item.is-focused",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-sidebar-navigation.html",
+    "selectors": [
+      "h1",
+      "h2",
+      "h3",
+      "p",
+      ".sidebar-demo",
+      ".sidebar-brand",
+      ".brand-lockup",
+      ".brand-mark",
+      ".nav-icon",
+      ".footer-avatar",
+      ".toggle-chip",
+      ".brand-copy",
+      ".brand-copy strong",
+      ".workspace-copy strong",
+      ".footer-copy strong",
+      ".brand-copy span",
+      ".workspace-copy span",
+      ".footer-copy span",
+      ".workspace-card",
+      ".footer-card",
+      ".workspace-copy",
+      ".workspace-badge",
+      ".nav-badge",
+      ".sidebar-nav",
+      ".nav-group",
+      ".nav-heading",
+      ".nav-list",
+      ".nav-item",
+      ".nav-main",
+      ".nav-label",
+      ".footer-copy"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-sidebar-navigation.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .sidebar-demo are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .sidebar-demo and styled in CSS) before it is used.",
+    "Modifiers of .nav-item are .is-hover, .is-focused. A modifier outside this list needs its own evidence in the preview (rendered with .nav-item and styled in CSS) before it is used.",
+    "Do not read .is-hover on .nav-item as another look of .nav-item: it is named after a pseudo-state and renders .nav-item.is-hover {background: hsl(var(--sidebar-accent));\n      color: hsl(var(--sidebar-accent-foreground));\n      border-color: hsl(var(--sidebar-border));}.",
+    "Do not read .is-focused on .nav-item as another look of .nav-item: it is named after a pseudo-state and renders .nav-item.is-focused {box-shadow: 0 0 0 4px hsl(var(--sidebar-ring) / 0.18);\n      border-color: hsl(var(--sidebar-ring));}.",
+    "Preview scaffold classes (.anatomy-demo, .anatomy-grid, .anatomy-note, .anatomy-pane, .annotation, .card, .card-header, .content-card, .content-grid, .content-head, .content-kpis, .content-list, .content-pane, .dashboard-bar, .dashboard-frame, .dashboard-preview, .eyebrow, .footer-note, .guidelines, .hero, .kpi, .lede, .meta, .mini-card, .mini-pane, .mini-preview, .muted, .page, .panel, .pill, .section-grid, .shell, .spec-card, .state-body, .state-grid, .state-mini, .story, .token, .token-grid, .token-list, .usage-grid, .variant-grid) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used.",
+    "CSS rules for classes or elements the preview does not render were left out of the contract: .anatomy-callout (not in markup: .anatomy-callout). Tokens used only by those rules were left out of tokensConsumed: --border, --card."
+  ],
+  "tokensConsumed": [
+    "--radius",
+    "--shadow-xs",
+    "--sidebar",
+    "--sidebar-accent",
+    "--sidebar-accent-foreground",
+    "--sidebar-border",
+    "--sidebar-foreground",
+    "--sidebar-primary",
+    "--sidebar-primary-foreground",
+    "--sidebar-ring",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-sidebar-navigation.html",
+      "classes": [
+        "brand-copy",
+        "brand-lockup",
+        "brand-mark",
+        "compact",
+        "footer-avatar",
+        "footer-card",
+        "footer-copy",
+        "is-active",
+        "is-focused",
+        "is-hover",
+        "nav-badge",
+        "nav-group",
+        "nav-heading",
+        "nav-icon",
+        "nav-item",
+        "nav-label",
+        "nav-list",
+        "nav-main",
+        "sidebar-brand",
+        "sidebar-demo",
+        "sidebar-nav",
+        "toggle-chip",
+        "workspace-badge",
+        "workspace-card",
+        "workspace-copy"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-sidebar-navigation.html",
+    "source": "preview/component-sidebar-navigation.html",
+    "css": {
+      "file": "components.css",
+      "marker": "sidebar-navigation"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "sidebar surface",
+        "brand area",
+        "workspace label",
+        "section heading",
+        "navigation item",
+        "item icon",
+        "item badge",
+        "account footer"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "id": "sidebar-navigation",
+    "description": "Sidebar navigation anchors the dashboard experience, presenting sections, account context, and utility links in a persistent frame that feels tailored, editorial, and premium.",
+    "summary": "Use sidebar navigation for desktop and large-tablet layouts where users need stable movement between overview, reports, clients, invoices, and settings. The active item should be unmistakable without overwhelming adjacent content.",
+    "variants": [
+      {
+        "name": "expanded",
+        "useCase": "Primary desktop navigation with labels, icons, and footer account controls."
+      },
+      {
+        "name": "compact",
+        "useCase": "Tighter desktop layouts that still preserve icon and tooltip support."
+      },
+      {
+        "name": "sectioned",
+        "useCase": "Information-dense products that group navigation into editorial chapters."
+      }
+    ],
+    "states": [
+      "rest",
+      "hover",
+      "active",
+      "focus-visible",
+      "collapsed"
+    ],
+    "contentGuidelines": [
+      "Use short nouns for destinations: Overview, Reports, Clients, Library, Settings.",
+      "Section headings should group by user mental model rather than backend structure.",
+      "Badges should highlight counts or plan context only when the information changes navigation priority."
+    ],
+    "cssVars": {
+      "surface": "--sidebar",
+      "text": "--sidebar-foreground",
+      "activeSurface": "--sidebar-primary",
+      "activeText": "--sidebar-primary-foreground",
+      "hoverSurface": "--sidebar-accent",
+      "hoverText": "--sidebar-accent-foreground",
+      "border": "--sidebar-border",
+      "focusRing": "--sidebar-ring",
+      "radius": "--radius",
+      "fontFamily": "--font-sans",
+      "letterSpacing": "--tracking-normal",
+      "spacingUnit": "--spacing"
+    },
+    "interactionNotes": [
+      "Active items should read as a persistent current location, not as a temporary hover state.",
+      "Collapsed sidebars require tooltips or an alternate reveal pattern so icons do not become ambiguous.",
+      "Account footers can include plan name, workspace identity, or quick switching as long as the region remains visually lighter than primary navigation."
+    ],
+    "accessibility": {
+      "semantics": "Use nav and list semantics so screen readers can move through the structure efficiently.",
+      "currentPage": "Mark the selected destination with aria-current when it represents the current page.",
+      "keyboardSupport": "All interactive items must be reachable and distinguishable by keyboard alone."
+    },
+    "compositionNotes": [
+      "The sidebar surface should remain visually quieter than primary dashboard cards so data content retains center stage.",
+      "Warm accent states help navigation feel tactile and elegant without introducing new color families.",
+      "Fraunces is distinctive, so long navigation labels should wrap rarely and only when the information architecture truly demands it."
+    ]
+  }
+}

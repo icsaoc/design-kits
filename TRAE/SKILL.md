@@ -37,7 +37,7 @@
     └── dev-explorer/index.html
 ```
 
-> `components.css` is **regenerated** by `design-library-creator/scripts/extract-components-css.mjs`, which scans every `preview/component-*.html` for the CSS between `/* @component-css-start */` and `/* @component-css-end */` markers inside its `<style>` block and aggregates the result. Each preview HTML self-contains its own preview-page chrome (reset, body padding, `.pv-*`) in a `<style>` block above the marker so it never leaks into `components.css`. Shared utilities (`.row`, `.col`, `.grid-*`, `.stack-*`, `.h1/.h2/.h3`, `.eyebrow`, `.text-secondary/.text-tertiary`, `.ds-tooltip`, `.ds-popover`, `.ds-empty`, `.ds-code`, `.mono`/`.num`, `.ds-hero-title`, `.ds-section-title`) live inside `preview/component-atoms.html` and are picked up by the extractor along with the other components. Edit component CSS in the preview HTML, then re-run the script — never edit `components.css` directly.
+> `components.css` is **aggregated** from every `preview/component-*.html`: the CSS between the `/* @component-css-start */` and `/* @component-css-end */` markers inside its `<style>` block. Each preview HTML self-contains its own preview-page chrome (reset, body padding, `.pv-*`) in a `<style>` block above the marker so it never leaks into `components.css`. Shared utilities (`.row`, `.col`, `.grid-*`, `.stack-*`, `.h1/.h2/.h3`, `.eyebrow`, `.text-secondary/.text-tertiary`, `.ds-tooltip`, `.ds-popover`, `.ds-empty`, `.ds-code`, `.mono`/`.num`, `.ds-hero-title`, `.ds-section-title`) live inside `preview/component-atoms.html` and are aggregated along with the other components. Edit component CSS in the preview HTML, then re-aggregate — never edit `components.css` directly.
 
 ## Brand Essentials
 
@@ -98,7 +98,7 @@ Tokens preserve their source naming verbatim. There are no portable aliases — 
 | dashboard | KPI stats + recent-activity table |
 | dev-explorer | IDE shell: title-bar + activity-bar + explorer + editor + chat + status bar |
 
-Each UI Kit is a single, self-contained interactive React 18 `index.html` that links `../../colors_and_type.css` and `../../components.css`, renders icons via `../../assets/icons/*.svg`, and writes a sibling `quality-report.json`. The shell is capped at `max-width: 1184px` per design-library-creator skill spec — UI Kits are showcases, not real-canvas page templates (see README → "Downstream Consumption Guide").
+Each UI Kit is a single, self-contained interactive React 18 `index.html` that links `../../colors_and_type.css` and `../../components.css`, and renders icons via `../../assets/icons/*.svg`. The shell is capped at `max-width: 1184px` per design-library-creator skill spec — UI Kits are showcases, not real-canvas page templates (see README → "Downstream Consumption Guide").
 
 ## Icons
 

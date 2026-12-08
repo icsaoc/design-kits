@@ -1,56 +1,219 @@
 {
+  "schemaVersion": 2,
   "slug": "table",
   "name": "Table",
-  "nameEn": "Table",
   "category": "data-display",
-  "variantCount": 4,
-  "primitiveCount": 5,
-  "variants": {
-    "density": [
-      "comfortable",
-      "compact"
-    ],
-    "selection": [
-      "none",
-      "row-hover"
-    ]
-  },
-  "variantDimensions": {
-    "density": [
-      "comfortable",
-      "compact"
-    ],
-    "selection": [
-      "none",
-      "row-hover"
-    ]
-  },
-  "evidence": "AI-inferred from dashboard product type plus sidebar/chart token presence.",
-  "anatomy": [
-    "header",
-    "row",
-    "cell",
-    "status chip",
-    "pagination"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "sheet modifier",
+      "root": "sheet",
+      "values": [
+        "muted",
+        "compact",
+        "hover"
+      ],
+      "evidence": "Classes rendered together with .sheet in preview/component-table.html and styled in its marker block."
+    }
   ],
+  "coverageMatrix": {
+    "source": "preview/component-table.html",
+    "representativeSelectors": [
+      ".sheet",
+      ".bar",
+      ".pager",
+      ".title",
+      ".btn",
+      ".btn:hover",
+      ".btn:disabled",
+      ".t",
+      ".t th",
+      ".t td",
+      ".t td:last-child",
+      ".t th:last-child",
+      ".chip",
+      ".muted",
+      ".hover tbody tr:hover",
+      ".compact th",
+      ".compact td",
+      ".page",
+      ".page b"
+    ],
+    "cssRuleCount": 22
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn:disabled"
+      ],
+      "hover": [
+        ".btn:hover",
+        ".hover tbody tr:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".sheet.muted",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sheet.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sheet.hover",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-table.html",
+    "selectors": [
+      ".sheet",
+      ".bar",
+      ".pager",
+      ".title",
+      ".btn",
+      ".t",
+      ".t th",
+      ".t td",
+      ".chip",
+      ".page",
+      ".page b"
+    ]
+  },
   "structurePatterns": [
     "analytics table",
     "operations list"
   ],
-  "childComponents": [
-    "button",
-    "badge",
-    "avatar"
+  "usageHints": [
+    "Copy component markup from preview/component-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "structures": [
-    {
-      "name": "Analytics Table",
-      "notes": "Muted header, thin borders, colorful status cues."
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .sheet are .muted, .compact, .hover. A modifier outside this list needs its own evidence in the preview (rendered with .sheet and styled in CSS) before it is used.",
+    "Do not read .hover on .sheet as another look of .sheet: it is named after a pseudo-state and renders .hover tbody tr:hover {background:var(--accent)}.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--chart-3",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-table.html",
+      "classes": [
+        "bar",
+        "btn",
+        "chip",
+        "compact",
+        "hover",
+        "muted",
+        "page",
+        "pager",
+        "sheet",
+        "t",
+        "title"
+      ]
     },
-    {
-      "name": "Operations List",
-      "notes": "Compact row layout with quick actions."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-table.html",
+    "source": "preview/component-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "header",
+        "row",
+        "cell",
+        "status chip",
+        "pagination"
+      ],
+      "variantDimensions": {
+        "density": [
+          "comfortable",
+          "compact"
+        ],
+        "selection": [
+          "none",
+          "row-hover"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ],
-  "keyInsightSeed": "Tables should stay airy despite dense information, using muted text and clear row separators."
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Table",
+    "variantCount": 4,
+    "primitiveCount": 5,
+    "variants": {
+      "density": [
+        "comfortable",
+        "compact"
+      ],
+      "selection": [
+        "none",
+        "row-hover"
+      ]
+    },
+    "evidence": "AI-inferred from dashboard product type plus sidebar/chart token presence.",
+    "childComponents": [
+      "button",
+      "badge",
+      "avatar"
+    ],
+    "structures": [
+      {
+        "name": "Analytics Table",
+        "notes": "Muted header, thin borders, colorful status cues."
+      },
+      {
+        "name": "Operations List",
+        "notes": "Compact row layout with quick actions."
+      }
+    ],
+    "keyInsightSeed": "Tables should stay airy despite dense information, using muted text and clear row separators."
+  }
 }

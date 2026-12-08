@@ -84,4 +84,4 @@ Use this design library for English-language AI dashboard experiences that shoul
 
 ## Essentials at a glance
 
-- solo-design prefix: `doubao` (semantic aliases such as `--doubao-background`, `--doubao-foreground`, and `--doubao-primary` are provided for stable consumption by `fill-html-head.mjs`).
+- Token prefix: `doubao` (semantic aliases such as `--doubao-background`, `--doubao-foreground`, and `--doubao-primary` give consumers a stable, namespaced token API).

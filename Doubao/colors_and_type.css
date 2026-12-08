@@ -1,7 +1,7 @@
 /* Source: structured-spec */
 :root {
   
-  /* solo-design consumption aliases: explicit prefix for fill-html-head.mjs */
+  /* Prefixed semantic aliases: a stable, namespaced token API for consumers */
   --doubao-background: var(--background, #ffffff);
   --doubao-foreground: var(--foreground, #0f172a);
   --doubao-card: var(--card, var(--background));

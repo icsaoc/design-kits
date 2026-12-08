@@ -1,39 +1,241 @@
 {
+  "schemaVersion": 2,
   "slug": "chart-panel",
   "name": "Chart Panel",
-  "purpose": "Primary visualization module for trend reading and categorical comparison.",
-  "productContext": "analytics dashboard",
-  "uiCopySamples": [
-    "Signal Volume",
-    "Conversion Drift",
-    "Channel Mix",
-    "Seven-day window"
+  "category": "component",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "h modifier",
+      "root": "h",
+      "values": [
+        "k"
+      ],
+      "evidence": "Classes rendered together with .h in preview/component-chart-panel.html and styled in its marker block."
+    },
+    {
+      "name": "p modifier",
+      "root": "p",
+      "values": [
+        "hi"
+      ],
+      "evidence": "Classes rendered together with .p in preview/component-chart-panel.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "chartType": ["bar", "line", "stacked-bar"],
-    "density": ["compact", "default"],
-    "state": ["default", "highlighted"]
+  "coverageMatrix": {
+    "source": "preview/component-chart-panel.html",
+    "representativeSelectors": [
+      ".p",
+      ".hi",
+      ".off",
+      ".h",
+      ".a",
+      ".f",
+      ".g",
+      ".k",
+      "h2",
+      ".g span",
+      ".g i",
+      ".g span:nth-child(2) i",
+      ".g span:nth-child(3) i",
+      ".plot",
+      ".line",
+      ".plot:before",
+      ".plot b",
+      ".plot b:nth-child(1)",
+      ".plot b:nth-child(2)",
+      ".plot b:nth-child(3)",
+      ".plot b:nth-child(4)",
+      ".plot b:nth-child(5)",
+      ".plot b:nth-child(6)",
+      ".off .plot b",
+      ".off .plot b:nth-child(1)",
+      ".off .plot b:nth-child(2)",
+      ".off .plot b:nth-child(3)",
+      ".off .plot b:nth-child(4)",
+      ".off .plot b:nth-child(5)",
+      ".off .plot b:nth-child(6)",
+      ".line:before",
+      ".line:after",
+      ".m"
+    ],
+    "cssRuleCount": 42
   },
-  "tokenUsage": [
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        ".off",
+        ".off .plot b",
+        ".off .plot b:nth-child(1)",
+        ".off .plot b:nth-child(2)",
+        ".off .plot b:nth-child(3)",
+        ".off .plot b:nth-child(4)",
+        ".off .plot b:nth-child(5)",
+        ".off .plot b:nth-child(6)"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".h.k",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".p.off",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".p.hi",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-chart-panel.html",
+    "selectors": [
+      ".p",
+      ".h",
+      ".a",
+      ".f",
+      ".g",
+      "h2",
+      ".g span",
+      ".g i",
+      ".plot",
+      ".line",
+      ".plot b",
+      ".m"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-chart-panel.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .h are .k. A modifier outside this list needs its own evidence in the preview (rendered with .h and styled in CSS) before it is used.",
+    "Modifiers of .p are .hi. A modifier outside this list needs its own evidence in the preview (rendered with .p and styled in CSS) before it is used.",
+    "Preview scaffold classes (.d, .l, .r) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--border",
     "--card",
     "--card-foreground",
-    "--muted-foreground",
-    "--border",
     "--chart-1",
     "--chart-2",
     "--chart-3",
     "--chart-4",
-    "--chart-5"
+    "--chart-5",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--shadow-md",
+    "--shadow-sm"
   ],
-  "structures": [
-    {
-      "title": "Trend panel",
-      "description": "A restrained chart frame where the blue scale carries the visual emphasis inside a neutral container.",
-      "parts": ["panel header", "legend", "chart area", "axis labels", "summary footer"],
-      "sampleContent": {
-        "headline": "Signal Volume",
-        "body": "Accent color should live inside charts rather than across the page shell."
-      }
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chart-panel.html",
+      "classes": [
+        "a",
+        "f",
+        "g",
+        "h",
+        "hi",
+        "k",
+        "line",
+        "m",
+        "off",
+        "p",
+        "plot"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-chart-panel.html",
+    "source": "preview/component-chart-panel.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chart-panel"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "chartType": [
+          "bar",
+          "line",
+          "stacked-bar"
+        ],
+        "density": [
+          "compact",
+          "default"
+        ],
+        "state": [
+          "default",
+          "highlighted"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Primary visualization module for trend reading and categorical comparison.",
+    "productContext": "analytics dashboard",
+    "uiCopySamples": [
+      "Signal Volume",
+      "Conversion Drift",
+      "Channel Mix",
+      "Seven-day window"
+    ],
+    "tokenUsage": [
+      "--card",
+      "--card-foreground",
+      "--muted-foreground",
+      "--border",
+      "--chart-1",
+      "--chart-2",
+      "--chart-3",
+      "--chart-4",
+      "--chart-5"
+    ],
+    "structures": [
+      {
+        "title": "Trend panel",
+        "description": "A restrained chart frame where the blue scale carries the visual emphasis inside a neutral container.",
+        "parts": [
+          "panel header",
+          "legend",
+          "chart area",
+          "axis labels",
+          "summary footer"
+        ],
+        "sampleContent": {
+          "headline": "Signal Volume",
+          "body": "Accent color should live inside charts rather than across the page shell."
+        }
+      }
+    ]
+  }
 }

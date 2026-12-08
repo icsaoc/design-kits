@@ -21,7 +21,7 @@ If creating visual artifacts, copy assets out and create static HTML files. If w
 ## Essentials at a glance
 
 
-- solo-design prefix: `minimal` (semantic aliases such as `--minimal-background`, `--minimal-foreground`, and `--minimal-primary` are provided for stable consumption by `fill-html-head.mjs`).
+- Token prefix: `minimal` (semantic aliases such as `--minimal-background`, `--minimal-foreground`, and `--minimal-primary` give consumers a stable, namespaced token API).
 - Brand: `#2563ef` signature blue (brand-600) — the system's single accent, used on primary actions, links, active states, focus rings, and charts. Delivered as a 10-step scale (brand-50 → brand-900).
 - Color families: six groups — `brand`, `background`, `text`, `icon` as 10-step scales, plus `state-success` and `state-error` functional sets — exposed as primitives with a semantic role layer and `--color-*` aliases for authoring.
 - Radius: `25.2px` is the shared soft radius — one rounded corner language applied broadly across the system.

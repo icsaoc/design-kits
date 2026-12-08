@@ -21,7 +21,7 @@
 
 :root {
   
-  /* solo-design consumption aliases: explicit prefix for fill-html-head.mjs */
+  /* Prefixed semantic aliases: a stable, namespaced token API for consumers */
   --apple-background: var(--background, #ffffff);
   --apple-foreground: var(--foreground, #0f172a);
   --apple-card: var(--card, var(--background));

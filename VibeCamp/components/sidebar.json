@@ -1,102 +1,289 @@
 {
+  "schemaVersion": 2,
   "slug": "sidebar",
   "name": "Sidebar",
   "category": "navigation",
-  "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
-  "anatomy": [
-    "container",
-    "brand-block",
-    "section-label",
-    "nav-list",
-    "active-item",
-    "footer-tools(optional)"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "sidebar modifier",
+      "root": "sidebar",
+      "values": [
+        "compact",
+        "collapsed"
+      ],
+      "evidence": "Classes rendered together with .sidebar in preview/component-sidebar.html and styled in its marker block."
+    },
+    {
+      "name": "item modifier",
+      "root": "item",
+      "values": [
+        "accent"
+      ],
+      "evidence": "Classes rendered together with .item in preview/component-sidebar.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "state": [
-      "default",
-      "active",
-      "collapsed"
+  "coverageMatrix": {
+    "source": "preview/component-sidebar.html",
+    "representativeSelectors": [
+      ".sidebar",
+      ".brand",
+      ".brand b",
+      ".brand span",
+      ".section",
+      ".nav",
+      ".item",
+      ".item:hover",
+      ".item:focus-visible",
+      ".item.active",
+      ".item.accent",
+      ".item.disabled",
+      ".dot",
+      ".foot",
+      ".compact",
+      ".collapsed",
+      ".collapsed .brand",
+      ".collapsed .section",
+      ".collapsed .foot",
+      ".collapsed .nav",
+      ".collapsed .item",
+      ".collapsed .dot"
     ],
-    "density": [
-      "compact",
-      "default"
-    ],
-    "emphasis": [
-      "primary",
-      "accent",
-      "neutral"
-    ]
+    "cssRuleCount": 22
   },
-  "structures": [
-    {
-      "name": "Primary Sidebar, Active, Default",
-      "description": "Persistent shell navigation for the dashboard.",
-      "elements": [
-        "container",
-        "brand-block",
-        "nav-list",
-        "active-item",
-        "footer-tools"
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".item.active"
       ],
-      "copyExamples": [
-        "Dashboard",
-        "Check-ins",
-        "Channels",
-        "Settings"
+      "disabled": [
+        ".item.disabled"
       ],
-      "cssVariables": [
-        "sidebar",
-        "sidebar-foreground",
-        "sidebar-primary",
-        "sidebar-primary-foreground",
-        "sidebar-border",
-        "sidebar-ring",
-        "radius",
-        "spacing"
-      ]
-    },
-    {
-      "name": "Accent Sidebar, Active, Compact",
-      "description": "Condensed sidebar with stronger accent item states.",
-      "elements": [
-        "container",
-        "section-label",
-        "nav-list",
-        "active-item"
+      "focus-visible": [
+        ".item:focus-visible"
       ],
-      "copyExamples": [
-        "Schedule",
-        "Crew",
-        "Reports"
-      ],
-      "cssVariables": [
-        "sidebar-accent",
-        "sidebar-accent-foreground",
-        "sidebar-border",
-        "sidebar-ring",
-        "spacing"
-      ]
-    },
-    {
-      "name": "Collapsed Sidebar, Default, Compact",
-      "description": "Icon-first compressed layout for narrow dashboards.",
-      "elements": [
-        "container",
-        "nav-list",
-        "active-item"
-      ],
-      "copyExamples": [
-        "Home",
-        "Team",
-        "Stats"
-      ],
-      "cssVariables": [
-        "sidebar",
-        "sidebar-foreground",
-        "sidebar-primary",
-        "sidebar-border",
-        "spacing"
+      "hover": [
+        ".item:hover"
       ]
     }
-  ]
+  },
+  "representativeVariants": [
+    {
+      "selector": ".sidebar.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sidebar.collapsed",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".item.accent",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-sidebar.html",
+    "selectors": [
+      ".sidebar",
+      ".brand",
+      ".brand b",
+      ".brand span",
+      ".section",
+      ".nav",
+      ".item",
+      ".dot",
+      ".foot",
+      ".collapsed .brand",
+      ".collapsed .section",
+      ".collapsed .foot",
+      ".collapsed .nav",
+      ".collapsed .item",
+      ".collapsed .dot"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-sidebar.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .sidebar are .compact, .collapsed. A modifier outside this list needs its own evidence in the preview (rendered with .sidebar and styled in CSS) before it is used.",
+    "Modifiers of .item are .accent. A modifier outside this list needs its own evidence in the preview (rendered with .item and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--font-mono",
+    "--muted-foreground",
+    "--radius",
+    "--shadow",
+    "--sidebar",
+    "--sidebar-accent",
+    "--sidebar-accent-foreground",
+    "--sidebar-border",
+    "--sidebar-foreground",
+    "--sidebar-primary",
+    "--sidebar-primary-foreground",
+    "--sidebar-ring",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-sidebar.html",
+      "classes": [
+        "accent",
+        "active",
+        "brand",
+        "collapsed",
+        "compact",
+        "disabled",
+        "dot",
+        "foot",
+        "item",
+        "nav",
+        "section",
+        "sidebar"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-sidebar.html",
+    "source": "preview/component-sidebar.html",
+    "css": {
+      "file": "components.css",
+      "marker": "sidebar"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "brand-block",
+        "section-label",
+        "nav-list",
+        "active-item",
+        "footer-tools(optional)"
+      ],
+      "variantDimensions": {
+        "state": [
+          "default",
+          "active",
+          "collapsed"
+        ],
+        "density": [
+          "compact",
+          "default"
+        ],
+        "emphasis": [
+          "primary",
+          "accent",
+          "neutral"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
+    "structures": [
+      {
+        "name": "Primary Sidebar, Active, Default",
+        "description": "Persistent shell navigation for the dashboard.",
+        "elements": [
+          "container",
+          "brand-block",
+          "nav-list",
+          "active-item",
+          "footer-tools"
+        ],
+        "copyExamples": [
+          "Dashboard",
+          "Check-ins",
+          "Channels",
+          "Settings"
+        ],
+        "cssVariables": [
+          "sidebar",
+          "sidebar-foreground",
+          "sidebar-primary",
+          "sidebar-primary-foreground",
+          "sidebar-border",
+          "sidebar-ring",
+          "radius",
+          "spacing"
+        ]
+      },
+      {
+        "name": "Accent Sidebar, Active, Compact",
+        "description": "Condensed sidebar with stronger accent item states.",
+        "elements": [
+          "container",
+          "section-label",
+          "nav-list",
+          "active-item"
+        ],
+        "copyExamples": [
+          "Schedule",
+          "Crew",
+          "Reports"
+        ],
+        "cssVariables": [
+          "sidebar-accent",
+          "sidebar-accent-foreground",
+          "sidebar-border",
+          "sidebar-ring",
+          "spacing"
+        ]
+      },
+      {
+        "name": "Collapsed Sidebar, Default, Compact",
+        "description": "Icon-first compressed layout for narrow dashboards.",
+        "elements": [
+          "container",
+          "nav-list",
+          "active-item"
+        ],
+        "copyExamples": [
+          "Home",
+          "Team",
+          "Stats"
+        ],
+        "cssVariables": [
+          "sidebar",
+          "sidebar-foreground",
+          "sidebar-primary",
+          "sidebar-border",
+          "spacing"
+        ]
+      }
+    ]
+  }
 }

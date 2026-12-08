@@ -39,7 +39,7 @@ When creating visual artifacts, make them standalone and copy only the assets yo
 ## Essentials at a glance
 
 
-- solo-design prefix: `claude` (semantic aliases such as `--claude-background`, `--claude-foreground`, and `--claude-primary` are provided for stable consumption by `fill-html-head.mjs`).
+- Token prefix: `claude` (semantic aliases such as `--claude-background`, `--claude-foreground`, and `--claude-primary` give consumers a stable, namespaced token API).
 - **Primary accent:** terra-cotta `#C96442` in light mode and `#D97757` in dark mode. Use it as the single emotional accent.
 - **Neutrals:** paper-like backgrounds, warm gray text, muted beige surfaces, and subdued borders do most of the structural work.
 - **Type:** `Newsreader` for display emphasis, `Poppins` for compact UI, `Lora` for reading surfaces, and `Geist Mono` for code or token references.

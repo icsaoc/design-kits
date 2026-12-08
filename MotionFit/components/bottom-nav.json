@@ -1,37 +1,108 @@
 {
+  "schemaVersion": 2,
   "slug": "bottom-nav",
   "name": "Bottom Navigation",
   "category": "navigation",
-  "variantCount": 4,
-  "evidence": "AI-inferred from app kit type and consumer fitness usage pattern.",
-  "anatomy": [
-    "bar",
-    "item",
-    "icon",
-    "label"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "item modifier",
+      "root": "item",
+      "values": [
+        "train",
+        "stats",
+        "profile"
+      ],
+      "evidence": "Classes rendered together with .item in preview/component-bottom-nav.html and styled in its marker block."
+    },
+    {
+      "name": "nav modifier",
+      "root": "nav",
+      "values": [
+        "alt"
+      ],
+      "evidence": "Classes rendered together with .nav in preview/component-bottom-nav.html and styled in its marker block."
+    }
   ],
-  "childComponents": [],
-  "cssVariables": [
-    "background",
-    "foreground",
-    "muted-foreground",
-    "border",
-    "primary",
-    "secondary",
-    "sidebar",
-    "sidebar-foreground",
-    "radius"
-  ],
-  "variantDimensions": {
-    "destination": [
-      "home",
-      "training",
-      "stats",
-      "profile"
+  "coverageMatrix": {
+    "source": "preview/component-bottom-nav.html",
+    "representativeSelectors": [
+      ".nav",
+      ".nav.alt",
+      ".item",
+      ".nav.alt .item",
+      ".item.active",
+      ".nav.alt .item.active",
+      ".nav.disabled",
+      ".nav.disabled .item",
+      ".nav.disabled .item.active",
+      ".icon",
+      ".icon:after",
+      ".train .icon",
+      ".stats .icon",
+      ".profile .icon",
+      ".profile .icon:after",
+      ".text"
     ],
-    "state": [
+    "cssRuleCount": 16
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
       "active",
-      "inactive"
+      "disabled"
+    ],
+    "evidence": {
+      "active": [
+        ".item.active",
+        ".nav.alt .item.active",
+        ".nav.disabled .item.active"
+      ],
+      "disabled": [
+        ".nav.disabled",
+        ".nav.disabled .item",
+        ".nav.disabled .item.active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".item.train",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".item.stats",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".item.profile",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".nav.alt",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-bottom-nav.html",
+    "selectors": [
+      ".nav",
+      ".item",
+      ".icon",
+      ".train .icon",
+      ".stats .icon",
+      ".profile .icon",
+      ".text"
     ]
   },
   "structurePatterns": [
@@ -39,21 +110,120 @@
     "active accent state",
     "flat bar with border top"
   ],
-  "structures": [
-    {
-      "name": "Destination=Home, State=Active",
-      "layout": "icon over label",
-      "copy": "Home"
+  "usageHints": [
+    "Copy component markup from preview/component-bottom-nav.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .item are .train, .stats, .profile. A modifier outside this list needs its own evidence in the preview (rendered with .item and styled in CSS) before it is used.",
+    "Modifiers of .nav are .alt. A modifier outside this list needs its own evidence in the preview (rendered with .nav and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--card",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--secondary",
+    "--shadow-sm",
+    "--sidebar",
+    "--sidebar-border",
+    "--sidebar-foreground",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-bottom-nav.html",
+      "classes": [
+        "active",
+        "alt",
+        "disabled",
+        "home",
+        "icon",
+        "item",
+        "nav",
+        "profile",
+        "stats",
+        "text",
+        "train"
+      ]
     },
-    {
-      "name": "Destination=Training, State=Inactive",
-      "layout": "icon over label",
-      "copy": "Train"
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-bottom-nav.html",
+    "source": "preview/component-bottom-nav.html",
+    "css": {
+      "file": "components.css",
+      "marker": "bottom-nav"
     },
-    {
-      "name": "Destination=Stats, State=Inactive",
-      "layout": "icon over label",
-      "copy": "Stats"
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "bar",
+        "item",
+        "icon",
+        "label"
+      ],
+      "variantDimensions": {
+        "destination": [
+          "home",
+          "training",
+          "stats",
+          "profile"
+        ],
+        "state": [
+          "active",
+          "inactive"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 4,
+    "evidence": "AI-inferred from app kit type and consumer fitness usage pattern.",
+    "childComponents": [],
+    "cssVariables": [
+      "background",
+      "foreground",
+      "muted-foreground",
+      "border",
+      "primary",
+      "secondary",
+      "sidebar",
+      "sidebar-foreground",
+      "radius"
+    ],
+    "structures": [
+      {
+        "name": "Destination=Home, State=Active",
+        "layout": "icon over label",
+        "copy": "Home"
+      },
+      {
+        "name": "Destination=Training, State=Inactive",
+        "layout": "icon over label",
+        "copy": "Train"
+      },
+      {
+        "name": "Destination=Stats, State=Inactive",
+        "layout": "icon over label",
+        "copy": "Stats"
+      }
+    ]
+  }
 }

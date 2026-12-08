@@ -1,54 +1,201 @@
 {
+  "schemaVersion": 2,
   "slug": "navigation",
   "name": "Navigation",
   "category": "navigation",
-  "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
-  "keyInsightSeed": "Navigation should feel editorial and compact, using contrast shifts instead of bright fills.",
-  "anatomy": [
-    "brand-mark",
-    "primary-links",
-    "workspace-switcher",
-    "utility-actions"
-  ],
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
   "variantDimensions": [
     {
-      "name": "placement",
+      "name": "nav modifier",
+      "root": "nav",
       "values": [
         "topbar",
-        "section-nav"
-      ]
-    },
-    {
-      "name": "state",
-      "values": [
-        "default",
-        "active"
-      ]
+        "section"
+      ],
+      "evidence": "Classes rendered together with .nav in preview/component-navigation.html and styled in its marker block."
     }
   ],
-  "variants": [
-    {
-      "id": "topbar",
-      "items": [
-        "Overview",
-        "Deployments",
-        "Observability",
-        "Settings"
-      ]
-    },
-    {
-      "id": "section-nav",
-      "items": [
-        "Usage",
-        "Domains",
-        "Functions"
+  "coverageMatrix": {
+    "source": "preview/component-navigation.html",
+    "representativeSelectors": [
+      ".nav",
+      ".topbar",
+      ".section",
+      ".brand",
+      ".meta",
+      ".links",
+      ".item",
+      ".item:hover",
+      ".item:focus-visible",
+      ".item.active",
+      ".item.disabled"
+    ],
+    "cssRuleCount": 11
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".item.active"
+      ],
+      "disabled": [
+        ".item.disabled"
+      ],
+      "focus-visible": [
+        ".item:focus-visible"
+      ],
+      "hover": [
+        ".item:hover"
       ]
     }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".nav.topbar",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".nav.section",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
-  "uiCopySamples": [
-    "Overview",
-    "Deployments",
-    "Observability",
-    "Settings"
-  ]
+  "anatomy": {
+    "source": "preview/component-navigation.html",
+    "selectors": [
+      ".nav",
+      ".brand",
+      ".meta",
+      ".links",
+      ".item"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-navigation.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .nav are .topbar, .section. A modifier outside this list needs its own evidence in the preview (rendered with .nav and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--card",
+    "--font-sans",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-2xs",
+    "--shadow-xs"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-navigation.html",
+      "classes": [
+        "active",
+        "brand",
+        "disabled",
+        "item",
+        "links",
+        "meta",
+        "nav",
+        "section",
+        "topbar"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-navigation.html",
+    "source": "preview/component-navigation.html",
+    "css": {
+      "file": "components.css",
+      "marker": "navigation"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "brand-mark",
+        "primary-links",
+        "workspace-switcher",
+        "utility-actions"
+      ],
+      "variantDimensions": [
+        {
+          "name": "placement",
+          "values": [
+            "topbar",
+            "section-nav"
+          ]
+        },
+        {
+          "name": "state",
+          "values": [
+            "default",
+            "active"
+          ]
+        }
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
+    "keyInsightSeed": "Navigation should feel editorial and compact, using contrast shifts instead of bright fills.",
+    "variants": [
+      {
+        "id": "topbar",
+        "items": [
+          "Overview",
+          "Deployments",
+          "Observability",
+          "Settings"
+        ]
+      },
+      {
+        "id": "section-nav",
+        "items": [
+          "Usage",
+          "Domains",
+          "Functions"
+        ]
+      }
+    ],
+    "uiCopySamples": [
+      "Overview",
+      "Deployments",
+      "Observability",
+      "Settings"
+    ]
+  }
 }

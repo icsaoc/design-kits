@@ -1,65 +1,223 @@
 {
+  "schemaVersion": 2,
   "slug": "search-input",
   "name": "Search Input",
-  "purpose": "Compact search and filter entry for navigation rails, command bars, and content lists.",
-  "variantDimensions": {
-    "style": [
-      "default",
-      "filled",
-      "toolbar"
-    ],
-    "state": [
-      "idle",
-      "focus",
-      "filled",
-      "disabled",
-      "error"
-    ],
-    "adornment": [
-      "leading-icon",
-      "leading-icon-with-shortcut",
-      "leading-icon-with-clear"
-    ]
-  },
-  "structures": [
+  "category": "form",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Toolbar Search",
-      "anatomy": [
-        "field",
-        "leading-search-icon",
-        "text-value",
-        "shortcut-chip"
+      "name": "search modifier",
+      "root": "search",
+      "values": [
+        "filled"
       ],
-      "notes": "A narrow input used in top bars and utility rows."
+      "evidence": "Classes rendered together with .search in preview/component-search-input.html and styled in its marker block."
     },
     {
-      "name": "Panel Filter Input",
-      "anatomy": [
-        "field",
-        "label",
-        "helper-text"
+      "name": "helper modifier",
+      "root": "helper",
+      "values": [
+        "err"
       ],
-      "notes": "Supports filter panels and quick settings forms."
-    },
-    {
-      "name": "Search With Clear",
-      "anatomy": [
-        "field",
-        "leading-search-icon",
-        "text-value",
-        "clear-button"
-      ],
-      "notes": "Useful when the interface maintains a persistent query."
+      "evidence": "Classes rendered together with .helper in preview/component-search-input.html and styled in its marker block."
     }
   ],
-  "contentExamples": [
-    "搜索...",
-    "搜索会话",
-    "筛选历史对话"
+  "coverageMatrix": {
+    "source": "preview/component-search-input.html",
+    "representativeSelectors": [
+      ".search",
+      ".search input",
+      ".search input::placeholder",
+      ".search:focus-within",
+      ".filled",
+      ".disabled",
+      ".disabled input",
+      ".error",
+      ".error:focus-within",
+      ".helper",
+      ".helper.err",
+      ".kbd",
+      ".clear",
+      ".clear:hover",
+      ".icon"
+    ],
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "error",
+      "focus",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled",
+        ".disabled input"
+      ],
+      "error": [
+        ".error",
+        ".error:focus-within"
+      ],
+      "focus": [
+        ".search:focus-within",
+        ".error:focus-within"
+      ],
+      "hover": [
+        ".clear:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".search.filled",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".helper.err",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
-  "interactionNotes": [
-    "Use the border and input tokens rather than elevation to separate the field from its background.",
-    "The ring token should be the primary focus affordance."
+  "anatomy": {
+    "source": "preview/component-search-input.html",
+    "selectors": [
+      ".search",
+      ".search input",
+      ".helper",
+      ".kbd",
+      ".clear",
+      ".icon"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-search-input.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "category": "form"
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, error, focus, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .search are .filled. A modifier outside this list needs its own evidence in the preview (rendered with .search and styled in CSS) before it is used.",
+    "Modifiers of .helper are .err. A modifier outside this list needs its own evidence in the preview (rendered with .helper and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .group, .label, .stack) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--card",
+    "--destructive",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--ring"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-search-input.html",
+      "classes": [
+        "clear",
+        "disabled",
+        "err",
+        "error",
+        "filled",
+        "helper",
+        "icon",
+        "kbd",
+        "search"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-search-input.html",
+    "source": "preview/component-search-input.html",
+    "css": {
+      "file": "components.css",
+      "marker": "search-input"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "style": [
+          "default",
+          "filled",
+          "toolbar"
+        ],
+        "state": [
+          "idle",
+          "focus",
+          "filled",
+          "disabled",
+          "error"
+        ],
+        "adornment": [
+          "leading-icon",
+          "leading-icon-with-shortcut",
+          "leading-icon-with-clear"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Compact search and filter entry for navigation rails, command bars, and content lists.",
+    "structures": [
+      {
+        "name": "Toolbar Search",
+        "anatomy": [
+          "field",
+          "leading-search-icon",
+          "text-value",
+          "shortcut-chip"
+        ],
+        "notes": "A narrow input used in top bars and utility rows."
+      },
+      {
+        "name": "Panel Filter Input",
+        "anatomy": [
+          "field",
+          "label",
+          "helper-text"
+        ],
+        "notes": "Supports filter panels and quick settings forms."
+      },
+      {
+        "name": "Search With Clear",
+        "anatomy": [
+          "field",
+          "leading-search-icon",
+          "text-value",
+          "clear-button"
+        ],
+        "notes": "Useful when the interface maintains a persistent query."
+      }
+    ],
+    "contentExamples": [
+      "搜索...",
+      "搜索会话",
+      "筛选历史对话"
+    ],
+    "interactionNotes": [
+      "Use the border and input tokens rather than elevation to separate the field from its background.",
+      "The ring token should be the primary focus affordance."
+    ]
+  }
 }

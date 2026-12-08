@@ -1,58 +1,178 @@
 {
+  "schemaVersion": 2,
   "slug": "input",
   "name": "Input",
-  "nameEn": "Input",
   "category": "forms",
-  "summary": "Simple rounded inputs with readable placeholder contrast and visible focus.",
-  "variantCount": 4,
-  "primitiveCount": 2,
-  "variantDimensions": {
-    "size": [
-      "40",
-      "44"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "field modifier",
+      "root": "field",
+      "values": [
+        "small"
+      ],
+      "evidence": "Classes rendered together with .field in preview/component-input.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-input.html",
+    "representativeSelectors": [
+      ".field",
+      ".field.small",
+      ".field:focus-within",
+      ".field.disabled",
+      ".icon",
+      ".clear",
+      ".control",
+      ".control::placeholder"
     ],
-    "state": [
-      "default",
-      "focus",
-      "disabled"
+    "cssRuleCount": 9
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus"
     ],
-    "theme": [
-      "light",
-      "dark"
+    "evidence": {
+      "disabled": [
+        ".field.disabled"
+      ],
+      "focus": [
+        ".field:focus-within"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".field.small",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-input.html",
+    "selectors": [
+      ".field",
+      ".icon",
+      ".clear",
+      ".control"
     ]
   },
-  "cssVariables": [
-    "input",
-    "ring",
-    "muted-foreground",
-    "foreground",
-    "radius-md"
-  ],
-  "uiCopySamples": [
-    "Search products",
-    "Email address",
-    "Track your order"
-  ],
   "structurePatterns": [
     "Neutral outline field with calm background treatment",
     "Focus state relies on ring visibility rather than strong fill shift"
   ],
-  "structures": [
-    {
-      "name": "Search Field",
-      "description": "Single-line field designed for navigation and product lookup.",
-      "anatomy": [
-        "leading-icon",
-        "input",
-        "clear-action"
-      ],
-      "states": [
-        "default",
-        "focus"
-      ],
-      "notes": [
-        "Placeholder stays muted but legible"
+  "usageHints": [
+    "Copy component markup from preview/component-input.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .field are .small. A modifier outside this list needs its own evidence in the preview (rendered with .field and styled in CSS) before it is used.",
+    "Preview scaffold classes (.dark, .divider, .label, .row, .surface) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--foreground",
+    "--icon-muted",
+    "--input",
+    "--muted-foreground",
+    "--radius",
+    "--ring",
+    "--shadow-xs",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-input.html",
+      "classes": [
+        "clear",
+        "control",
+        "disabled",
+        "field",
+        "icon",
+        "small"
       ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ]
+  },
+  "provenance": {
+    "preview": "preview/component-input.html",
+    "source": "preview/component-input.html",
+    "css": {
+      "file": "components.css",
+      "marker": "input"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "size": [
+          "40",
+          "44"
+        ],
+        "state": [
+          "default",
+          "focus",
+          "disabled"
+        ],
+        "theme": [
+          "light",
+          "dark"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Input",
+    "summary": "Simple rounded inputs with readable placeholder contrast and visible focus.",
+    "variantCount": 4,
+    "primitiveCount": 2,
+    "cssVariables": [
+      "input",
+      "ring",
+      "muted-foreground",
+      "foreground",
+      "radius-md"
+    ],
+    "uiCopySamples": [
+      "Search products",
+      "Email address",
+      "Track your order"
+    ],
+    "structures": [
+      {
+        "name": "Search Field",
+        "description": "Single-line field designed for navigation and product lookup.",
+        "anatomy": [
+          "leading-icon",
+          "input",
+          "clear-action"
+        ],
+        "states": [
+          "default",
+          "focus"
+        ],
+        "notes": [
+          "Placeholder stays muted but legible"
+        ]
+      }
+    ]
+  }
 }

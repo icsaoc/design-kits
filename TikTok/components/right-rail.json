@@ -3,35 +3,193 @@
   "slug": "right-rail",
   "name": "Right Rail",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "video action rail",
-    "social action stack"
+    {
+      "type": "video action rail",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "social action stack",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "count visibility",
-    "pressed state"
+    {
+      "name": "rail modifier",
+      "root": "rail",
+      "values": [
+        "spin",
+        "liked"
+      ],
+      "evidence": "Classes rendered together with .rail in preview/component-right-rail.html and styled in its marker block."
+    },
+    {
+      "name": "icon modifier",
+      "root": "icon",
+      "values": [
+        "heart"
+      ],
+      "evidence": "Classes rendered together with .icon in preview/component-right-rail.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "rail.root",
-    "rail.avatar",
-    "rail.action",
-    "rail.icon",
-    "rail.count"
+  "coverageMatrix": {
+    "source": "preview/component-right-rail.html",
+    "representativeSelectors": [
+      ".rail",
+      ".avatar",
+      ".plus",
+      ".plus iconify-icon",
+      ".action",
+      ".action:hover",
+      ".action:active",
+      ".icon",
+      ".count",
+      ".meta",
+      ".liked .heart",
+      ".disc",
+      ".spin .disc",
+      ".disabled",
+      ".disabled .plus",
+      ".disabled .icon"
+    ],
+    "cssRuleCount": 18
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled",
+        ".disabled .plus",
+        ".disabled .icon"
+      ],
+      "hover": [
+        ".action:hover"
+      ],
+      "pressed": [
+        ".action:active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".rail.spin",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".rail.liked",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".icon.heart",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-right-rail.html",
+    "selectors": [
+      ".rail",
+      ".avatar",
+      ".plus",
+      ".plus iconify-icon",
+      ".action",
+      ".icon",
+      ".count",
+      ".meta",
+      ".disc",
+      ".spin .disc"
+    ]
+  },
   "structurePatterns": [
     "Stack actions vertically with stable hit targets.",
     "Use on-media color and subtle translucent surfaces."
   ],
   "usageHints": [
     "Stack actions vertically with stable hit targets.",
-    "Use on-media color and subtle translucent surfaces."
+    "Use on-media color and subtle translucent surfaces.",
+    "Copy component markup from preview/component-right-rail.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .rail are .spin, .liked. A modifier outside this list needs its own evidence in the preview (rendered with .rail and styled in CSS) before it is used.",
+    "Modifiers of .icon are .heart. A modifier outside this list needs its own evidence in the preview (rendered with .icon and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--font-mono",
+    "--muted-foreground",
+    "--on-media",
+    "--primary",
+    "--tk-black-1000",
+    "--video-bg"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-right-rail.html",
+      "classes": [
+        "action",
+        "avatar",
+        "count",
+        "disabled",
+        "disc",
+        "heart",
+        "icon",
+        "liked",
+        "meta",
+        "plus",
+        "rail",
+        "spin",
+        "static"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-right-rail.html",
+    "source": "preview/component-right-rail.html",
+    "css": {
+      "file": "components.css",
+      "marker": "right-rail"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "rail.root",
+        "rail.avatar",
+        "rail.action",
+        "rail.icon",
+        "rail.count"
+      ],
+      "variantDimensions": [
+        "count visibility",
+        "pressed state"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

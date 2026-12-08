@@ -1,48 +1,222 @@
 {
+  "schemaVersion": 2,
   "slug": "table",
   "name": "Table",
   "category": "Data Display",
-  "variantCount": 5,
-  "evidence": "AI-inferred from dashboard product type and chart/sidebar token presence.",
-  "anatomy": [
-    "table-shell",
-    "header-row",
-    "data-row",
-    "status-pill",
-    "cell-meta"
-  ],
-  "variantDimensions": {
-    "density": [
-      "compact",
-      "default"
-    ],
-    "rowState": [
-      "default",
-      "selected",
-      "alert"
-    ],
-    "columns": [
-      "4-col",
-      "5-col"
-    ]
-  },
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Operations Table, Default",
-      "notes": "High-contrast rows with quiet separators."
+      "name": "r modifier",
+      "root": "r",
+      "values": [
+        "sel",
+        "alert"
+      ],
+      "evidence": "Classes rendered together with .r in preview/component-table.html and styled in its marker block."
     },
     {
-      "name": "Alert Table, Highlighted",
-      "notes": "Uses destructive accents for urgent records."
+      "name": "table modifier",
+      "root": "table",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .table in preview/component-table.html and styled in its marker block."
     },
     {
-      "name": "Compact Queue Table",
-      "notes": "Optimized for narrow content panels."
+      "name": "pill modifier",
+      "root": "pill",
+      "values": [
+        "down"
+      ],
+      "evidence": "Classes rendered together with .pill in preview/component-table.html and styled in its marker block."
     }
   ],
-  "uiCopySamples": [
-    "Node",
-    "Status",
-    "Uptime"
-  ]
+  "coverageMatrix": {
+    "source": "preview/component-table.html",
+    "representativeSelectors": [
+      ".table",
+      ".table.disabled",
+      ".head",
+      ".r",
+      ".r+.r",
+      ".r.sel",
+      ".r.alert",
+      ".node strong",
+      ".node span",
+      ".meta",
+      ".pill",
+      ".pill.down",
+      ".num",
+      ".compact .head",
+      ".compact .r"
+    ],
+    "cssRuleCount": 16
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        ".table.disabled"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".r.sel",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".r.alert",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".table.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".pill.down",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-table.html",
+    "selectors": [
+      ".table",
+      ".head",
+      ".r",
+      ".r+.r",
+      ".node strong",
+      ".node span",
+      ".meta",
+      ".pill",
+      ".num",
+      ".compact .head",
+      ".compact .r"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .r are .sel, .alert. A modifier outside this list needs its own evidence in the preview (rendered with .r and styled in CSS) before it is used.",
+    "Modifiers of .table are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .table and styled in CSS) before it is used.",
+    "Modifiers of .pill are .down. A modifier outside this list needs its own evidence in the preview (rendered with .pill and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--card",
+    "--destructive",
+    "--destructive-foreground",
+    "--font-mono",
+    "--muted-foreground",
+    "--radius",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-table.html",
+      "classes": [
+        "alert",
+        "compact",
+        "disabled",
+        "down",
+        "head",
+        "meta",
+        "node",
+        "num",
+        "pill",
+        "r",
+        "sel",
+        "table"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-table.html",
+    "source": "preview/component-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "table-shell",
+        "header-row",
+        "data-row",
+        "status-pill",
+        "cell-meta"
+      ],
+      "variantDimensions": {
+        "density": [
+          "compact",
+          "default"
+        ],
+        "rowState": [
+          "default",
+          "selected",
+          "alert"
+        ],
+        "columns": [
+          "4-col",
+          "5-col"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 5,
+    "evidence": "AI-inferred from dashboard product type and chart/sidebar token presence.",
+    "structures": [
+      {
+        "name": "Operations Table, Default",
+        "notes": "High-contrast rows with quiet separators."
+      },
+      {
+        "name": "Alert Table, Highlighted",
+        "notes": "Uses destructive accents for urgent records."
+      },
+      {
+        "name": "Compact Queue Table",
+        "notes": "Optimized for narrow content panels."
+      }
+    ],
+    "uiCopySamples": [
+      "Node",
+      "Status",
+      "Uptime"
+    ]
+  }
 }

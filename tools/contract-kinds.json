@@ -1,0 +1,8 @@
+{
+  "_comment": "The one definition of componentContractKind. validate-kits.py fails on any value outside this list and requires each library-consumption.json to carry the matching meaning verbatim in componentContractKindMeaning.",
+  "preview-contract": "Every components/<slug>.json passed tools/audit-contracts.py against its preview. Use the JSON as the component contract; its state and modifier lists are bounded by preview evidence.",
+  "preview-contract-unaudited": "The specs are labelled preview-contract but are outside the audited set. Treat preview/component-<slug>.html and components.css as the source of truth and read the JSON only as unverified hints.",
+  "structured-spec": "Hand-structured specs that tools/audit-contracts.py does not check. Read them as documented intent and confirm each value against preview/component-<slug>.html before relying on it.",
+  "utility-aggregation": "A spec that aggregates shared utility classes rather than describing one component. Read it for class names; it makes no component contract.",
+  "mixed": "Specs of several kinds. componentContractKinds gives the exact count per kind; each components/<slug>.json states its own sourceKind, so apply the meaning of that kind spec by spec."
+}

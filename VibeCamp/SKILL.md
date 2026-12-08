@@ -25,7 +25,7 @@ If the user invokes this skill without any other guidance, ask them what they wa
 ## Essentials at a glance
 
 
-- solo-design prefix: `vibe` (semantic aliases such as `--vibe-background`, `--vibe-foreground`, and `--vibe-primary` are provided for stable consumption by `fill-html-head.mjs`).
+- Token prefix: `vibe` (semantic aliases such as `--vibe-background`, `--vibe-foreground`, and `--vibe-primary` give consumers a stable, namespaced token API).
 - Color is organized brand-first: `--brand-50` through `--brand-900` lead the palette, with `#f1481e` anchored at `--brand-600` and dark mode promoting a brighter brand step for `--primary`.
 - Radius is one rule: `18px` (`1.125rem`) across cards, buttons, and shell surfaces. The silhouette should feel soft and chunky, not sharp.
 - Spacing base is `4px` (`0.25rem`). Use it to build generous internal padding instead of ultra-dense enterprise compression.

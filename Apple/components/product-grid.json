@@ -1,61 +1,235 @@
 {
+  "schemaVersion": 2,
   "slug": "product-grid",
   "name": "Product Grid",
-  "nameEn": "Product Grid",
   "category": "commerce",
-  "summary": "Four-column merchandising matrix with editorial spacing and measured CTA rhythm.",
-  "variantCount": 4,
-  "primitiveCount": 3,
-  "variantDimensions": {
-    "columns": [
-      "2",
-      "4"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "grid modifier",
+      "root": "grid",
+      "values": [
+        "grid-4",
+        "grid-2"
+      ],
+      "evidence": "Classes rendered together with .grid in preview/component-product-grid.html and styled in its marker block."
+    },
+    {
+      "name": "price modifier",
+      "root": "price",
+      "values": [
+        "muted"
+      ],
+      "evidence": "Classes rendered together with .price in preview/component-product-grid.html and styled in its marker block."
+    },
+    {
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "story"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-product-grid.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-product-grid.html",
+    "representativeSelectors": [
+      ".grid",
+      ".grid-4",
+      ".grid-2",
+      ".card",
+      ".card:hover",
+      ".media",
+      ".story .media",
+      ".eyebrow",
+      ".title",
+      ".price",
+      ".cta",
+      ".muted",
+      ".is-disabled"
     ],
-    "content": [
-      "product",
-      "story"
+    "cssRuleCount": 13
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
     ],
-    "theme": [
-      "light",
-      "dark"
+    "evidence": {
+      "disabled": [
+        ".is-disabled"
+      ],
+      "hover": [
+        ".card:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".grid.grid-4",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".grid.grid-2",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".price.muted",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.story",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-product-grid.html",
+    "selectors": [
+      ".grid",
+      ".card",
+      ".media",
+      ".story .media",
+      ".eyebrow",
+      ".title",
+      ".price",
+      ".cta"
     ]
   },
-  "cssVariables": [
-    "background",
-    "card",
-    "border",
-    "primary",
-    "foreground",
-    "muted-foreground"
-  ],
-  "uiCopySamples": [
-    "New this season",
-    "From $999",
-    "Compare all models"
-  ],
   "structurePatterns": [
     "Square media-first cells with centered product focus",
     "Price uses tabular figures for scanning",
     "Background count on a page stays tightly limited"
   ],
-  "structures": [
-    {
-      "name": "Merchandising Matrix",
-      "description": "Grid of product cards built for browsing the latest releases.",
-      "anatomy": [
-        "media",
+  "usageHints": [
+    "Copy component markup from preview/component-product-grid.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .grid are .grid-4, .grid-2. A modifier outside this list needs its own evidence in the preview (rendered with .grid and styled in CSS) before it is used.",
+    "Modifiers of .price are .muted. A modifier outside this list needs its own evidence in the preview (rendered with .price and styled in CSS) before it is used.",
+    "Modifiers of .card are .story. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--foreground",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--secondary",
+    "--shadow-xs"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-product-grid.html",
+      "classes": [
+        "card",
+        "cta",
         "eyebrow",
-        "title",
+        "grid",
+        "grid-2",
+        "grid-4",
+        "is-disabled",
+        "media",
+        "muted",
         "price",
-        "cta"
-      ],
-      "states": [
-        "default",
-        "hover"
-      ],
-      "notes": [
-        "One accent color only in CTA moments"
+        "story",
+        "title"
       ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ]
+  },
+  "provenance": {
+    "preview": "preview/component-product-grid.html",
+    "source": "preview/component-product-grid.html",
+    "css": {
+      "file": "components.css",
+      "marker": "product-grid"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "columns": [
+          "2",
+          "4"
+        ],
+        "content": [
+          "product",
+          "story"
+        ],
+        "theme": [
+          "light",
+          "dark"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Product Grid",
+    "summary": "Four-column merchandising matrix with editorial spacing and measured CTA rhythm.",
+    "variantCount": 4,
+    "primitiveCount": 3,
+    "cssVariables": [
+      "background",
+      "card",
+      "border",
+      "primary",
+      "foreground",
+      "muted-foreground"
+    ],
+    "uiCopySamples": [
+      "New this season",
+      "From $999",
+      "Compare all models"
+    ],
+    "structures": [
+      {
+        "name": "Merchandising Matrix",
+        "description": "Grid of product cards built for browsing the latest releases.",
+        "anatomy": [
+          "media",
+          "eyebrow",
+          "title",
+          "price",
+          "cta"
+        ],
+        "states": [
+          "default",
+          "hover"
+        ],
+        "notes": [
+          "One accent color only in CTA moments"
+        ]
+      }
+    ]
+  }
 }

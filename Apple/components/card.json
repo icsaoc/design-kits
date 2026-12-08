@@ -1,77 +1,225 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
-  "nameEn": "Card",
   "category": "surfaces",
-  "summary": "Quiet containers defined by border and spacing, not by decoration.",
-  "variantCount": 5,
-  "primitiveCount": 3,
-  "variantDimensions": {
-    "density": [
-      "compact",
-      "default",
-      "spacious"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "media-card",
+        "dark"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".card.disabled",
+      ".card.disabled:hover",
+      ".eyebrow",
+      ".meta",
+      ".title",
+      ".body-copy",
+      ".cta",
+      ".media",
+      ".media-card",
+      ".media-card .title",
+      ".price",
+      ".dark"
     ],
-    "surface": [
-      "light",
-      "dark"
+    "cssRuleCount": 14
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
     ],
-    "media": [
-      "text",
-      "image",
-      "mixed"
+    "evidence": {
+      "disabled": [
+        ".card.disabled",
+        ".card.disabled:hover"
+      ],
+      "hover": [
+        ".card:hover",
+        ".card.disabled:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.media-card",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.dark",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".meta",
+      ".title",
+      ".body-copy",
+      ".cta",
+      ".media",
+      ".media-card .title",
+      ".price"
     ]
   },
-  "cssVariables": [
-    "card",
-    "card-foreground",
-    "border",
-    "radius",
-    "shadow-md"
-  ],
-  "uiCopySamples": [
-    "Compare models",
-    "Built for creators",
-    "Education pricing"
-  ],
   "structurePatterns": [
     "1px border defines the edge",
     "Shadow appears only on elevated or floating moments",
     "Large media uses generous inset and aspect-ratio framing"
   ],
-  "structures": [
-    {
-      "name": "Standard Information Card",
-      "description": "Text-forward module with calm neutral surface and precise rhythm.",
-      "anatomy": [
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .media-card, .dark. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--secondary",
+    "--shadow-lg",
+    "--shadow-md",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "body-copy",
+        "card",
+        "cta",
+        "dark",
+        "disabled",
         "eyebrow",
-        "title",
-        "body",
-        "cta"
-      ],
-      "states": [
-        "default"
-      ],
-      "notes": [
-        "Prefer spacing contrast over divider lines"
-      ]
-    },
-    {
-      "name": "Media Card",
-      "description": "Product or lifestyle card with image-led composition and understated copy.",
-      "anatomy": [
         "media",
+        "media-card",
         "meta",
         "price",
-        "cta"
-      ],
-      "states": [
-        "default",
-        "hover"
-      ],
-      "notes": [
-        "No layered gradients inside the card itself"
+        "title"
       ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ]
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "density": [
+          "compact",
+          "default",
+          "spacious"
+        ],
+        "surface": [
+          "light",
+          "dark"
+        ],
+        "media": [
+          "text",
+          "image",
+          "mixed"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Card",
+    "summary": "Quiet containers defined by border and spacing, not by decoration.",
+    "variantCount": 5,
+    "primitiveCount": 3,
+    "cssVariables": [
+      "card",
+      "card-foreground",
+      "border",
+      "radius",
+      "shadow-md"
+    ],
+    "uiCopySamples": [
+      "Compare models",
+      "Built for creators",
+      "Education pricing"
+    ],
+    "structures": [
+      {
+        "name": "Standard Information Card",
+        "description": "Text-forward module with calm neutral surface and precise rhythm.",
+        "anatomy": [
+          "eyebrow",
+          "title",
+          "body",
+          "cta"
+        ],
+        "states": [
+          "default"
+        ],
+        "notes": [
+          "Prefer spacing contrast over divider lines"
+        ]
+      },
+      {
+        "name": "Media Card",
+        "description": "Product or lifestyle card with image-led composition and understated copy.",
+        "anatomy": [
+          "media",
+          "meta",
+          "price",
+          "cta"
+        ],
+        "states": [
+          "default",
+          "hover"
+        ],
+        "notes": [
+          "No layered gradients inside the card itself"
+        ]
+      }
+    ]
+  }
 }

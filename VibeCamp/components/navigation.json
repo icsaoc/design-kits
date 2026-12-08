@@ -1,100 +1,234 @@
 {
+  "schemaVersion": 2,
   "slug": "navigation",
   "name": "Navigation",
   "category": "navigation",
-  "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
-  "anatomy": [
-    "container",
-    "brand",
-    "primary-links",
-    "utility-actions(optional)",
-    "active-indicator"
-  ],
-  "variantDimensions": {
-    "type": [
-      "topbar",
-      "tabs",
-      "segmented"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-navigation.html",
+    "representativeSelectors": [
+      ".bar",
+      ".seg",
+      ".brand",
+      ".links",
+      ".item",
+      ".item.active",
+      ".bar .item:hover",
+      ".seg .item:hover",
+      ".item:focus-visible",
+      ".item[aria-disabled=true]",
+      ".is-disabled .item",
+      ".util",
+      ".seg .item",
+      ".seg .item.active"
     ],
-    "state": [
-      "default",
+    "cssRuleCount": 16
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
       "active",
+      "disabled",
+      "focus-visible",
       "hover"
     ],
-    "density": [
-      "compact",
-      "default",
-      "comfortable"
+    "evidence": {
+      "active": [
+        ".item.active",
+        ".seg .item.active"
+      ],
+      "disabled": [
+        ".item[aria-disabled=true]",
+        ".is-disabled .item"
+      ],
+      "focus-visible": [
+        ".item:focus-visible"
+      ],
+      "hover": [
+        ".bar .item:hover",
+        ".seg .item:hover"
+      ]
+    }
+  },
+  "representativeVariants": [],
+  "anatomy": {
+    "source": "preview/component-navigation.html",
+    "selectors": [
+      ".bar",
+      ".seg",
+      ".brand",
+      ".links",
+      ".item",
+      ".util",
+      ".seg .item"
     ]
   },
-  "structures": [
-    {
-      "name": "Topbar Navigation, Active, Default",
-      "description": "Main navigation row for dashboard sections.",
-      "elements": [
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-navigation.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "CSS rules for classes or elements the preview does not render were left out of the contract: .switch (not in markup: .switch)."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-navigation.html",
+      "classes": [
+        "active",
+        "bar",
+        "brand",
+        "is-disabled",
+        "item",
+        "links",
+        "seg",
+        "util"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-navigation.html",
+    "source": "preview/component-navigation.html",
+    "css": {
+      "file": "components.css",
+      "marker": "navigation"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
         "container",
         "brand",
         "primary-links",
-        "utility-actions"
-      ],
-      "copyExamples": [
-        "Overview",
-        "Program",
-        "Community",
-        "Reports"
-      ],
-      "cssVariables": [
-        "secondary",
-        "secondary-foreground",
-        "border",
-        "ring",
-        "radius",
-        "spacing"
-      ]
-    },
-    {
-      "name": "Tabs Navigation, Active, Compact",
-      "description": "Section-level navigation for content switching.",
-      "elements": [
-        "container",
-        "primary-links",
+        "utility-actions(optional)",
         "active-indicator"
       ],
-      "copyExamples": [
-        "Sessions",
-        "Speakers",
-        "Insights"
-      ],
-      "cssVariables": [
-        "accent",
-        "accent-foreground",
-        "primary",
-        "border",
-        "spacing",
-        "radius"
-      ]
-    },
-    {
-      "name": "Segmented Navigation, Hover, Compact",
-      "description": "Inline mode switcher for filtered views.",
-      "elements": [
-        "container",
-        "primary-links",
-        "active-indicator"
-      ],
-      "copyExamples": [
-        "Daily",
-        "Weekly",
-        "Monthly"
-      ],
-      "cssVariables": [
-        "muted",
-        "foreground",
-        "primary",
-        "border",
-        "radius",
-        "spacing"
-      ]
+      "variantDimensions": {
+        "type": [
+          "topbar",
+          "tabs",
+          "segmented"
+        ],
+        "state": [
+          "default",
+          "active",
+          "hover"
+        ],
+        "density": [
+          "compact",
+          "default",
+          "comfortable"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
+    "structures": [
+      {
+        "name": "Topbar Navigation, Active, Default",
+        "description": "Main navigation row for dashboard sections.",
+        "elements": [
+          "container",
+          "brand",
+          "primary-links",
+          "utility-actions"
+        ],
+        "copyExamples": [
+          "Overview",
+          "Program",
+          "Community",
+          "Reports"
+        ],
+        "cssVariables": [
+          "secondary",
+          "secondary-foreground",
+          "border",
+          "ring",
+          "radius",
+          "spacing"
+        ]
+      },
+      {
+        "name": "Tabs Navigation, Active, Compact",
+        "description": "Section-level navigation for content switching.",
+        "elements": [
+          "container",
+          "primary-links",
+          "active-indicator"
+        ],
+        "copyExamples": [
+          "Sessions",
+          "Speakers",
+          "Insights"
+        ],
+        "cssVariables": [
+          "accent",
+          "accent-foreground",
+          "primary",
+          "border",
+          "spacing",
+          "radius"
+        ]
+      },
+      {
+        "name": "Segmented Navigation, Hover, Compact",
+        "description": "Inline mode switcher for filtered views.",
+        "elements": [
+          "container",
+          "primary-links",
+          "active-indicator"
+        ],
+        "copyExamples": [
+          "Daily",
+          "Weekly",
+          "Monthly"
+        ],
+        "cssVariables": [
+          "muted",
+          "foreground",
+          "primary",
+          "border",
+          "radius",
+          "spacing"
+        ]
+      }
+    ]
+  }
 }

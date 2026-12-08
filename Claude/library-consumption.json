@@ -11,14 +11,15 @@
     "ui_kits/{type}/index.html"
   ],
   "notes": [
-    "Created during zip structure repair because the file was missing."
+    "Consumption map for this kit: read order, token sources and allowed components."
   ],
   "schemaVersion": 1,
   "tokenSource": "css.json",
   "tokenCSS": "colors_and_type.css",
   "componentsCSS": "components.css",
   "componentIndex": "components/index.json",
-  "componentContractKind": "legacy-json",
+  "componentContractKind": "preview-contract",
+  "componentContractKindMeaning": "Every components/<slug>.json passed tools/audit-contracts.py against its preview. Use the JSON as the component contract; its state and modifier lists are bounded by preview evidence.",
   "previewFiles": [
     "preview/component-badge.html",
     "preview/component-button.html",
@@ -40,7 +41,7 @@
     "themeCss": "colors_and_type.css",
     "componentCss": "components.css",
     "fillHtmlHead": "supported",
-    "notes": "Prefixed semantic aliases are intentionally added for solo-design fill-html-head.mjs prefix detection."
+    "notes": "Prefixed semantic aliases give consumers a stable, namespaced token API."
   },
   "recommendedReadOrder": [
     "colors_and_type.css",

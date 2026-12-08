@@ -15,7 +15,7 @@
    ============================================================ */
 :root {
   
-  /* solo-design consumption aliases: explicit prefix for fill-html-head.mjs */
+  /* Prefixed semantic aliases: a stable, namespaced token API for consumers */
   --claude-background: var(--background, #ffffff);
   --claude-foreground: var(--foreground, #0f172a);
   --claude-card: var(--card, var(--background));

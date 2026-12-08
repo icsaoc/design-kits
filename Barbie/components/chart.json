@@ -1,47 +1,330 @@
 {
+  "schemaVersion": 2,
   "slug": "chart",
   "name": "Chart",
   "category": "data-visualization",
-  "evidence": "AI-inferred from dashboard preset and chart tokens",
-  "anatomy": [
-    "title",
-    "legend",
-    "plot area",
-    "tooltip hint"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "bar c-scale",
+      "root": "bar",
+      "values": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "evidence": "Numeric utility classes rendered with .bar in preview/component-chart.html; a value scale, not a variant set."
+    },
+    {
+      "name": "bar h-scale",
+      "root": "bar",
+      "values": [
+        "h38",
+        "h50",
+        "h55",
+        "h58",
+        "h61",
+        "h68",
+        "h76"
+      ],
+      "evidence": "Numeric utility classes rendered with .bar in preview/component-chart.html; a value scale, not a variant set."
+    },
+    {
+      "name": "swatch c-scale",
+      "root": "swatch",
+      "values": [
+        "c1",
+        "c3",
+        "c5"
+      ],
+      "evidence": "Numeric utility classes rendered with .swatch in preview/component-chart.html; a value scale, not a variant set."
+    }
   ],
-  "cssVariables": [
-    "chart-1",
-    "chart-2",
-    "chart-3",
-    "chart-4",
-    "chart-5",
-    "muted-foreground",
-    "card",
-    "radius"
-  ],
-  "variantDimensions": {
-    "type": [
-      "bar",
-      "line",
-      "donut"
+  "coverageMatrix": {
+    "source": "preview/component-chart.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".muted",
+      ".top",
+      ".eyebrow",
+      ".value",
+      ".bars",
+      ".bar",
+      ".c1",
+      ".c2",
+      ".c3",
+      ".c4",
+      ".c5",
+      ".h38",
+      ".h50",
+      ".h55",
+      ".h58",
+      ".h61",
+      ".h68",
+      ".h76",
+      ".line",
+      ".line svg",
+      ".line path",
+      ".line circle",
+      ".donut",
+      ".donut:after",
+      ".legend",
+      ".swatch"
     ],
-    "emphasis": [
-      "single-metric",
-      "comparison"
+    "cssRuleCount": 28
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".muted"
+      ],
+      "hover": [
+        ".card:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".bar.c5",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h38",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.c3",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h58",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.c1",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h76",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.c2",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h68",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.c4",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h50",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h61",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h55",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".swatch.c1",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".swatch.c3",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".swatch.c5",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-chart.html",
+    "selectors": [
+      ".card",
+      ".top",
+      ".eyebrow",
+      ".value",
+      ".bars",
+      ".bar",
+      ".line",
+      ".line svg",
+      ".line path",
+      ".line circle",
+      ".donut",
+      ".legend",
+      ".swatch"
     ]
   },
-  "structures": [
-    {
-      "name": "Bar, Comparison",
-      "description": "Campaign bars using saturated pink scale."
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-chart.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "The c-scale on .bar (.c1, .c2, .c3, .c4, .c5) is a numeric utility scale rendered by the preview; its classes carry values, not variants. A step the preview lacks needs its utility class added to the preview first.",
+    "The h-scale on .bar (.h38, .h50, .h55, .h58, .h61, .h68, .h76) is a numeric utility scale rendered by the preview; its classes carry values, not variants. A step the preview lacks needs its utility class added to the preview first.",
+    "The c-scale on .swatch (.c1, .c3, .c5) is a numeric utility scale rendered by the preview; its classes carry values, not variants. A step the preview lacks needs its utility class added to the preview first.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--border",
+    "--card",
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--chart-5",
+    "--muted-foreground",
+    "--primary",
+    "--radius",
+    "--shadow-md",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chart.html",
+      "classes": [
+        "bar",
+        "bars",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "card",
+        "donut",
+        "eyebrow",
+        "h38",
+        "h50",
+        "h55",
+        "h58",
+        "h61",
+        "h68",
+        "h76",
+        "legend",
+        "line",
+        "muted",
+        "swatch",
+        "top",
+        "value"
+      ]
     },
-    {
-      "name": "Line, Single Metric",
-      "description": "Trend line on soft card background."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-chart.html",
+    "source": "preview/component-chart.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chart"
     },
-    {
-      "name": "Donut, Comparison",
-      "description": "Segment split with glossy accent wedges."
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "title",
+        "legend",
+        "plot area",
+        "tooltip hint"
+      ],
+      "variantDimensions": {
+        "type": [
+          "bar",
+          "line",
+          "donut"
+        ],
+        "emphasis": [
+          "single-metric",
+          "comparison"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred from dashboard preset and chart tokens",
+    "cssVariables": [
+      "chart-1",
+      "chart-2",
+      "chart-3",
+      "chart-4",
+      "chart-5",
+      "muted-foreground",
+      "card",
+      "radius"
+    ],
+    "structures": [
+      {
+        "name": "Bar, Comparison",
+        "description": "Campaign bars using saturated pink scale."
+      },
+      {
+        "name": "Line, Single Metric",
+        "description": "Trend line on soft card background."
+      },
+      {
+        "name": "Donut, Comparison",
+        "description": "Segment split with glossy accent wedges."
+      }
+    ]
+  }
 }

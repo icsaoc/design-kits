@@ -1,49 +1,188 @@
 {
+  "schemaVersion": 2,
   "slug": "chart",
   "name": "Chart",
   "category": "data-viz",
-  "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
-  "keyInsightSeed": "Charts reserve the blue scale for insight moments inside an otherwise monochrome UI.",
-  "anatomy": [
-    "chart-title",
-    "plot-area",
-    "series",
-    "legend",
-    "tooltip"
-  ],
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
   "variantDimensions": [
     {
-      "name": "type",
+      "name": "bar modifier",
+      "root": "bar",
       "values": [
+        "alt"
+      ],
+      "evidence": "Classes rendered together with .bar in preview/component-chart.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-chart.html",
+    "representativeSelectors": [
+      ".chart",
+      ".chart[aria-disabled=\"true\"]",
+      ".head",
+      ".legend",
+      ".axis",
+      ".title",
+      ".bars",
+      ".bar",
+      ".bar.alt",
+      ".dot",
+      ".line",
+      ".line svg",
+      ".chip"
+    ],
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        ".chart[aria-disabled=\"true\"]"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".bar.alt",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-chart.html",
+    "selectors": [
+      ".chart",
+      ".head",
+      ".legend",
+      ".axis",
+      ".title",
+      ".bars",
+      ".bar",
+      ".dot",
+      ".line",
+      ".line svg",
+      ".chip"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-chart.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .bar are .alt. A modifier outside this list needs its own evidence in the preview (rendered with .bar and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "CSS rules for classes or elements the preview does not render were left out of the contract: .meta (not in markup: .meta)."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--input",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chart.html",
+      "classes": [
+        "alt",
+        "axis",
         "bar",
+        "bars",
+        "chart",
+        "chip",
+        "dot",
+        "head",
+        "legend",
         "line",
-        "area"
+        "title"
       ]
     },
-    {
-      "name": "context",
-      "values": [
-        "traffic",
-        "latency",
-        "errors"
-      ]
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ],
-  "variants": [
-    {
-      "id": "traffic-bar",
-      "type": "bar",
-      "title": "Edge Requests"
+  },
+  "provenance": {
+    "preview": "preview/component-chart.html",
+    "source": "preview/component-chart.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chart"
     },
-    {
-      "id": "latency-line",
-      "type": "line",
-      "title": "Latency Trend"
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "chart-title",
+        "plot-area",
+        "series",
+        "legend",
+        "tooltip"
+      ],
+      "variantDimensions": [
+        {
+          "name": "type",
+          "values": [
+            "bar",
+            "line",
+            "area"
+          ]
+        },
+        {
+          "name": "context",
+          "values": [
+            "traffic",
+            "latency",
+            "errors"
+          ]
+        }
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ],
-  "uiCopySamples": [
-    "Edge Requests",
-    "Latency Trend",
-    "Errors"
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
+    "keyInsightSeed": "Charts reserve the blue scale for insight moments inside an otherwise monochrome UI.",
+    "variants": [
+      {
+        "id": "traffic-bar",
+        "type": "bar",
+        "title": "Edge Requests"
+      },
+      {
+        "id": "latency-line",
+        "type": "line",
+        "title": "Latency Trend"
+      }
+    ],
+    "uiCopySamples": [
+      "Edge Requests",
+      "Latency Trend",
+      "Errors"
+    ]
+  }
 }

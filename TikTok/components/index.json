@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "summary": "Recovered component index from preview files during zip structure repair.",
+  "summary": "Component index derived from the preview files in preview/.",
   "components": [
     {
       "slug": "bottom-info",

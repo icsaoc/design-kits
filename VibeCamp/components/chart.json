@@ -1,101 +1,285 @@
 {
+  "schemaVersion": 2,
   "slug": "chart",
   "name": "Chart",
   "category": "data-visualization",
-  "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
-  "anatomy": [
-    "container",
-    "title",
-    "legend",
-    "plot-area",
-    "tooltip(optional)",
-    "summary(optional)"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "d modifier",
+      "root": "d",
+      "values": [
+        "a",
+        "b",
+        "n"
+      ],
+      "evidence": "Classes rendered together with .d in preview/component-chart.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "type": [
-      "bar",
-      "line",
-      "donut"
+  "coverageMatrix": {
+    "source": "preview/component-chart.html",
+    "representativeSelectors": [
+      ".c",
+      ".c:hover",
+      ".m",
+      ".g",
+      ".f",
+      ".t",
+      ".x",
+      ".k",
+      ".d",
+      ".a",
+      ".b",
+      ".n",
+      ".bars",
+      ".bars span",
+      ".bars span:nth-child(1)",
+      ".bars span:nth-child(2)",
+      ".bars span:nth-child(3)",
+      ".bars span:nth-child(4)",
+      ".off",
+      ".s",
+      ".s path",
+      ".w",
+      ".o",
+      ".o:after",
+      ".v"
     ],
-    "density": [
-      "compact",
-      "default"
-    ],
-    "state": [
-      "default",
-      "highlighted"
-    ]
+    "cssRuleCount": 32
   },
-  "structures": [
-    {
-      "name": "Bar Chart, Default, Default",
-      "description": "Operational trend chart with categorical bars.",
-      "elements": [
-        "container",
-        "title",
-        "legend",
-        "plot-area",
-        "summary"
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".off"
       ],
-      "copyExamples": [
-        "Attendance Trend",
-        "Stage Load"
-      ],
-      "cssVariables": [
-        "chart-1",
-        "chart-2",
-        "chart-3",
-        "chart-4",
-        "chart-5",
-        "card",
-        "foreground",
-        "muted-foreground",
-        "spacing"
-      ]
-    },
-    {
-      "name": "Line Chart, Highlighted, Compact",
-      "description": "Weekly trajectory chart with one emphasized series.",
-      "elements": [
-        "container",
-        "title",
-        "plot-area",
-        "tooltip"
-      ],
-      "copyExamples": [
-        "Community Growth",
-        "Repeat Visits"
-      ],
-      "cssVariables": [
-        "chart-2",
-        "chart-3",
-        "chart-5",
-        "foreground",
-        "muted-foreground",
-        "spacing"
-      ]
-    },
-    {
-      "name": "Donut Chart, Default, Default",
-      "description": "Distribution chart for channel or category share.",
-      "elements": [
-        "container",
-        "title",
-        "legend",
-        "plot-area"
-      ],
-      "copyExamples": [
-        "Audience Mix",
-        "Program Share"
-      ],
-      "cssVariables": [
-        "chart-1",
-        "chart-2",
-        "chart-3",
-        "card",
-        "foreground",
-        "spacing"
+      "hover": [
+        ".c:hover"
       ]
     }
-  ]
+  },
+  "representativeVariants": [
+    {
+      "selector": ".d.a",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".d.b",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".d.n",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".c.off",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-chart.html",
+    "selectors": [
+      ".c",
+      ".m",
+      ".g",
+      ".f",
+      ".t",
+      ".x",
+      ".k",
+      ".d",
+      ".bars",
+      ".bars span",
+      ".s",
+      ".s path",
+      ".w",
+      ".o",
+      ".v"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-chart.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .d are .a, .b, .n. A modifier outside this list needs its own evidence in the preview (rendered with .d and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .l, .r) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--card",
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--ring",
+    "--shadow-sm",
+    "--shadow-xs",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chart.html",
+      "classes": [
+        "a",
+        "b",
+        "bars",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "m",
+        "n",
+        "o",
+        "off",
+        "s",
+        "t",
+        "v",
+        "w",
+        "x"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-chart.html",
+    "source": "preview/component-chart.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chart"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "title",
+        "legend",
+        "plot-area",
+        "tooltip(optional)",
+        "summary(optional)"
+      ],
+      "variantDimensions": {
+        "type": [
+          "bar",
+          "line",
+          "donut"
+        ],
+        "density": [
+          "compact",
+          "default"
+        ],
+        "state": [
+          "default",
+          "highlighted"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
+    "structures": [
+      {
+        "name": "Bar Chart, Default, Default",
+        "description": "Operational trend chart with categorical bars.",
+        "elements": [
+          "container",
+          "title",
+          "legend",
+          "plot-area",
+          "summary"
+        ],
+        "copyExamples": [
+          "Attendance Trend",
+          "Stage Load"
+        ],
+        "cssVariables": [
+          "chart-1",
+          "chart-2",
+          "chart-3",
+          "chart-4",
+          "chart-5",
+          "card",
+          "foreground",
+          "muted-foreground",
+          "spacing"
+        ]
+      },
+      {
+        "name": "Line Chart, Highlighted, Compact",
+        "description": "Weekly trajectory chart with one emphasized series.",
+        "elements": [
+          "container",
+          "title",
+          "plot-area",
+          "tooltip"
+        ],
+        "copyExamples": [
+          "Community Growth",
+          "Repeat Visits"
+        ],
+        "cssVariables": [
+          "chart-2",
+          "chart-3",
+          "chart-5",
+          "foreground",
+          "muted-foreground",
+          "spacing"
+        ]
+      },
+      {
+        "name": "Donut Chart, Default, Default",
+        "description": "Distribution chart for channel or category share.",
+        "elements": [
+          "container",
+          "title",
+          "legend",
+          "plot-area"
+        ],
+        "copyExamples": [
+          "Audience Mix",
+          "Program Share"
+        ],
+        "cssVariables": [
+          "chart-1",
+          "chart-2",
+          "chart-3",
+          "card",
+          "foreground",
+          "spacing"
+        ]
+      }
+    ]
+  }
 }

@@ -3,35 +3,149 @@
   "slug": "bottom-info",
   "name": "Bottom Info",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "video metadata panel",
-    "creator info"
+    {
+      "type": "video metadata panel",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "creator info",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "media state",
-    "density"
+    {
+      "name": "stack modifier",
+      "root": "stack",
+      "values": [
+        "long",
+        "reduced"
+      ],
+      "evidence": "Classes rendered together with .stack in preview/component-bottom-info.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "info.root",
-    "info.creator",
-    "info.caption",
-    "info.music",
-    "info.actions"
+  "coverageMatrix": {
+    "source": "preview/component-bottom-info.html",
+    "representativeSelectors": [
+      ".stack",
+      ".top",
+      ".pill",
+      ".caption",
+      ".long .caption",
+      ".hash",
+      ".music",
+      ".music iconify-icon",
+      ".track",
+      ".reduced .track"
+    ],
+    "cssRuleCount": 11
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [],
+    "evidence": {}
+  },
+  "representativeVariants": [
+    {
+      "selector": ".stack.long",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".stack.reduced",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-bottom-info.html",
+    "selectors": [
+      ".stack",
+      ".top",
+      ".pill",
+      ".caption",
+      ".long .caption",
+      ".hash",
+      ".music",
+      ".music iconify-icon",
+      ".track",
+      ".reduced .track"
+    ]
+  },
   "structurePatterns": [
     "Anchor metadata above bottom navigation.",
     "Use on-media foreground and gradients for readability over video."
   ],
   "usageHints": [
     "Anchor metadata above bottom navigation.",
-    "Use on-media foreground and gradients for readability over video."
+    "Use on-media foreground and gradients for readability over video.",
+    "Copy component markup from preview/component-bottom-info.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "The preview renders no interactive states. A state needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .stack are .long, .reduced. A modifier outside this list needs its own evidence in the preview (rendered with .stack and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--on-media",
+    "--secondary",
+    "--video-bg"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-bottom-info.html",
+      "classes": [
+        "caption",
+        "hash",
+        "long",
+        "marquee",
+        "music",
+        "pill",
+        "reduced",
+        "stack",
+        "top",
+        "track"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-bottom-info.html",
+    "source": "preview/component-bottom-info.html",
+    "css": {
+      "file": "components.css",
+      "marker": "bottom-info"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "info.root",
+        "info.creator",
+        "info.caption",
+        "info.music",
+        "info.actions"
+      ],
+      "variantDimensions": [
+        "media state",
+        "density"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

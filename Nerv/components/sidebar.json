@@ -1,47 +1,193 @@
 {
+  "schemaVersion": 2,
   "slug": "sidebar",
   "name": "Sidebar",
   "category": "Navigation",
-  "variantCount": 4,
-  "evidence": "Directly supported by sidebar token family in the source CSS.",
-  "anatomy": [
-    "sidebar-shell",
-    "section-label",
-    "item",
-    "active-pill",
-    "footer-slot"
-  ],
-  "variantDimensions": {
-    "state": [
-      "default",
-      "active"
-    ],
-    "density": [
-      "default",
-      "compact"
-    ],
-    "sectioning": [
-      "single-group",
-      "multi-group"
-    ]
-  },
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Primary Sidebar, Active",
-      "notes": "Uses sidebar-primary and sidebar-accent for hierarchy."
-    },
-    {
-      "name": "Monitoring Sidebar, Compact",
-      "notes": "Dense list optimized for operational dashboards."
-    },
-    {
-      "name": "Utility Sidebar Footer",
-      "notes": "Reserved zone for profile and connection state."
+      "name": "sidebar modifier",
+      "root": "sidebar",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .sidebar in preview/component-sidebar.html and styled in its marker block."
     }
   ],
-  "uiCopySamples": [
-    "Control Grid",
-    "Incidents",
-    "Audit Trail"
-  ]
+  "coverageMatrix": {
+    "source": "preview/component-sidebar.html",
+    "representativeSelectors": [
+      ".sidebar",
+      ".brand",
+      ".section",
+      ".section-label",
+      ".item",
+      ".item:hover",
+      ".item:focus-visible",
+      ".item.active",
+      ".item.disabled",
+      ".meta",
+      ".footer",
+      ".compact .item",
+      ".status"
+    ],
+    "cssRuleCount": 13
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".item.active"
+      ],
+      "disabled": [
+        ".item.disabled"
+      ],
+      "focus-visible": [
+        ".item:focus-visible"
+      ],
+      "hover": [
+        ".item:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".sidebar.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-sidebar.html",
+    "selectors": [
+      ".sidebar",
+      ".brand",
+      ".section",
+      ".section-label",
+      ".item",
+      ".meta",
+      ".footer",
+      ".compact .item",
+      ".status"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-sidebar.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .sidebar are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .sidebar and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--shadow-sm",
+    "--sidebar",
+    "--sidebar-accent",
+    "--sidebar-accent-foreground",
+    "--sidebar-border",
+    "--sidebar-foreground",
+    "--sidebar-primary",
+    "--sidebar-primary-foreground",
+    "--sidebar-ring",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-sidebar.html",
+      "classes": [
+        "active",
+        "brand",
+        "compact",
+        "disabled",
+        "footer",
+        "item",
+        "meta",
+        "section",
+        "section-label",
+        "sidebar",
+        "status"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-sidebar.html",
+    "source": "preview/component-sidebar.html",
+    "css": {
+      "file": "components.css",
+      "marker": "sidebar"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "sidebar-shell",
+        "section-label",
+        "item",
+        "active-pill",
+        "footer-slot"
+      ],
+      "variantDimensions": {
+        "state": [
+          "default",
+          "active"
+        ],
+        "density": [
+          "default",
+          "compact"
+        ],
+        "sectioning": [
+          "single-group",
+          "multi-group"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 4,
+    "evidence": "Directly supported by sidebar token family in the source CSS.",
+    "structures": [
+      {
+        "name": "Primary Sidebar, Active",
+        "notes": "Uses sidebar-primary and sidebar-accent for hierarchy."
+      },
+      {
+        "name": "Monitoring Sidebar, Compact",
+        "notes": "Dense list optimized for operational dashboards."
+      },
+      {
+        "name": "Utility Sidebar Footer",
+        "notes": "Reserved zone for profile and connection state."
+      }
+    ],
+    "uiCopySamples": [
+      "Control Grid",
+      "Incidents",
+      "Audit Trail"
+    ]
+  }
 }

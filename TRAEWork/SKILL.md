@@ -163,5 +163,5 @@ Icon dimensions refer to rendered width and height, regardless of the SVG `viewB
 7. Update these maintenance notes when changing stable `.ds-*` component APIs; call out any breaking change explicitly.
 8. Use local TraeWork SVG assets from `assets/icons/`, and follow the Iconography rules above; do not add external icon libraries.
 9. Preserve Light-mode behavior unless the project explicitly reopens Dark-mode migration.
-10. Keep `components/{slug}.json`, `components/index.json`, `library-consumption.json`, `uikit-plan.json`, and `ui_kits/*/quality-report.json` synchronized when component APIs or UIKit usage changes.
+10. Keep `components/{slug}.json`, `components/index.json`, `library-consumption.json`, and `uikit-plan.json` synchronized when component APIs or UIKit usage changes.
 11. Before shipping, compare against the closest preview or UI kit and verify surface depth, icon size, typography scale, brand color usage, and accessibility labels.

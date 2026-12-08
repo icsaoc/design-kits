@@ -1,41 +1,96 @@
 {
+  "schemaVersion": 2,
   "slug": "button",
   "name": "Button",
   "category": "action",
-  "variantCount": 12,
-  "evidence": "AI-inferred based on fitness app product type and high-contrast action tokens.",
-  "anatomy": [
-    "container",
-    "label",
-    "leadingIcon?"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "btn modifier",
+      "root": "btn",
+      "values": [
+        "btn-primary",
+        "btn-secondary",
+        "btn-lg",
+        "btn-ghost"
+      ],
+      "evidence": "Classes rendered together with .btn in preview/component-button.html and styled in its marker block."
+    }
   ],
-  "childComponents": [],
-  "cssVariables": [
-    "primary",
-    "primary-foreground",
-    "secondary",
-    "secondary-foreground",
-    "accent",
-    "foreground",
-    "border",
-    "ring",
-    "radius",
-    "shadow-sm",
-    "spacing"
+  "coverageMatrix": {
+    "source": "preview/component-button.html",
+    "representativeSelectors": [
+      ".btn",
+      ".btn:focus-visible",
+      ".btn:active",
+      ".btn-primary",
+      ".btn-primary:hover",
+      ".btn-secondary",
+      ".btn-secondary:hover",
+      ".btn-ghost:hover",
+      ".btn-ghost",
+      ".btn-lg",
+      ".btn[disabled]"
+    ],
+    "cssRuleCount": 11
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn[disabled]"
+      ],
+      "focus-visible": [
+        ".btn:focus-visible"
+      ],
+      "hover": [
+        ".btn-primary:hover",
+        ".btn-secondary:hover",
+        ".btn-ghost:hover"
+      ],
+      "pressed": [
+        ".btn:active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".btn.btn-primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.btn-secondary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.btn-lg",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.btn-ghost",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
-  "variantDimensions": {
-    "tone": [
-      "primary",
-      "secondary",
-      "ghost"
-    ],
-    "size": [
-      "md",
-      "lg"
-    ],
-    "state": [
-      "default",
-      "disabled"
+  "anatomy": {
+    "source": "preview/component-button.html",
+    "selectors": [
+      ".btn"
     ]
   },
   "structurePatterns": [
@@ -43,21 +98,118 @@
     "flat rectangular hit area",
     "compact uppercase-ish label rhythm"
   ],
-  "structures": [
-    {
-      "name": "Tone=Primary, State=Default, Size=MD",
-      "layout": "inline-flex, centered",
-      "copy": "Start Workout"
+  "usageHints": [
+    "Copy component markup from preview/component-button.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .btn are .btn-primary, .btn-secondary, .btn-lg, .btn-ghost. A modifier outside this list needs its own evidence in the preview (rendered with .btn and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--border",
+    "--font-sans",
+    "--foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-sm",
+    "--spacing",
+    "--tracking-normal"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-button.html",
+      "classes": [
+        "btn",
+        "btn-ghost",
+        "btn-lg",
+        "btn-primary",
+        "btn-secondary"
+      ]
     },
-    {
-      "name": "Tone=Secondary, State=Default, Size=LG",
-      "layout": "inline-flex, centered",
-      "copy": "View Progress"
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "source": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "button"
     },
-    {
-      "name": "Tone=Ghost, State=Disabled, Size=MD",
-      "layout": "inline-flex, centered",
-      "copy": "Sync Pending"
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "label",
+        "leadingIcon?"
+      ],
+      "variantDimensions": {
+        "tone": [
+          "primary",
+          "secondary",
+          "ghost"
+        ],
+        "size": [
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "disabled"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 12,
+    "evidence": "AI-inferred based on fitness app product type and high-contrast action tokens.",
+    "childComponents": [],
+    "cssVariables": [
+      "primary",
+      "primary-foreground",
+      "secondary",
+      "secondary-foreground",
+      "accent",
+      "foreground",
+      "border",
+      "ring",
+      "radius",
+      "shadow-sm",
+      "spacing"
+    ],
+    "structures": [
+      {
+        "name": "Tone=Primary, State=Default, Size=MD",
+        "layout": "inline-flex, centered",
+        "copy": "Start Workout"
+      },
+      {
+        "name": "Tone=Secondary, State=Default, Size=LG",
+        "layout": "inline-flex, centered",
+        "copy": "View Progress"
+      },
+      {
+        "name": "Tone=Ghost, State=Disabled, Size=MD",
+        "layout": "inline-flex, centered",
+        "copy": "Sync Pending"
+      }
+    ]
+  }
 }

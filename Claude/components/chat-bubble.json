@@ -3,37 +3,168 @@
   "slug": "chat-bubble",
   "name": "Chat Bubble",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "assistant message",
-    "user message",
-    "thread item"
+    {
+      "type": "assistant message",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "user message",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "thread item",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "speaker",
-    "alignment",
-    "density"
+    {
+      "name": "bubble modifier",
+      "root": "bubble",
+      "values": [
+        "user",
+        "assistant"
+      ],
+      "evidence": "Classes rendered together with .bubble in preview/component-chat-bubble.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "thread.root",
-    "message.row",
-    "message.avatar",
-    "message.bubble",
-    "message.meta"
+  "coverageMatrix": {
+    "source": "preview/component-chat-bubble.html",
+    "representativeSelectors": [
+      ".bubble",
+      ".user",
+      ".assistant",
+      ".meta",
+      ".user .meta",
+      ".assistant .meta",
+      ".copy",
+      ".disabled",
+      ".user.disabled",
+      ".user.disabled .meta",
+      ".assistant.disabled",
+      ".thread"
+    ],
+    "cssRuleCount": 14
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled",
+        ".user.disabled",
+        ".user.disabled .meta",
+        ".assistant.disabled"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".bubble.user",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bubble.assistant",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-chat-bubble.html",
+    "selectors": [
+      ".bubble",
+      ".meta",
+      ".user .meta",
+      ".assistant .meta",
+      ".copy",
+      ".thread"
+    ]
+  },
   "structurePatterns": [
     "Assistant bubbles sit on soft surfaces; user bubbles use brand emphasis.",
     "Constrain bubble width and keep line-height editorial."
   ],
   "usageHints": [
     "Assistant bubbles sit on soft surfaces; user bubbles use brand emphasis.",
-    "Constrain bubble width and keep line-height editorial."
+    "Constrain bubble width and keep line-height editorial.",
+    "Copy component markup from preview/component-chat-bubble.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .bubble are .user, .assistant. A modifier outside this list needs its own evidence in the preview (rendered with .bubble and styled in CSS) before it is used.",
+    "Preview scaffold classes (.label, .preview, .row, .section) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--font-sans",
+    "--muted-foreground",
+    "--popover",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chat-bubble.html",
+      "classes": [
+        "assistant",
+        "bubble",
+        "copy",
+        "disabled",
+        "meta",
+        "thread",
+        "user"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-chat-bubble.html",
+    "source": "preview/component-chat-bubble.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chat-bubble"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "thread.root",
+        "message.row",
+        "message.avatar",
+        "message.bubble",
+        "message.meta"
+      ],
+      "variantDimensions": [
+        "speaker",
+        "alignment",
+        "density"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

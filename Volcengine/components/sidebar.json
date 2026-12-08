@@ -14,6 +14,9 @@
     { "state": "expanded" },
     { "state": "collapsed" }
   ],
+  "coverageMatrix": {
+    "source": "preview/ui-sidebar.html"
+  },
   "anatomy": ["sidebar", "sidebar-header", "product-icon", "product-name", "sidebar-menu", "menu-wrapper", "menu-section", "menu-group-block", "group-title", "menu-item", "menu-icon", "menu-text", "menu-chevron", "all-features-btn", "collapse-btn"],
   "structurePatterns": [
     "Vertical flex column with product header at top, scrollable menu area in middle, and collapse toggle at bottom",

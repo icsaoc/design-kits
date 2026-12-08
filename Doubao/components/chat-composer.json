@@ -1,65 +1,200 @@
 {
+  "schemaVersion": 2,
   "slug": "chat-composer",
   "name": "Chat Composer",
-  "purpose": "Prompt entry surface for AI interactions, follow-up questions, and multimodal task composition.",
-  "variantDimensions": {
-    "mode": [
-      "single-line",
-      "multi-line",
-      "tool-enabled"
-    ],
-    "state": [
-      "idle",
-      "focus",
-      "recording",
-      "disabled"
-    ],
-    "attachment": [
-      "none",
-      "file-chip",
-      "tool-chip"
-    ]
-  },
-  "structures": [
+  "category": "ai-interaction",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Prompt Composer",
-      "anatomy": [
-        "container",
-        "prompt-input",
-        "tool-row",
-        "submit-button"
+      "name": "composer-chip modifier",
+      "root": "composer-chip",
+      "values": [
+        "round"
       ],
-      "notes": "A clean prompt entry area that supports quick task execution."
-    },
-    {
-      "name": "Expanded Composer",
-      "anatomy": [
-        "container",
-        "prompt-input",
-        "attachment-row",
-        "action-row"
-      ],
-      "notes": "Used when files, tools, or structured context are attached."
-    },
-    {
-      "name": "Minimal Follow-up Composer",
-      "anatomy": [
-        "container",
-        "prompt-input",
-        "inline-submit"
-      ],
-      "notes": "A lighter variant that works inside conversation views."
+      "evidence": "Classes rendered together with .composer-chip in preview/component-chat-composer.html and styled in its marker block."
     }
   ],
-  "contentExamples": [
-    "发消息或按住空格说话...",
-    "帮我写作",
-    "图像生成",
-    "PPT 生成"
+  "coverageMatrix": {
+    "source": "preview/component-chat-composer.html",
+    "representativeSelectors": [
+      ".composer",
+      ".composer:focus-within",
+      "textarea",
+      "textarea::placeholder",
+      ".tools",
+      ".composer-chip",
+      ".composer-chip:hover",
+      ".composer-chip.round",
+      ".spacer",
+      ".send",
+      ".send:hover",
+      ".voice",
+      ".voice:hover",
+      ".icon"
+    ],
+    "cssRuleCount": 14
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "focus",
+      "hover"
+    ],
+    "evidence": {
+      "focus": [
+        ".composer:focus-within"
+      ],
+      "hover": [
+        ".composer-chip:hover",
+        ".send:hover",
+        ".voice:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".composer-chip.round",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
-  "interactionNotes": [
-    "The composer should feel precise and calm; the primary button is the strongest accent.",
-    "Use border and subtle surface shifts to indicate active state, reserving vivid color for submission."
+  "anatomy": {
+    "source": "preview/component-chat-composer.html",
+    "selectors": [
+      ".composer",
+      "textarea",
+      ".tools",
+      ".composer-chip",
+      ".spacer",
+      ".send",
+      ".voice",
+      ".icon"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-chat-composer.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "category": "ai-interaction"
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are focus, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .composer-chip are .round. A modifier outside this list needs its own evidence in the preview (rendered with .composer-chip and styled in CSS) before it is used.",
+    "Preview scaffold classes (.label, .wrap) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--card",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--ring"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chat-composer.html",
+      "classes": [
+        "composer",
+        "composer-chip",
+        "icon",
+        "round",
+        "send",
+        "spacer",
+        "tools",
+        "voice"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-chat-composer.html",
+    "source": "preview/component-chat-composer.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chat-composer"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "mode": [
+          "single-line",
+          "multi-line",
+          "tool-enabled"
+        ],
+        "state": [
+          "idle",
+          "focus",
+          "recording",
+          "disabled"
+        ],
+        "attachment": [
+          "none",
+          "file-chip",
+          "tool-chip"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Prompt entry surface for AI interactions, follow-up questions, and multimodal task composition.",
+    "structures": [
+      {
+        "name": "Prompt Composer",
+        "anatomy": [
+          "container",
+          "prompt-input",
+          "tool-row",
+          "submit-button"
+        ],
+        "notes": "A clean prompt entry area that supports quick task execution."
+      },
+      {
+        "name": "Expanded Composer",
+        "anatomy": [
+          "container",
+          "prompt-input",
+          "attachment-row",
+          "action-row"
+        ],
+        "notes": "Used when files, tools, or structured context are attached."
+      },
+      {
+        "name": "Minimal Follow-up Composer",
+        "anatomy": [
+          "container",
+          "prompt-input",
+          "inline-submit"
+        ],
+        "notes": "A lighter variant that works inside conversation views."
+      }
+    ],
+    "contentExamples": [
+      "发消息或按住空格说话...",
+      "帮我写作",
+      "图像生成",
+      "PPT 生成"
+    ],
+    "interactionNotes": [
+      "The composer should feel precise and calm; the primary button is the strongest accent.",
+      "Use border and subtle surface shifts to indicate active state, reserving vivid color for submission."
+    ]
+  }
 }

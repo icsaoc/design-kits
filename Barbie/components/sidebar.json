@@ -1,49 +1,217 @@
 {
+  "schemaVersion": 2,
   "slug": "sidebar",
   "name": "Sidebar",
   "category": "navigation",
-  "evidence": "AI-inferred from dashboard preset and sidebar tokens",
-  "anatomy": [
-    "panel",
-    "section label",
-    "nav item",
-    "badge",
-    "footer action"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "s modifier",
+      "root": "s",
+      "values": [
+        "x"
+      ],
+      "evidence": "Classes rendered together with .s in preview/component-sidebar.html and styled in its marker block."
+    }
   ],
-  "cssVariables": [
-    "sidebar",
-    "sidebar-foreground",
-    "sidebar-primary",
-    "sidebar-primary-foreground",
-    "sidebar-accent",
-    "sidebar-accent-foreground",
-    "sidebar-border",
-    "sidebar-ring",
-    "radius"
-  ],
-  "variantDimensions": {
-    "mode": [
-      "expanded",
-      "compact"
+  "coverageMatrix": {
+    "source": "preview/component-sidebar.html",
+    "representativeSelectors": [
+      ".s",
+      ".t",
+      ".n",
+      ".f",
+      ".i",
+      ".c",
+      ".m",
+      ".i:hover",
+      ".c:hover",
+      ".m:hover",
+      ".i:focus-visible",
+      ".c:focus-visible",
+      ".m:focus-visible",
+      ".i[aria-current=page]",
+      ".g",
+      ".i[aria-current=page] .g",
+      ".x",
+      ".x .txt",
+      ".x .g",
+      ".d",
+      ".d .i",
+      ".d .c",
+      ".d .m"
     ],
-    "itemState": [
-      "default",
+    "cssRuleCount": 26
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
       "active",
-      "focused"
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".i[aria-current=page]",
+        ".i[aria-current=page] .g"
+      ],
+      "disabled": [
+        ".d",
+        ".d .i",
+        ".d .c",
+        ".d .m"
+      ],
+      "focus-visible": [
+        ".i:focus-visible",
+        ".c:focus-visible",
+        ".m:focus-visible"
+      ],
+      "hover": [
+        ".i:hover",
+        ".c:hover",
+        ".m:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".s.x",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-sidebar.html",
+    "selectors": [
+      ".s",
+      ".t",
+      ".n",
+      ".f",
+      ".i",
+      ".c",
+      ".m",
+      ".g",
+      ".x .txt",
+      ".x .g"
     ]
   },
-  "structures": [
-    {
-      "name": "Expanded, Active",
-      "description": "Full navigation rail with active pink capsule."
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-sidebar.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .s are .x. A modifier outside this list needs its own evidence in the preview (rendered with .s and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--font-sans",
+    "--radius",
+    "--shadow-md",
+    "--shadow-sm",
+    "--sidebar",
+    "--sidebar-accent",
+    "--sidebar-accent-foreground",
+    "--sidebar-border",
+    "--sidebar-foreground",
+    "--sidebar-primary",
+    "--sidebar-primary-foreground",
+    "--sidebar-ring",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-sidebar.html",
+      "classes": [
+        "c",
+        "d",
+        "f",
+        "g",
+        "i",
+        "m",
+        "n",
+        "s",
+        "t",
+        "txt",
+        "x"
+      ]
     },
-    {
-      "name": "Expanded, Default",
-      "description": "Soft blush section with low-noise inactive links."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-sidebar.html",
+    "source": "preview/component-sidebar.html",
+    "css": {
+      "file": "components.css",
+      "marker": "sidebar"
     },
-    {
-      "name": "Compact, Focused",
-      "description": "Icon-first mini rail with strong focus ring."
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "panel",
+        "section label",
+        "nav item",
+        "badge",
+        "footer action"
+      ],
+      "variantDimensions": {
+        "mode": [
+          "expanded",
+          "compact"
+        ],
+        "itemState": [
+          "default",
+          "active",
+          "focused"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred from dashboard preset and sidebar tokens",
+    "cssVariables": [
+      "sidebar",
+      "sidebar-foreground",
+      "sidebar-primary",
+      "sidebar-primary-foreground",
+      "sidebar-accent",
+      "sidebar-accent-foreground",
+      "sidebar-border",
+      "sidebar-ring",
+      "radius"
+    ],
+    "structures": [
+      {
+        "name": "Expanded, Active",
+        "description": "Full navigation rail with active pink capsule."
+      },
+      {
+        "name": "Expanded, Default",
+        "description": "Soft blush section with low-noise inactive links."
+      },
+      {
+        "name": "Compact, Focused",
+        "description": "Icon-first mini rail with strong focus ring."
+      }
+    ]
+  }
 }

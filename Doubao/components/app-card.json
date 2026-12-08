@@ -1,67 +1,174 @@
 {
+  "schemaVersion": 2,
   "slug": "app-card",
   "name": "App Card",
-  "purpose": "Flexible container for model summaries, task snapshots, metrics, or saved workspace items.",
-  "variantDimensions": {
-    "style": [
-      "default",
-      "accented",
-      "quiet"
+  "category": "content",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-app-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".ic",
+      ".body",
+      ".title",
+      ".desc",
+      ".meta",
+      ".count",
+      ".dot",
+      ".icon"
     ],
-    "density": [
-      "compact",
-      "comfortable"
+    "cssRuleCount": 10
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "hover"
     ],
-    "media": [
-      "none",
-      "icon",
-      "chart-strip"
+    "evidence": {
+      "hover": [
+        ".card:hover"
+      ]
+    }
+  },
+  "representativeVariants": [],
+  "anatomy": {
+    "source": "preview/component-app-card.html",
+    "selectors": [
+      ".card",
+      ".ic",
+      ".body",
+      ".title",
+      ".desc",
+      ".meta",
+      ".count",
+      ".dot",
+      ".icon"
     ]
   },
-  "structures": [
-    {
-      "name": "Summary Card",
-      "anatomy": [
-        "container",
-        "eyebrow",
-        "title",
-        "meta-row",
-        "supporting-text"
-      ],
-      "notes": "Used for recents, pinned agents, or overview metrics."
-    },
-    {
-      "name": "Accent Card",
-      "anatomy": [
-        "container",
-        "accent-band",
-        "title",
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-app-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Preview scaffold classes (.grid) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--border",
+    "--card",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-app-card.html",
+      "classes": [
         "body",
-        "action-row"
-      ],
-      "notes": "Uses the accent family sparingly for highlighted content."
+        "card",
+        "count",
+        "desc",
+        "dot",
+        "ic",
+        "icon",
+        "meta",
+        "title"
+      ]
     },
-    {
-      "name": "Card With Inline Metric",
-      "anatomy": [
-        "container",
-        "title-row",
-        "metric",
-        "delta",
-        "caption"
-      ],
-      "notes": "Supports compact analytics modules."
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ],
-  "contentExamples": [
-    "全能写作助手",
-    "识图生成提示词",
-    "高情商回复",
-    "EXCEL大全"
-  ],
-  "interactionNotes": [
-    "Card surfaces should stay quiet; contrast comes from border, typography, and small color cues.",
-    "Avoid deep shadows because the source token system intentionally keeps elevation restrained."
-  ],
-  "category": "content"
+  },
+  "provenance": {
+    "preview": "preview/component-app-card.html",
+    "source": "preview/component-app-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "app-card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "style": [
+          "default",
+          "accented",
+          "quiet"
+        ],
+        "density": [
+          "compact",
+          "comfortable"
+        ],
+        "media": [
+          "none",
+          "icon",
+          "chart-strip"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Flexible container for model summaries, task snapshots, metrics, or saved workspace items.",
+    "structures": [
+      {
+        "name": "Summary Card",
+        "anatomy": [
+          "container",
+          "eyebrow",
+          "title",
+          "meta-row",
+          "supporting-text"
+        ],
+        "notes": "Used for recents, pinned agents, or overview metrics."
+      },
+      {
+        "name": "Accent Card",
+        "anatomy": [
+          "container",
+          "accent-band",
+          "title",
+          "body",
+          "action-row"
+        ],
+        "notes": "Uses the accent family sparingly for highlighted content."
+      },
+      {
+        "name": "Card With Inline Metric",
+        "anatomy": [
+          "container",
+          "title-row",
+          "metric",
+          "delta",
+          "caption"
+        ],
+        "notes": "Supports compact analytics modules."
+      }
+    ],
+    "contentExamples": [
+      "全能写作助手",
+      "识图生成提示词",
+      "高情商回复",
+      "EXCEL大全"
+    ],
+    "interactionNotes": [
+      "Card surfaces should stay quiet; contrast comes from border, typography, and small color cues.",
+      "Avoid deep shadows because the source token system intentionally keeps elevation restrained."
+    ]
+  }
 }

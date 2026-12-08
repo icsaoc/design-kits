@@ -1,65 +1,257 @@
 {
+  "schemaVersion": 2,
   "slug": "data-table",
   "name": "Data Table",
-  "purpose": "Structured tabular view for tasks, sources, model runs, or evaluation results.",
-  "variantDimensions": {
-    "density": [
-      "compact",
-      "comfortable"
-    ],
-    "rowState": [
-      "default",
-      "hover",
-      "selected",
-      "muted"
-    ],
-    "cellType": [
-      "text",
-      "status",
-      "metric",
-      "action"
-    ]
-  },
-  "structures": [
+  "category": "data-display",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Basic Table",
-      "anatomy": [
-        "header-row",
-        "data-rows",
-        "status-cell",
-        "action-cell"
+      "name": "status-chip modifier",
+      "root": "status-chip",
+      "values": [
+        "run",
+        "ok",
+        "wait"
       ],
-      "notes": "The default management table for dashboard surfaces."
-    },
-    {
-      "name": "Metric Table",
-      "anatomy": [
-        "header-row",
-        "metric-cell",
-        "trend-cell",
-        "action-cell"
-      ],
-      "notes": "Used when comparing usage or model performance."
-    },
-    {
-      "name": "Selectable Table",
-      "anatomy": [
-        "selection-cell",
-        "data-cells",
-        "trailing-actions"
-      ],
-      "notes": "Supports batch operations without adding visual weight."
+      "evidence": "Classes rendered together with .status-chip in preview/component-data-table.html and styled in its marker block."
     }
   ],
-  "contentExamples": [
-    "智能体运行",
-    "对话量",
-    "运行中",
-    "已完成"
+  "coverageMatrix": {
+    "source": "preview/component-data-table.html",
+    "representativeSelectors": [
+      ".panel",
+      ".head",
+      ".head h2",
+      ".head .sub",
+      ".spacer",
+      ".btn",
+      ".btn:hover",
+      "table",
+      "th",
+      "td",
+      "tr:last-child td",
+      "tbody tr",
+      "tbody tr:hover",
+      "tr.selected",
+      ".name",
+      ".ic",
+      ".status-chip",
+      ".status-chip::before",
+      ".ok",
+      ".run",
+      ".wait",
+      ".metric",
+      ".trend-up",
+      ".trend-down",
+      ".muted",
+      ".act",
+      ".act:hover",
+      ".cb",
+      ".icon"
+    ],
+    "cssRuleCount": 29
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "hover",
+      "selected"
+    ],
+    "evidence": {
+      "hover": [
+        ".btn:hover",
+        "tbody tr:hover",
+        ".act:hover"
+      ],
+      "selected": [
+        "tr.selected"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".status-chip.run",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".status-chip.ok",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".status-chip.wait",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
-  "interactionNotes": [
-    "Borders and row backgrounds should create structure; avoid heavy zebra treatments.",
-    "Status chips can borrow chart or accent tokens for softer categorization."
+  "anatomy": {
+    "source": "preview/component-data-table.html",
+    "selectors": [
+      ".panel",
+      ".head",
+      ".head h2",
+      ".head .sub",
+      ".spacer",
+      ".btn",
+      "table",
+      "th",
+      "td",
+      "tbody tr",
+      ".name",
+      ".ic",
+      ".status-chip",
+      ".metric",
+      ".trend-up",
+      ".trend-down",
+      ".muted",
+      ".act",
+      ".cb",
+      ".icon",
+      ".status-chip::before"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-data-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "category": "data-display"
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are hover, selected. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .status-chip are .run, .ok, .wait. A modifier outside this list needs its own evidence in the preview (rendered with .status-chip and styled in CSS) before it is used."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--background",
+    "--border",
+    "--card",
+    "--chart-1",
+    "--chart-2",
+    "--destructive",
+    "--font-mono",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-data-table.html",
+      "classes": [
+        "act",
+        "btn",
+        "cb",
+        "head",
+        "ic",
+        "icon",
+        "metric",
+        "muted",
+        "name",
+        "ok",
+        "panel",
+        "run",
+        "selected",
+        "spacer",
+        "status-chip",
+        "sub",
+        "trend-down",
+        "trend-up",
+        "wait"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-data-table.html",
+    "source": "preview/component-data-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "data-table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "density": [
+          "compact",
+          "comfortable"
+        ],
+        "rowState": [
+          "default",
+          "hover",
+          "selected",
+          "muted"
+        ],
+        "cellType": [
+          "text",
+          "status",
+          "metric",
+          "action"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Structured tabular view for tasks, sources, model runs, or evaluation results.",
+    "structures": [
+      {
+        "name": "Basic Table",
+        "anatomy": [
+          "header-row",
+          "data-rows",
+          "status-cell",
+          "action-cell"
+        ],
+        "notes": "The default management table for dashboard surfaces."
+      },
+      {
+        "name": "Metric Table",
+        "anatomy": [
+          "header-row",
+          "metric-cell",
+          "trend-cell",
+          "action-cell"
+        ],
+        "notes": "Used when comparing usage or model performance."
+      },
+      {
+        "name": "Selectable Table",
+        "anatomy": [
+          "selection-cell",
+          "data-cells",
+          "trailing-actions"
+        ],
+        "notes": "Supports batch operations without adding visual weight."
+      }
+    ],
+    "contentExamples": [
+      "智能体运行",
+      "对话量",
+      "运行中",
+      "已完成"
+    ],
+    "interactionNotes": [
+      "Borders and row backgrounds should create structure; avoid heavy zebra treatments.",
+      "Status chips can borrow chart or accent tokens for softer categorization."
+    ]
+  }
 }

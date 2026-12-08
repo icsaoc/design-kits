@@ -4,6 +4,8 @@
   "uikitPlan": "uikit-plan.json",
   "componentsIndex": "components/index.json",
   "componentContractDir": "components",
+  "componentContractKind": "preview-contract-unaudited",
+  "componentContractKindMeaning": "The specs are labelled preview-contract but are outside the audited set. Treat preview/component-<slug>.html and components.css as the source of truth and read the JSON only as unverified hints.",
   "componentsCss": "components.css",
   "tokenCss": "colors_and_type.css",
   "previewDir": "preview",
@@ -38,8 +40,7 @@
     },
     "uikit": {
       "files": [
-        "ui_kits/{type}/index.html",
-        "ui_kits/{type}/quality-report.json"
+        "ui_kits/{type}/index.html"
       ],
       "copyable": false,
       "purpose": "Page-level visual showcase and component-composition evidence.",
@@ -81,7 +82,6 @@
     "buildFullPageCustomCanvas": {
       "read": [
         "ui_kits/{type}/index.html",
-        "ui_kits/{type}/quality-report.json",
         "components/index.json",
         "preview/component-{slug}.html"
       ],

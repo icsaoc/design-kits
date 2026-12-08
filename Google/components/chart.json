@@ -1,61 +1,265 @@
 {
+  "schemaVersion": 2,
   "slug": "chart",
   "name": "Chart",
-  "nameEn": "Chart",
   "category": "data-visualization",
-  "variantCount": 5,
-  "primitiveCount": 4,
-  "variants": {
-    "type": [
-      "bar",
-      "line",
-      "donut"
-    ],
-    "state": [
-      "default",
-      "highlighted"
-    ]
-  },
-  "variantDimensions": {
-    "type": [
-      "bar",
-      "line",
-      "donut"
-    ],
-    "state": [
-      "default",
-      "highlighted"
-    ]
-  },
-  "evidence": "Directly supported by chart-1 through chart-5 source tokens.",
-  "anatomy": [
-    "frame",
-    "plot",
-    "legend",
-    "axis label"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "c modifier",
+      "root": "c",
+      "values": [
+        "h"
+      ],
+      "evidence": "Classes rendered together with .c in preview/component-chart.html and styled in its marker block."
+    },
+    {
+      "name": "w s-scale",
+      "root": "w",
+      "values": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "evidence": "Numeric utility classes rendered with .w in preview/component-chart.html; a value scale, not a variant set."
+    }
   ],
+  "coverageMatrix": {
+    "source": "preview/component-chart.html",
+    "representativeSelectors": [
+      ".c",
+      ".x",
+      ".h",
+      ".t",
+      ".m b",
+      ".m span",
+      ".p",
+      ".g",
+      ".x .p",
+      ".b",
+      ".b i",
+      ".b i:nth-child(2)",
+      ".b i:nth-child(3)",
+      ".b i:nth-child(4)",
+      ".b i:nth-child(5)",
+      ".q1",
+      ".q2",
+      ".q3",
+      ".q4",
+      ".q5",
+      "svg",
+      ".o",
+      ".n",
+      ".n:after",
+      ".k",
+      ".y",
+      ".w",
+      ".s1",
+      ".s2",
+      ".s3"
+    ],
+    "cssRuleCount": 32
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        ".x",
+        ".x .p"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".c.h",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".w.s1",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".w.s2",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".w.s3",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-chart.html",
+    "selectors": [
+      ".c",
+      ".t",
+      ".m b",
+      ".m span",
+      ".p",
+      ".g",
+      ".b",
+      ".b i",
+      ".q1",
+      ".q2",
+      ".q3",
+      ".q4",
+      ".q5",
+      "svg",
+      ".o",
+      ".n",
+      ".k",
+      ".y",
+      ".w"
+    ]
+  },
   "structurePatterns": [
     "weekly trend",
     "channel mix",
     "goal progress"
   ],
-  "childComponents": [
-    "badge",
-    "tooltip"
+  "usageHints": [
+    "Copy component markup from preview/component-chart.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "structures": [
-    {
-      "name": "Bar Chart",
-      "notes": "Five-color palette used for category comparison."
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .c are .h. A modifier outside this list needs its own evidence in the preview (rendered with .c and styled in CSS) before it is used.",
+    "The s-scale on .w (.s1, .s2, .s3) is a numeric utility scale rendered by the preview; its classes carry values, not variants. A step the preview lacks needs its utility class added to the preview first.",
+    "Preview scaffold classes (.d, .l, .r) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--chart-5",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--radius",
+    "--shadow-md",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chart.html",
+      "classes": [
+        "b",
+        "c",
+        "g",
+        "h",
+        "k",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "s1",
+        "s2",
+        "s3",
+        "t",
+        "w",
+        "x",
+        "y"
+      ]
     },
-    {
-      "name": "Line Trend",
-      "notes": "Primary line with subtle surface grid."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-chart.html",
+    "source": "preview/component-chart.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chart"
     },
-    {
-      "name": "Donut Summary",
-      "notes": "Compact allocation chart for side panels."
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "frame",
+        "plot",
+        "legend",
+        "axis label"
+      ],
+      "variantDimensions": {
+        "type": [
+          "bar",
+          "line",
+          "donut"
+        ],
+        "state": [
+          "default",
+          "highlighted"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ],
-  "keyInsightSeed": "Charts bring the strongest brand color energy and should contrast against otherwise quiet surfaces."
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Chart",
+    "variantCount": 5,
+    "primitiveCount": 4,
+    "variants": {
+      "type": [
+        "bar",
+        "line",
+        "donut"
+      ],
+      "state": [
+        "default",
+        "highlighted"
+      ]
+    },
+    "evidence": "Directly supported by chart-1 through chart-5 source tokens.",
+    "childComponents": [
+      "badge",
+      "tooltip"
+    ],
+    "structures": [
+      {
+        "name": "Bar Chart",
+        "notes": "Five-color palette used for category comparison."
+      },
+      {
+        "name": "Line Trend",
+        "notes": "Primary line with subtle surface grid."
+      },
+      {
+        "name": "Donut Summary",
+        "notes": "Compact allocation chart for side panels."
+      }
+    ],
+    "keyInsightSeed": "Charts bring the strongest brand color energy and should contrast against otherwise quiet surfaces."
+  }
 }

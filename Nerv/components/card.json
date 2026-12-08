@@ -1,48 +1,200 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
   "category": "Containers",
-  "variantCount": 6,
-  "evidence": "AI-inferred from token emphasis on surface, border, radius, and subtle elevation.",
-  "anatomy": [
-    "panel",
-    "eyebrow",
-    "title",
-    "metric",
-    "meta"
-  ],
-  "variantDimensions": {
-    "emphasis": [
-      "default",
-      "accented",
-      "muted"
-    ],
-    "density": [
-      "compact",
-      "comfortable"
-    ],
-    "state": [
-      "default",
-      "hover"
-    ]
-  },
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Metric Card, Default",
-      "notes": "Dark panel with bright data and accent micro-label."
-    },
-    {
-      "name": "Insight Card, Accented",
-      "notes": "Supports chart or status detail inside a framed container."
-    },
-    {
-      "name": "Feed Card, Compact",
-      "notes": "Denser content rhythm for stacked dashboards."
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "accented",
+        "compact",
+        "muted"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
     }
   ],
-  "uiCopySamples": [
-    "Threat Index",
-    "Latency Drift",
-    "Signal Quality"
-  ]
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".card:focus-within",
+      ".eyebrow",
+      ".title",
+      ".metric",
+      ".meta",
+      ".accented",
+      ".muted",
+      ".compact",
+      ".compact .metric",
+      ".is-disabled"
+    ],
+    "cssRuleCount": 12
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".is-disabled"
+      ],
+      "focus": [
+        ".card:focus-within"
+      ],
+      "hover": [
+        ".card:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.accented",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.muted",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".title",
+      ".metric",
+      ".meta",
+      ".compact .metric"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .accented, .compact, .muted. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--color-border",
+    "--color-primary",
+    "--color-surface",
+    "--color-surface-muted",
+    "--color-text-muted",
+    "--font-mono",
+    "--radius-lg",
+    "--shadow-lg",
+    "--shadow-md",
+    "--shadow-sm",
+    "--space-1",
+    "--space-2",
+    "--space-3",
+    "--space-4"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "accented",
+        "card",
+        "compact",
+        "eyebrow",
+        "is-disabled",
+        "meta",
+        "metric",
+        "muted",
+        "title"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "panel",
+        "eyebrow",
+        "title",
+        "metric",
+        "meta"
+      ],
+      "variantDimensions": {
+        "emphasis": [
+          "default",
+          "accented",
+          "muted"
+        ],
+        "density": [
+          "compact",
+          "comfortable"
+        ],
+        "state": [
+          "default",
+          "hover"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 6,
+    "evidence": "AI-inferred from token emphasis on surface, border, radius, and subtle elevation.",
+    "structures": [
+      {
+        "name": "Metric Card, Default",
+        "notes": "Dark panel with bright data and accent micro-label."
+      },
+      {
+        "name": "Insight Card, Accented",
+        "notes": "Supports chart or status detail inside a framed container."
+      },
+      {
+        "name": "Feed Card, Compact",
+        "notes": "Denser content rhythm for stacked dashboards."
+      }
+    ],
+    "uiCopySamples": [
+      "Threat Index",
+      "Latency Drift",
+      "Signal Quality"
+    ]
+  }
 }

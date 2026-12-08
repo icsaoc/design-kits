@@ -3,37 +3,178 @@
   "slug": "card",
   "name": "Card",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "reading card",
-    "editorial sidebar",
-    "review panel"
+    {
+      "type": "reading card",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "editorial sidebar",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "review panel",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "surface depth",
-    "contrast",
-    "content density"
+    {
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "sunken",
+        "emphasis"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "card.root",
-    "card.kicker",
-    "card.title",
-    "card.body",
-    "card.footer"
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".eyebrow",
+      ".title",
+      ".body",
+      ".disabled",
+      ".disabled .eyebrow",
+      ".disabled .title",
+      ".disabled .body",
+      ".sunken",
+      ".sunken .body",
+      ".emphasis",
+      ".emphasis .eyebrow",
+      ".emphasis .body",
+      ".emphasis .title"
+    ],
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled",
+        ".disabled .eyebrow",
+        ".disabled .title",
+        ".disabled .body"
+      ],
+      "hover": [
+        ".card:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.sunken",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.emphasis",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".title",
+      ".body",
+      ".sunken .body",
+      ".emphasis .eyebrow",
+      ".emphasis .body",
+      ".emphasis .title"
+    ]
+  },
   "structurePatterns": [
     "Keep kicker and title in a single vertical rhythm.",
     "Avoid overlapping cards; use stacked sections with explicit gaps."
   ],
   "usageHints": [
     "Keep kicker and title in a single vertical rhythm.",
-    "Avoid overlapping cards; use stacked sections with explicit gaps."
+    "Avoid overlapping cards; use stacked sections with explicit gaps.",
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .sunken, .emphasis. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.label, .preview, .row, .section) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--card",
+    "--font-sans",
+    "--font-serif",
+    "--foreground",
+    "--muted-foreground",
+    "--popover",
+    "--radius",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-lg",
+    "--shadow-sm",
+    "--shadow-xl"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "body",
+        "card",
+        "disabled",
+        "emphasis",
+        "eyebrow",
+        "sunken",
+        "title"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "card.root",
+        "card.kicker",
+        "card.title",
+        "card.body",
+        "card.footer"
+      ],
+      "variantDimensions": [
+        "surface depth",
+        "contrast",
+        "content density"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

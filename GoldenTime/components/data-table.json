@@ -1,1 +1,310 @@
-{"id":"data-table","slug":"data-table","name":"Data Table","category":"data-display","description":"Data tables organize operational records such as invoices, clients, subscriptions, submissions, or campaign performance in a format that remains analytical yet visually aligned with the library's warm editorial character.","summary":"Use the data table for dense comparison, sorting, and review workflows. The component should stay highly legible and structured, with restrained row treatments so numerical patterns remain easier to scan than decorative chrome.","anatomy":["table surface","toolbar","header row","column header","sort indicator","data row","cell","row action","pagination"],"variants":[{"name":"standard","useCase":"General multi-column reports with sorting and pagination."},{"name":"selectable","useCase":"Bulk workflows such as invoice approval, user management, or archive review."},{"name":"compact","useCase":"Dense dashboards where tables sit beside charts or narrative summaries."}],"states":["rest","hover","selected","sorted","empty","loading"],"contentGuidelines":["Prefer clear, business-facing column labels such as Client, Amount, Renewal date, or Status.","Keep row actions consistent from page to page so operational teams build scanning memory.","Use muted supporting text for secondary metadata instead of adding extra columns too early."],"cssVars":{"surface":"--card","text":"--card-foreground","pageBackground":"--background","subtleFill":"--muted","subtleText":"--muted-foreground","rowHover":"--accent","rowHoverText":"--accent-foreground","border":"--border","focusRing":"--ring","radius":"--radius","fontFamily":"--font-sans","spacingUnit":"--spacing"},"layoutGuidelines":{"alignment":"Right-align quantitative columns and left-align descriptive content for quicker financial or operational scanning.","rowDensity":"Maintain enough vertical space to preserve readability, especially because the typeface has strong personality.","stickyHeader":"Sticky headers are appropriate for long report views when the table remains the primary task surface."},"accessibility":{"semantics":"Use native table semantics whenever possible so column and row relationships stay explicit.","sorting":"Expose sort state through aria-sort on the active column header.","selection":"Bulk selection controls must announce counts and selected state clearly."},"compositionNotes":["Tables often live inside cards, but when the table becomes the main page artifact, it can sit directly on the page background with a warm bordered shell.","Accent-based hover states should be soft enough that row text remains easy to parse at speed.","Empty states should still feel editorial and composed, pairing one sentence of explanation with one recovery action."]}
+{
+  "schemaVersion": 2,
+  "slug": "data-table",
+  "name": "Data Table",
+  "category": "data-display",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "status-pill modifier",
+      "root": "status-pill",
+      "values": [
+        "highlight",
+        "warn"
+      ],
+      "evidence": "Classes rendered together with .status-pill in preview/component-data-table.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-data-table.html",
+    "representativeSelectors": [
+      "h1",
+      "h2",
+      "h3",
+      "p",
+      "input",
+      ".shell-table",
+      ".empty-note",
+      ".pagination span",
+      ".mini-meta",
+      ".toolbar-note",
+      ".table-toolbar",
+      ".table-actions",
+      ".pagination",
+      ".toolbar-title",
+      ".search-field",
+      ".filter-chip",
+      ".action-button",
+      ".page-button",
+      ".check",
+      ".filter-chip.active",
+      ".table-wrap",
+      "table",
+      "thead th",
+      ".num",
+      "tbody td",
+      "tbody tr",
+      "tbody tr:last-child td",
+      "tbody tr.hover td",
+      "tbody tr.selected td",
+      ".row-title",
+      ".row-title strong",
+      ".value",
+      ".selected .row-title strong",
+      ".selected .value",
+      ".status-pill",
+      ".status-pill.highlight",
+      ".status-pill.warn",
+      ".sort-label",
+      ".sort-indicator",
+      ".page-group",
+      ".page-button.active",
+      ".selection-cell",
+      ".empty-state",
+      ".loading-state",
+      ".empty-state .action-button",
+      ".loading-state .action-button",
+      ".loading-bars",
+      ".loading-bars span",
+      ".loading-bars span:nth-child(2)",
+      ".loading-bars span:nth-child(3)"
+    ],
+    "cssRuleCount": 66
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "selected"
+    ],
+    "evidence": {
+      "active": [
+        ".filter-chip.active",
+        ".page-button.active"
+      ],
+      "selected": [
+        "tbody tr.selected td",
+        ".selected .row-title strong",
+        ".selected .value"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".status-pill.highlight",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".status-pill.warn",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-data-table.html",
+    "selectors": [
+      "h1",
+      "h2",
+      "h3",
+      "p",
+      "input",
+      ".shell-table",
+      ".empty-note",
+      ".pagination span",
+      ".mini-meta",
+      ".toolbar-note",
+      ".table-toolbar",
+      ".table-actions",
+      ".pagination",
+      ".toolbar-title",
+      ".search-field",
+      ".filter-chip",
+      ".action-button",
+      ".page-button",
+      ".check",
+      ".table-wrap",
+      "table",
+      "thead th",
+      ".num",
+      "tbody td",
+      "tbody tr",
+      "tbody tr.hover td",
+      ".row-title",
+      ".row-title strong",
+      ".value",
+      ".status-pill",
+      ".sort-label",
+      ".sort-indicator",
+      ".page-group",
+      ".selection-cell",
+      ".empty-state",
+      ".loading-state",
+      ".empty-state .action-button",
+      ".loading-state .action-button",
+      ".loading-bars",
+      ".loading-bars span"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-data-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, selected. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .status-pill are .highlight, .warn. A modifier outside this list needs its own evidence in the preview (rendered with .status-pill and styled in CSS) before it is used.",
+    "Preview scaffold classes (.anatomy-grid, .anatomy-note, .annotation, .card, .card-header, .dashboard-bar, .dashboard-kpis, .dashboard-preview, .eyebrow, .footer-note, .guidelines, .hero, .kpi, .lede, .legend-item, .meta, .muted, .page, .panel, .pill, .section-grid, .shell, .spec-card, .state-grid, .token, .token-grid, .token-list, .usage-grid, .variant-grid) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used.",
+    "CSS rules for classes or elements the preview does not render were left out of the contract: h4 (not in markup: <h4>); button (not in markup: <button>); .section-head (not in markup: .section-head); .action-button.primary (not in markup: .primary); tbody tr.loading td (not in markup: .loading); .legend-list (not in markup: .legend-list). Tokens used only by those rules were left out of tokensConsumed: --primary, --primary-foreground."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--secondary",
+    "--shadow-xs",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-data-table.html",
+      "classes": [
+        "action-button",
+        "active",
+        "check",
+        "empty-note",
+        "empty-state",
+        "filter-chip",
+        "highlight",
+        "hover",
+        "loading-bars",
+        "loading-state",
+        "mini-meta",
+        "num",
+        "page-button",
+        "page-group",
+        "pagination",
+        "row-title",
+        "search-field",
+        "selected",
+        "selection-cell",
+        "shell-table",
+        "sort-indicator",
+        "sort-label",
+        "status-pill",
+        "table-actions",
+        "table-toolbar",
+        "table-wrap",
+        "toolbar-note",
+        "toolbar-title",
+        "value",
+        "warn"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-data-table.html",
+    "source": "preview/component-data-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "data-table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "table surface",
+        "toolbar",
+        "header row",
+        "column header",
+        "sort indicator",
+        "data row",
+        "cell",
+        "row action",
+        "pagination"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "id": "data-table",
+    "description": "Data tables organize operational records such as invoices, clients, subscriptions, submissions, or campaign performance in a format that remains analytical yet visually aligned with the library's warm editorial character.",
+    "summary": "Use the data table for dense comparison, sorting, and review workflows. The component should stay highly legible and structured, with restrained row treatments so numerical patterns remain easier to scan than decorative chrome.",
+    "variants": [
+      {
+        "name": "standard",
+        "useCase": "General multi-column reports with sorting and pagination."
+      },
+      {
+        "name": "selectable",
+        "useCase": "Bulk workflows such as invoice approval, user management, or archive review."
+      },
+      {
+        "name": "compact",
+        "useCase": "Dense dashboards where tables sit beside charts or narrative summaries."
+      }
+    ],
+    "states": [
+      "rest",
+      "hover",
+      "selected",
+      "sorted",
+      "empty",
+      "loading"
+    ],
+    "contentGuidelines": [
+      "Prefer clear, business-facing column labels such as Client, Amount, Renewal date, or Status.",
+      "Keep row actions consistent from page to page so operational teams build scanning memory.",
+      "Use muted supporting text for secondary metadata instead of adding extra columns too early."
+    ],
+    "cssVars": {
+      "surface": "--card",
+      "text": "--card-foreground",
+      "pageBackground": "--background",
+      "subtleFill": "--muted",
+      "subtleText": "--muted-foreground",
+      "rowHover": "--accent",
+      "rowHoverText": "--accent-foreground",
+      "border": "--border",
+      "focusRing": "--ring",
+      "radius": "--radius",
+      "fontFamily": "--font-sans",
+      "spacingUnit": "--spacing"
+    },
+    "layoutGuidelines": {
+      "alignment": "Right-align quantitative columns and left-align descriptive content for quicker financial or operational scanning.",
+      "rowDensity": "Maintain enough vertical space to preserve readability, especially because the typeface has strong personality.",
+      "stickyHeader": "Sticky headers are appropriate for long report views when the table remains the primary task surface."
+    },
+    "accessibility": {
+      "semantics": "Use native table semantics whenever possible so column and row relationships stay explicit.",
+      "sorting": "Expose sort state through aria-sort on the active column header.",
+      "selection": "Bulk selection controls must announce counts and selected state clearly."
+    },
+    "compositionNotes": [
+      "Tables often live inside cards, but when the table becomes the main page artifact, it can sit directly on the page background with a warm bordered shell.",
+      "Accent-based hover states should be soft enough that row text remains easy to parse at speed.",
+      "Empty states should still feel editorial and composed, pairing one sentence of explanation with one recovery action."
+    ]
+  }
+}

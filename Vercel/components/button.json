@@ -1,68 +1,229 @@
 {
+  "schemaVersion": 2,
   "slug": "button",
   "name": "Button",
   "category": "actions",
-  "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
-  "keyInsightSeed": "Monochrome actions with a single decisive emphasis tier.",
-  "anatomy": [
-    "label",
-    "leading-icon",
-    "trailing-icon",
-    "focus-ring"
-  ],
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
   "variantDimensions": [
     {
-      "name": "style",
+      "name": "btn modifier",
+      "root": "btn",
       "values": [
         "primary",
         "secondary",
-        "ghost"
-      ]
-    },
-    {
-      "name": "size",
-      "values": [
-        "sm",
-        "md",
-        "lg"
-      ]
-    },
-    {
-      "name": "state",
-      "values": [
-        "default",
-        "hover",
-        "disabled",
-        "loading"
-      ]
+        "ghost",
+        "sm"
+      ],
+      "evidence": "Classes rendered together with .btn in preview/component-button.html and styled in its marker block."
     }
   ],
-  "variants": [
+  "coverageMatrix": {
+    "source": "preview/component-button.html",
+    "representativeSelectors": [
+      ".btn",
+      ".btn:focus-visible",
+      ".btn:disabled",
+      ".primary",
+      ".primary:hover:not(:disabled)",
+      ".primary:active:not(:disabled)",
+      ".secondary",
+      ".secondary:hover:not(:disabled)",
+      ".secondary:active:not(:disabled)",
+      ".ghost",
+      ".ghost:hover:not(:disabled)",
+      ".ghost:active:not(:disabled)",
+      ".sm"
+    ],
+    "cssRuleCount": 13
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn:disabled"
+      ],
+      "focus-visible": [
+        ".btn:focus-visible"
+      ],
+      "hover": [
+        ".primary:hover:not(:disabled)",
+        ".secondary:hover:not(:disabled)",
+        ".ghost:hover:not(:disabled)"
+      ],
+      "pressed": [
+        ".primary:active:not(:disabled)",
+        ".secondary:active:not(:disabled)",
+        ".ghost:active:not(:disabled)"
+      ]
+    }
+  },
+  "representativeVariants": [
     {
-      "id": "primary-md",
-      "label": "Deploy",
-      "style": "primary",
-      "size": "md",
-      "state": "default"
+      "selector": ".btn.primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
     },
     {
-      "id": "secondary-md",
-      "label": "Preview",
-      "style": "secondary",
-      "size": "md",
-      "state": "default"
+      "selector": ".btn.secondary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
     },
     {
-      "id": "ghost-sm",
-      "label": "Rollback",
-      "style": "ghost",
-      "size": "sm",
-      "state": "default"
+      "selector": ".btn.ghost",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.sm",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
     }
   ],
-  "uiCopySamples": [
-    "Deploy",
-    "Preview",
-    "Rollback"
-  ]
+  "anatomy": {
+    "source": "preview/component-button.html",
+    "selectors": [
+      ".btn"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-button.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .btn are .primary, .secondary, .ghost, .sm. A modifier outside this list needs its own evidence in the preview (rendered with .btn and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--font-sans",
+    "--foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-sm",
+    "--spacing",
+    "--tracking-normal"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-button.html",
+      "classes": [
+        "btn",
+        "ghost",
+        "primary",
+        "secondary",
+        "sm"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "source": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "button"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "label",
+        "leading-icon",
+        "trailing-icon",
+        "focus-ring"
+      ],
+      "variantDimensions": [
+        {
+          "name": "style",
+          "values": [
+            "primary",
+            "secondary",
+            "ghost"
+          ]
+        },
+        {
+          "name": "size",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "state",
+          "values": [
+            "default",
+            "hover",
+            "disabled",
+            "loading"
+          ]
+        }
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
+    "keyInsightSeed": "Monochrome actions with a single decisive emphasis tier.",
+    "variants": [
+      {
+        "id": "primary-md",
+        "label": "Deploy",
+        "style": "primary",
+        "size": "md",
+        "state": "default"
+      },
+      {
+        "id": "secondary-md",
+        "label": "Preview",
+        "style": "secondary",
+        "size": "md",
+        "state": "default"
+      },
+      {
+        "id": "ghost-sm",
+        "label": "Rollback",
+        "style": "ghost",
+        "size": "sm",
+        "state": "default"
+      }
+    ],
+    "uiCopySamples": [
+      "Deploy",
+      "Preview",
+      "Rollback"
+    ]
+  }
 }

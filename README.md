@@ -36,7 +36,7 @@ open an HTML file in a browser and it renders exactly as shipped.
 
 [![Kits](https://img.shields.io/badge/kits-16-1664ff?style=for-the-badge)](#kit-index)
 [![Components](https://img.shields.io/badge/component_specs-150-4B3FE3?style=for-the-badge)](#anatomy-of-a-kit)
-[![Previews](https://img.shields.io/badge/preview_pages-195-c96442?style=for-the-badge)](#anatomy-of-a-kit)
+[![Previews](https://img.shields.io/badge/preview_pages-188-c96442?style=for-the-badge)](#anatomy-of-a-kit)
 [![UI kits](https://img.shields.io/badge/ui_kit_pages-34-E91E63?style=for-the-badge)](#gallery)
 [![Icons](https://img.shields.io/badge/svg_icons-1933-32F08C?style=for-the-badge)](#anatomy-of-a-kit)
 
@@ -209,7 +209,7 @@ Editorial dashboard with a real day/night mood shift. Analytics that still feel 
 
 <a href="Volcengine/"><img src=".github/screenshots/volcengine.png" alt="Volcengine Yuanli data dashboard" width="100%"></a>
 
-源力 / Yuanli — B2B cloud console. The deepest kit: 34 components, 73 previews, 8 page archetypes.
+源力 / Yuanli — B2B cloud console. The deepest kit: 34 components, 72 previews, 8 page archetypes.
 
 </td>
 </tr>
@@ -293,12 +293,12 @@ a page fetches JSON alongside it.
 | [Minimalist](Minimalist/) | Dense grayscale, rationed color | 6 | 6 | 40 | [dashboard](Minimalist/ui_kits/dashboard/index.html) |
 | [MotionFit](MotionFit/) | Dark fitness ops, workouts and streaks | 6 | 6 | 40 | [dashboard](MotionFit/ui_kits/dashboard/index.html) |
 | [Nerv](Nerv/) | High-contrast monitoring and signal readouts | 6 | 6 | 40 | [dashboard](Nerv/ui_kits/dashboard/index.html) |
-| [TikTok](TikTok/) | Mobile-first video feed, editorial surfaces | 6 | 12 | 12 | [app](TikTok/ui_kits/app/index.html) |
+| [TikTok](TikTok/) | Mobile-first video feed, editorial surfaces | 6 | 6 | 12 | [app](TikTok/ui_kits/app/index.html) |
 | [TRAE](TRAE/) | Nimbus Core, dark-first developer tooling | 24 | 24 | 120 | [dashboard](TRAE/ui_kits/dashboard/index.html), [dev-explorer](TRAE/ui_kits/dev-explorer/index.html) |
 | [TRAEWork](TRAEWork/) | Light-mode product library, docs and landing | 14 | 14 | 671 | [dashboard](TRAEWork/ui_kits/dashboard/index.html), [landing](TRAEWork/ui_kits/landing/index.html), [settings](TRAEWork/ui_kits/settings/index.html), [+7 more](TRAEWork/ui_kits/) |
 | [Vercel](Vercel/) | Deploy platform, dense and operational | 6 | 6 | 40 | [dashboard](Vercel/ui_kits/dashboard/index.html) |
 | [VibeCamp](VibeCamp/) | Editorial day/night dashboard, community | 6 | 6 | 40 | [dashboard](VibeCamp/ui_kits/dashboard/index.html) |
-| [Volcengine](Volcengine/) | 源力 / Yuanli B2B console, list–detail archetypes | 34 | 73 | 650 | [app](Volcengine/ui_kits/app/index.html), [data-dashboard](Volcengine/ui_kits/data-dashboard/index.html), [+6 more](Volcengine/ui_kits/) |
+| [Volcengine](Volcengine/) | 源力 / Yuanli B2B console, list–detail archetypes | 34 | 72 | 650 | [app](Volcengine/ui_kits/app/index.html), [data-dashboard](Volcengine/ui_kits/data-dashboard/index.html), [+6 more](Volcengine/ui_kits/) |
 
 <details>
 <summary><b>All UI kit pages, expanded</b></summary>

@@ -1,41 +1,83 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
   "category": "surface",
-  "variantCount": 6,
-  "evidence": "AI-inferred based on metrics-first fitness app dashboards.",
-  "anatomy": [
-    "container",
-    "header",
-    "title",
-    "value",
-    "meta"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "highlight"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
   ],
-  "childComponents": [
-    "chip",
-    "button"
-  ],
-  "cssVariables": [
-    "card",
-    "card-foreground",
-    "muted",
-    "muted-foreground",
-    "border",
-    "primary",
-    "chart-1",
-    "chart-2",
-    "radius",
-    "shadow"
-  ],
-  "variantDimensions": {
-    "type": [
-      "metric",
-      "session",
-      "challenge"
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".eyebrow",
+      ".title",
+      ".value",
+      ".meta",
+      ".pill",
+      ".delta",
+      ".cta",
+      ".cta:hover",
+      ".cta:focus",
+      ".highlight",
+      ".progress",
+      ".progress>span",
+      ".is-disabled",
+      ".is-disabled .cta"
     ],
-    "emphasis": [
-      "default",
-      "highlighted"
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".is-disabled",
+        ".is-disabled .cta"
+      ],
+      "focus": [
+        ".cta:focus"
+      ],
+      "hover": [
+        ".cta:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.highlight",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".title",
+      ".value",
+      ".meta",
+      ".pill",
+      ".delta",
+      ".cta",
+      ".progress",
+      ".progress>span"
     ]
   },
   "structurePatterns": [
@@ -43,21 +85,124 @@
     "single accent metric",
     "tight border-led separation"
   ],
-  "structures": [
-    {
-      "name": "Type=Metric, Emphasis=Default",
-      "layout": "title + stat + delta",
-      "copy": "Recovery Score"
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .highlight. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--chart-1",
+    "--chart-2",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--secondary",
+    "--shadow"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "card",
+        "cta",
+        "delta",
+        "eyebrow",
+        "highlight",
+        "is-disabled",
+        "meta",
+        "pill",
+        "progress",
+        "title",
+        "value"
+      ]
     },
-    {
-      "name": "Type=Session, Emphasis=Highlighted",
-      "layout": "title + duration + CTA",
-      "copy": "HIIT Blast"
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
     },
-    {
-      "name": "Type=Challenge, Emphasis=Default",
-      "layout": "title + progress + rank",
-      "copy": "May Sprint Challenge"
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "header",
+        "title",
+        "value",
+        "meta"
+      ],
+      "variantDimensions": {
+        "type": [
+          "metric",
+          "session",
+          "challenge"
+        ],
+        "emphasis": [
+          "default",
+          "highlighted"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 6,
+    "evidence": "AI-inferred based on metrics-first fitness app dashboards.",
+    "childComponents": [
+      "chip",
+      "button"
+    ],
+    "cssVariables": [
+      "card",
+      "card-foreground",
+      "muted",
+      "muted-foreground",
+      "border",
+      "primary",
+      "chart-1",
+      "chart-2",
+      "radius",
+      "shadow"
+    ],
+    "structures": [
+      {
+        "name": "Type=Metric, Emphasis=Default",
+        "layout": "title + stat + delta",
+        "copy": "Recovery Score"
+      },
+      {
+        "name": "Type=Session, Emphasis=Highlighted",
+        "layout": "title + duration + CTA",
+        "copy": "HIIT Blast"
+      },
+      {
+        "name": "Type=Challenge, Emphasis=Default",
+        "layout": "title + progress + rank",
+        "copy": "May Sprint Challenge"
+      }
+    ]
+  }
 }

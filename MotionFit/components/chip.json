@@ -1,34 +1,76 @@
 {
+  "schemaVersion": 2,
   "slug": "chip",
   "name": "Chip",
   "category": "selection",
-  "variantCount": 6,
-  "evidence": "AI-inferred from workout filters and training tags.",
-  "anatomy": [
-    "container",
-    "label",
-    "icon?"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "chip modifier",
+      "root": "chip",
+      "values": [
+        "chip-primary",
+        "chip-secondary"
+      ],
+      "evidence": "Classes rendered together with .chip in preview/component-chip.html and styled in its marker block."
+    }
   ],
-  "childComponents": [],
-  "cssVariables": [
-    "muted",
-    "foreground",
-    "primary",
-    "primary-foreground",
-    "secondary",
-    "secondary-foreground",
-    "border",
-    "radius"
-  ],
-  "variantDimensions": {
-    "tone": [
-      "neutral",
-      "accent",
-      "secondary"
+  "coverageMatrix": {
+    "source": "preview/component-chip.html",
+    "representativeSelectors": [
+      ".chip",
+      ".chip:hover",
+      ".chip:focus-visible",
+      ".chip:active",
+      ".chip[disabled]",
+      ".chip-primary",
+      ".chip-secondary"
     ],
-    "state": [
-      "default",
-      "selected"
+    "cssRuleCount": 7
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "disabled": [
+        ".chip[disabled]"
+      ],
+      "focus-visible": [
+        ".chip:focus-visible"
+      ],
+      "hover": [
+        ".chip:hover"
+      ],
+      "pressed": [
+        ".chip:active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".chip.chip-primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".chip.chip-secondary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-chip.html",
+    "selectors": [
+      ".chip"
     ]
   },
   "structurePatterns": [
@@ -36,21 +78,108 @@
     "micro-filter label",
     "selected state via fill swap"
   ],
-  "structures": [
-    {
-      "name": "Tone=Neutral, State=Default",
-      "layout": "inline chip",
-      "copy": "Strength"
+  "usageHints": [
+    "Copy component markup from preview/component-chip.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .chip are .chip-primary, .chip-secondary. A modifier outside this list needs its own evidence in the preview (rendered with .chip and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--foreground",
+    "--muted",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-sm",
+    "--shadow-xs",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chip.html",
+      "classes": [
+        "chip",
+        "chip-primary",
+        "chip-secondary"
+      ]
     },
-    {
-      "name": "Tone=Accent, State=Selected",
-      "layout": "inline chip",
-      "copy": "HIIT"
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-chip.html",
+    "source": "preview/component-chip.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chip"
     },
-    {
-      "name": "Tone=Secondary, State=Default",
-      "layout": "inline chip",
-      "copy": "Recovery"
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "label",
+        "icon?"
+      ],
+      "variantDimensions": {
+        "tone": [
+          "neutral",
+          "accent",
+          "secondary"
+        ],
+        "state": [
+          "default",
+          "selected"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 6,
+    "evidence": "AI-inferred from workout filters and training tags.",
+    "childComponents": [],
+    "cssVariables": [
+      "muted",
+      "foreground",
+      "primary",
+      "primary-foreground",
+      "secondary",
+      "secondary-foreground",
+      "border",
+      "radius"
+    ],
+    "structures": [
+      {
+        "name": "Tone=Neutral, State=Default",
+        "layout": "inline chip",
+        "copy": "Strength"
+      },
+      {
+        "name": "Tone=Accent, State=Selected",
+        "layout": "inline chip",
+        "copy": "HIIT"
+      },
+      {
+        "name": "Tone=Secondary, State=Default",
+        "layout": "inline chip",
+        "copy": "Recovery"
+      }
+    ]
+  }
 }

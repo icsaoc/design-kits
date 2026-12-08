@@ -3,36 +3,171 @@
   "slug": "navigation",
   "name": "Navigation",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "sidebar navigation",
-    "top navigation"
+    {
+      "type": "sidebar navigation",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "top navigation",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
-  "variantDimensions": [
-    "active state",
-    "section grouping",
-    "density"
-  ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-navigation.html",
+    "representativeSelectors": [
+      ".tabs",
+      ".rail",
+      ".bottom-nav",
+      ".tab",
+      ".item",
+      ".nav-item",
+      ".tab:hover",
+      ".nav-item:hover",
+      ".item:hover",
+      ".tab:focus-visible",
+      ".item:focus-visible",
+      ".nav-item:focus-visible",
+      ".tab.active",
+      ".nav-item.active",
+      ".tab:disabled",
+      ".item:disabled",
+      ".nav-item:disabled",
+      ".brand",
+      ".stack",
+      ".item.active"
+    ],
+    "cssRuleCount": 30
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".tab.active",
+        ".nav-item.active",
+        ".item.active"
+      ],
+      "disabled": [
+        ".tab:disabled",
+        ".item:disabled",
+        ".nav-item:disabled"
+      ],
+      "focus-visible": [
+        ".tab:focus-visible",
+        ".item:focus-visible",
+        ".nav-item:focus-visible"
+      ],
+      "hover": [
+        ".tab:hover",
+        ".nav-item:hover",
+        ".item:hover"
+      ]
+    }
+  },
   "representativeVariants": [],
-  "anatomy": [
-    "nav.root",
-    "nav.brand",
-    "nav.sectionLabel",
-    "nav.item",
-    "nav.activeIndicator"
-  ],
+  "anatomy": {
+    "source": "preview/component-navigation.html",
+    "selectors": [
+      ".tabs",
+      ".rail",
+      ".bottom-nav",
+      ".tab",
+      ".item",
+      ".nav-item",
+      ".brand",
+      ".stack"
+    ]
+  },
   "structurePatterns": [
     "Group navigation with quiet labels.",
     "Active state should be clear but not over-saturated."
   ],
   "usageHints": [
     "Group navigation with quiet labels.",
-    "Active state should be clear but not over-saturated."
+    "Active state should be clear but not over-saturated.",
+    "Copy component markup from preview/component-navigation.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Preview scaffold classes (.label, .preview, .row, .section) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--card",
+    "--font-sans",
+    "--font-serif",
+    "--foreground",
+    "--muted-foreground",
+    "--popover",
+    "--radius",
+    "--ring",
+    "--shadow-sm",
+    "--shadow-xs",
+    "--sidebar",
+    "--sidebar-accent",
+    "--sidebar-border",
+    "--sidebar-foreground"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-navigation.html",
+      "classes": [
+        "active",
+        "bottom-nav",
+        "brand",
+        "item",
+        "nav-item",
+        "rail",
+        "stack",
+        "tab",
+        "tabs"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-navigation.html",
+    "source": "preview/component-navigation.html",
+    "css": {
+      "file": "components.css",
+      "marker": "navigation"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "nav.root",
+        "nav.brand",
+        "nav.sectionLabel",
+        "nav.item",
+        "nav.activeIndicator"
+      ],
+      "variantDimensions": [
+        "active state",
+        "section grouping",
+        "density"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

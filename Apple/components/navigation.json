@@ -1,77 +1,229 @@
 {
+  "schemaVersion": 2,
   "slug": "navigation",
   "name": "Navigation",
-  "nameEn": "Navigation",
   "category": "navigation",
-  "summary": "Apple-store-like navigation with black top bar and restrained secondary rails.",
-  "variantCount": 5,
-  "primitiveCount": 4,
-  "variantDimensions": {
-    "platform": [
-      "web",
-      "mobile"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "webbar modifier",
+      "root": "webbar",
+      "values": [
+        "dark"
+      ],
+      "evidence": "Classes rendered together with .webbar in preview/component-navigation.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-navigation.html",
+    "representativeSelectors": [
+      ".webbar",
+      ".mobile",
+      ".brand",
+      ".rail",
+      ".link",
+      ".tab",
+      ".link:hover",
+      ".tab:hover",
+      ".link:focus-visible",
+      ".tab:focus-visible",
+      ".dark",
+      ".disabled",
+      ".disabled .link",
+      ".disabled .tab",
+      ".screen",
+      ".tabbar",
+      ".dot",
+      ".tab:hover .dot"
     ],
-    "level": [
-      "global",
-      "subnav",
-      "tabbar"
+    "cssRuleCount": 22
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover"
     ],
-    "theme": [
-      "light",
-      "dark"
+    "evidence": {
+      "disabled": [
+        ".disabled",
+        ".disabled .link",
+        ".disabled .tab"
+      ],
+      "focus-visible": [
+        ".link:focus-visible",
+        ".tab:focus-visible"
+      ],
+      "hover": [
+        ".link:hover",
+        ".tab:hover",
+        ".tab:hover .dot"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".webbar.dark",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-navigation.html",
+    "selectors": [
+      ".webbar",
+      ".mobile",
+      ".brand",
+      ".rail",
+      ".link",
+      ".tab",
+      ".screen",
+      ".tabbar",
+      ".dot"
     ]
   },
-  "cssVariables": [
-    "background",
-    "foreground",
-    "muted-foreground",
-    "border",
-    "sidebar"
-  ],
-  "uiCopySamples": [
-    "Store",
-    "Support",
-    "Explore",
-    "Community"
-  ],
   "structurePatterns": [
     "Global nav uses dark surface and compact type",
     "Secondary rails can scroll horizontally on narrow widths",
     "Mobile tab bar uses blur and safe-area awareness"
   ],
-  "structures": [
-    {
-      "name": "Global Web Navigation",
-      "description": "44px dark navigation bar with compact labels and subtle hover clarity.",
-      "anatomy": [
+  "usageHints": [
+    "Copy component markup from preview/component-navigation.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .webbar are .dark. A modifier outside this list needs its own evidence in the preview (rendered with .webbar and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--card",
+    "--foreground",
+    "--primary",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--shadow-md",
+    "--shadow-sm",
+    "--sidebar",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-navigation.html",
+      "classes": [
         "brand",
-        "menu-items",
-        "utility-icons"
-      ],
-      "states": [
-        "default",
-        "hover"
-      ],
-      "notes": [
-        "Avoid oversized logo treatment"
+        "dark",
+        "disabled",
+        "dot",
+        "link",
+        "mobile",
+        "rail",
+        "screen",
+        "tab",
+        "tabbar",
+        "webbar"
       ]
     },
-    {
-      "name": "Mobile Tab Bar",
-      "description": "Blurred bottom tab bar with 4-5 destinations and generous tap areas.",
-      "anatomy": [
-        "tab-item",
-        "icon",
-        "label",
-        "safe-area"
-      ],
-      "states": [
-        "default",
-        "active"
-      ],
-      "notes": [
-        "Minimum hit area 44 by 44 points"
-      ]
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ]
+  },
+  "provenance": {
+    "preview": "preview/component-navigation.html",
+    "source": "preview/component-navigation.html",
+    "css": {
+      "file": "components.css",
+      "marker": "navigation"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "platform": [
+          "web",
+          "mobile"
+        ],
+        "level": [
+          "global",
+          "subnav",
+          "tabbar"
+        ],
+        "theme": [
+          "light",
+          "dark"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Navigation",
+    "summary": "Apple-store-like navigation with black top bar and restrained secondary rails.",
+    "variantCount": 5,
+    "primitiveCount": 4,
+    "cssVariables": [
+      "background",
+      "foreground",
+      "muted-foreground",
+      "border",
+      "sidebar"
+    ],
+    "uiCopySamples": [
+      "Store",
+      "Support",
+      "Explore",
+      "Community"
+    ],
+    "structures": [
+      {
+        "name": "Global Web Navigation",
+        "description": "44px dark navigation bar with compact labels and subtle hover clarity.",
+        "anatomy": [
+          "brand",
+          "menu-items",
+          "utility-icons"
+        ],
+        "states": [
+          "default",
+          "hover"
+        ],
+        "notes": [
+          "Avoid oversized logo treatment"
+        ]
+      },
+      {
+        "name": "Mobile Tab Bar",
+        "description": "Blurred bottom tab bar with 4-5 destinations and generous tap areas.",
+        "anatomy": [
+          "tab-item",
+          "icon",
+          "label",
+          "safe-area"
+        ],
+        "states": [
+          "default",
+          "active"
+        ],
+        "notes": [
+          "Minimum hit area 44 by 44 points"
+        ]
+      }
+    ]
+  }
 }

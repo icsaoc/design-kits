@@ -1,1 +1,248 @@
-{"id":"input","slug":"input","name":"Input","category":"form","description":"Inputs capture text-based values for search, filtering, profile details, financial settings, and dashboard configuration while maintaining a quiet, premium visual voice.","summary":"Use the input component for short to medium text entry. The field should feel calm and highly legible, with low visual noise at rest and strong clarity on focus or validation.","anatomy":["label","field container","text value","leading icon","trailing action","helper text","error message","focus ring"],"variants":[{"name":"default","useCase":"General profile forms, filters, and search bars."},{"name":"quiet","useCase":"Embedded controls inside cards or toolbars where the border should recede slightly."},{"name":"validated","useCase":"Forms that surface helper or error text after a submission attempt."}],"states":["rest","hover","focus-visible","filled","invalid","disabled","read-only"],"contentGuidelines":["Labels should name the data directly: Search reports, Billing email, Renewal note.","Helper text should explain format or consequence, not repeat the label.","Error text should be specific enough to resolve in one pass."],"cssVars":{"surface":"--background","fieldFill":"--input","text":"--foreground","placeholderText":"--muted-foreground","border":"--border","focusRing":"--ring","errorBorder":"--destructive","errorText":"--destructive","radius":"--radius","fontFamily":"--font-sans","letterSpacing":"--tracking-normal","shadow":"--shadow-xs","spacingUnit":"--spacing"},"behaviorNotes":["A leading icon is appropriate for search and account lookup, but it should not replace the visible label.","Trailing actions such as Clear or Reveal password should remain textually explicit when space allows.","Read-only inputs should still look intentional and legible rather than disabled."],"accessibility":{"labeling":"Every input requires a visible label or a programmatically associated accessible name.","validation":"Error text should be connected to the field through aria-describedby.","focus":"Never remove the focus ring; the ring token is the primary keyboard affordance."},"compositionNotes":["Inputs work best inside cards, modal forms, and sidebar filter sections where their subtle fill can separate editable content from static text.","Because the palette is warm and low-contrast, spacing and consistent labels are essential for form clarity.","Use quiet variants when the page already contains strong KPI or chart emphasis nearby."]}
+{
+  "schemaVersion": 2,
+  "slug": "input",
+  "name": "Input",
+  "category": "form",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "input-preview modifier",
+      "root": "input-preview",
+      "values": [
+        "validated-focus",
+        "focused"
+      ],
+      "evidence": "Classes rendered together with .input-preview in preview/component-input.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-input.html",
+    "representativeSelectors": [
+      "h1",
+      "h2",
+      "h3",
+      "p",
+      ".input-preview",
+      ".input-preview label",
+      ".field",
+      ".field svg",
+      ".field input",
+      ".field input::placeholder",
+      ".action",
+      ".helper",
+      ".error",
+      ".quiet .field",
+      ".hovered .field",
+      ".focused .field",
+      ".validated-focus .field",
+      ".filled .field",
+      ".invalid .field",
+      ".disabled .field",
+      ".disabled input",
+      ".readonly input",
+      ".readonly .field"
+    ],
+    "cssRuleCount": 28
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "error"
+    ],
+    "evidence": {
+      "error": [
+        ".error"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".input-preview.validated-focus",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".input-preview.focused",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-input.html",
+    "selectors": [
+      "h1",
+      "h2",
+      "h3",
+      "p",
+      ".input-preview",
+      ".input-preview label",
+      ".field",
+      ".field svg",
+      ".field input",
+      ".action",
+      ".helper",
+      ".quiet .field",
+      ".hovered .field",
+      ".focused .field",
+      ".validated-focus .field",
+      ".filled .field",
+      ".invalid .field",
+      ".disabled .field",
+      ".disabled input",
+      ".readonly input",
+      ".readonly .field"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-input.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are error. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .input-preview are .validated-focus, .focused. A modifier outside this list needs its own evidence in the preview (rendered with .input-preview and styled in CSS) before it is used.",
+    "Do not read .validated-focus on .input-preview as another look of .input-preview: it is named after a pseudo-state and renders .validated-focus .field {border-color: hsl(var(--ring));\n      box-shadow: 0 0 0 4px hsl(var(--ring) / 0.14);\n      background: hsl(var(--card));}.",
+    "Do not read .focused on .input-preview as another look of .input-preview: it is named after a pseudo-state and renders .focused .field {border-color: hsl(var(--ring));\n      box-shadow: 0 0 0 4px hsl(var(--ring) / 0.14);\n      background: hsl(var(--card));}.",
+    "Preview scaffold classes (.anatomy-note, .anatomy-stack, .annotation, .card, .card-header, .dashboard-bar, .dashboard-kpis, .dashboard-preview, .eyebrow, .footer-note, .guidelines, .hero, .kpi, .lede, .meta, .muted, .page, .panel, .pill, .section-grid, .shell, .spec-card, .state-grid, .story, .token, .token-grid, .token-list, .usage-grid, .variant-grid) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used.",
+    "Wrapper class .disabled sits on preview chrome (section.spec-card.disabled) and styles the component from outside through .disabled .field, .disabled input; it is not a property of the component, so copying the component alone does not carry it.",
+    "Wrapper class .filled sits on preview chrome (section.spec-card.filled) and styles the component from outside through .filled .field; it is not a property of the component, so copying the component alone does not carry it.",
+    "Wrapper class .hovered sits on preview chrome (section.spec-card.hovered) and styles the component from outside through .hovered .field; it is not a property of the component, so copying the component alone does not carry it.",
+    "Wrapper class .invalid sits on preview chrome (section.spec-card.invalid) and styles the component from outside through .invalid .field; it is not a property of the component, so copying the component alone does not carry it.",
+    "Wrapper class .quiet sits on preview chrome (section.spec-card.quiet) and styles the component from outside through .quiet .field; it is not a property of the component, so copying the component alone does not carry it.",
+    "Wrapper class .readonly sits on preview chrome (section.spec-card.readonly) and styles the component from outside through .readonly .field, .readonly input; it is not a property of the component, so copying the component alone does not carry it.",
+    "CSS rules for classes or elements the preview does not render were left out of the contract: .validated-error .field (not in markup: .validated-error)."
+  ],
+  "tokensConsumed": [
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--destructive",
+    "--foreground",
+    "--input",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--ring"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-input.html",
+      "classes": [
+        "action",
+        "disabled",
+        "error",
+        "field",
+        "filled",
+        "focused",
+        "helper",
+        "hovered",
+        "input-preview",
+        "invalid",
+        "quiet",
+        "readonly",
+        "validated-focus"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-input.html",
+    "source": "preview/component-input.html",
+    "css": {
+      "file": "components.css",
+      "marker": "input"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "label",
+        "field container",
+        "text value",
+        "leading icon",
+        "trailing action",
+        "helper text",
+        "error message",
+        "focus ring"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "id": "input",
+    "description": "Inputs capture text-based values for search, filtering, profile details, financial settings, and dashboard configuration while maintaining a quiet, premium visual voice.",
+    "summary": "Use the input component for short to medium text entry. The field should feel calm and highly legible, with low visual noise at rest and strong clarity on focus or validation.",
+    "variants": [
+      {
+        "name": "default",
+        "useCase": "General profile forms, filters, and search bars."
+      },
+      {
+        "name": "quiet",
+        "useCase": "Embedded controls inside cards or toolbars where the border should recede slightly."
+      },
+      {
+        "name": "validated",
+        "useCase": "Forms that surface helper or error text after a submission attempt."
+      }
+    ],
+    "states": [
+      "rest",
+      "hover",
+      "focus-visible",
+      "filled",
+      "invalid",
+      "disabled",
+      "read-only"
+    ],
+    "contentGuidelines": [
+      "Labels should name the data directly: Search reports, Billing email, Renewal note.",
+      "Helper text should explain format or consequence, not repeat the label.",
+      "Error text should be specific enough to resolve in one pass."
+    ],
+    "cssVars": {
+      "surface": "--background",
+      "fieldFill": "--input",
+      "text": "--foreground",
+      "placeholderText": "--muted-foreground",
+      "border": "--border",
+      "focusRing": "--ring",
+      "errorBorder": "--destructive",
+      "errorText": "--destructive",
+      "radius": "--radius",
+      "fontFamily": "--font-sans",
+      "letterSpacing": "--tracking-normal",
+      "shadow": "--shadow-xs",
+      "spacingUnit": "--spacing"
+    },
+    "behaviorNotes": [
+      "A leading icon is appropriate for search and account lookup, but it should not replace the visible label.",
+      "Trailing actions such as Clear or Reveal password should remain textually explicit when space allows.",
+      "Read-only inputs should still look intentional and legible rather than disabled."
+    ],
+    "accessibility": {
+      "labeling": "Every input requires a visible label or a programmatically associated accessible name.",
+      "validation": "Error text should be connected to the field through aria-describedby.",
+      "focus": "Never remove the focus ring; the ring token is the primary keyboard affordance."
+    },
+    "compositionNotes": [
+      "Inputs work best inside cards, modal forms, and sidebar filter sections where their subtle fill can separate editable content from static text.",
+      "Because the palette is warm and low-contrast, spacing and consistent labels are essential for form clarity.",
+      "Use quiet variants when the page already contains strong KPI or chart emphasis nearby."
+    ]
+  }
+}

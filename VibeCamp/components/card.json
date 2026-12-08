@@ -1,101 +1,252 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
   "category": "container",
-  "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
-  "anatomy": [
-    "container",
-    "eyebrow(optional)",
-    "title",
-    "body",
-    "meta(optional)",
-    "actions(optional)"
-  ],
-  "variantDimensions": {
-    "density": [
-      "compact",
-      "default",
-      "comfortable"
-    ],
-    "emphasis": [
-      "default",
-      "accented",
-      "muted"
-    ],
-    "state": [
-      "default",
-      "selected",
-      "hover"
-    ]
-  },
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Summary Card, Default, Comfortable",
-      "description": "High-level KPI or session summary module.",
-      "elements": [
-        "container",
-        "eyebrow",
-        "title",
-        "body",
-        "meta"
-      ],
-      "copyExamples": [
-        "Active Sessions",
-        "Community Pulse",
-        "Peak Attendance"
-      ],
-      "cssVariables": [
-        "card",
-        "card-foreground",
-        "muted-foreground",
-        "border",
-        "radius",
-        "shadow",
-        "spacing"
-      ]
-    },
-    {
-      "name": "Accent Card, Selected, Default",
-      "description": "Highlighted card for featured programs or campaigns.",
-      "elements": [
-        "container",
-        "title",
-        "body",
-        "actions"
-      ],
-      "copyExamples": [
-        "Featured Track",
-        "Priority Update"
-      ],
-      "cssVariables": [
+      "name": "card modifier",
+      "root": "card",
+      "values": [
         "accent",
-        "accent-foreground",
-        "primary",
-        "border",
-        "radius",
-        "spacing"
-      ]
-    },
-    {
-      "name": "Muted Card, Hover, Compact",
-      "description": "Quiet secondary surface for side content or notes.",
-      "elements": [
-        "container",
-        "title",
-        "body"
+        "compact"
       ],
-      "copyExamples": [
-        "Volunteer Notes",
-        "Quiet Hours"
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".eyebrow",
+      ".title",
+      ".body",
+      ".meta",
+      ".disabled",
+      ".selected",
+      ".accent",
+      ".accent .body",
+      ".accent .meta",
+      ".compact",
+      ".action"
+    ],
+    "cssRuleCount": 13
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover",
+      "selected"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled"
       ],
-      "cssVariables": [
-        "muted",
-        "foreground",
-        "muted-foreground",
-        "border",
-        "radius",
-        "spacing"
+      "hover": [
+        ".card:hover"
+      ],
+      "selected": [
+        ".selected"
       ]
     }
-  ]
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.accent",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".title",
+      ".body",
+      ".meta",
+      ".accent .body",
+      ".accent .meta",
+      ".action"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover, selected. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .accent, .compact. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--font-mono",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--shadow",
+    "--shadow-xs",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "accent",
+        "action",
+        "body",
+        "card",
+        "compact",
+        "disabled",
+        "eyebrow",
+        "meta",
+        "selected",
+        "title"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "eyebrow(optional)",
+        "title",
+        "body",
+        "meta(optional)",
+        "actions(optional)"
+      ],
+      "variantDimensions": {
+        "density": [
+          "compact",
+          "default",
+          "comfortable"
+        ],
+        "emphasis": [
+          "default",
+          "accented",
+          "muted"
+        ],
+        "state": [
+          "default",
+          "selected",
+          "hover"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
+    "structures": [
+      {
+        "name": "Summary Card, Default, Comfortable",
+        "description": "High-level KPI or session summary module.",
+        "elements": [
+          "container",
+          "eyebrow",
+          "title",
+          "body",
+          "meta"
+        ],
+        "copyExamples": [
+          "Active Sessions",
+          "Community Pulse",
+          "Peak Attendance"
+        ],
+        "cssVariables": [
+          "card",
+          "card-foreground",
+          "muted-foreground",
+          "border",
+          "radius",
+          "shadow",
+          "spacing"
+        ]
+      },
+      {
+        "name": "Accent Card, Selected, Default",
+        "description": "Highlighted card for featured programs or campaigns.",
+        "elements": [
+          "container",
+          "title",
+          "body",
+          "actions"
+        ],
+        "copyExamples": [
+          "Featured Track",
+          "Priority Update"
+        ],
+        "cssVariables": [
+          "accent",
+          "accent-foreground",
+          "primary",
+          "border",
+          "radius",
+          "spacing"
+        ]
+      },
+      {
+        "name": "Muted Card, Hover, Compact",
+        "description": "Quiet secondary surface for side content or notes.",
+        "elements": [
+          "container",
+          "title",
+          "body"
+        ],
+        "copyExamples": [
+          "Volunteer Notes",
+          "Quiet Hours"
+        ],
+        "cssVariables": [
+          "muted",
+          "foreground",
+          "muted-foreground",
+          "border",
+          "radius",
+          "spacing"
+        ]
+      }
+    ]
+  }
 }

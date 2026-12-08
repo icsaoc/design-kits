@@ -1,48 +1,197 @@
 {
+  "schemaVersion": 2,
   "slug": "navigation",
   "name": "Navigation",
   "category": "Navigation",
-  "variantCount": 5,
-  "evidence": "AI-inferred from sidebar-specific token family and dashboard IA needs.",
-  "anatomy": [
-    "nav-shell",
-    "brand-mark",
-    "nav-link",
-    "active-indicator",
-    "utility-slot"
-  ],
-  "variantDimensions": {
-    "orientation": [
-      "top",
-      "sectioned"
-    ],
-    "state": [
-      "default",
-      "active",
-      "hover"
-    ],
-    "density": [
-      "comfortable",
-      "compact"
-    ]
-  },
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Top Navigation, Active",
-      "notes": "Thin high-contrast rail with accent-selected item."
-    },
-    {
-      "name": "Section Navigation, Default",
-      "notes": "Supports dense dashboard wayfinding."
-    },
-    {
-      "name": "Utility Navigation, Compact",
-      "notes": "Pairs quick actions with context badges."
+      "name": "nav-shell modifier",
+      "root": "nav-shell",
+      "values": [
+        "top",
+        "sectioned"
+      ],
+      "evidence": "Classes rendered together with .nav-shell in preview/component-navigation.html and styled in its marker block."
     }
   ],
-  "uiCopySamples": [
-    "Overview",
-    "Signals",
-    "Console"
-  ]
+  "coverageMatrix": {
+    "source": "preview/component-navigation.html",
+    "representativeSelectors": [
+      ".nav-shell",
+      ".top",
+      ".sectioned",
+      ".nav-group",
+      ".sectioned .nav-group",
+      ".nav-link",
+      ".nav-link:hover",
+      ".nav-link:focus-visible",
+      ".nav-link.active",
+      ".badge",
+      ".utility",
+      ".is-disabled"
+    ],
+    "cssRuleCount": 12
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".nav-link.active"
+      ],
+      "disabled": [
+        ".is-disabled"
+      ],
+      "focus-visible": [
+        ".nav-link:focus-visible"
+      ],
+      "hover": [
+        ".nav-link:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".nav-shell.top",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".nav-shell.sectioned",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-navigation.html",
+    "selectors": [
+      ".nav-shell",
+      ".nav-group",
+      ".sectioned .nav-group",
+      ".nav-link",
+      ".badge",
+      ".utility"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-navigation.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .nav-shell are .top, .sectioned. A modifier outside this list needs its own evidence in the preview (rendered with .nav-shell and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--shadow-sm",
+    "--shadow-xs",
+    "--sidebar",
+    "--sidebar-accent",
+    "--sidebar-accent-foreground",
+    "--sidebar-border",
+    "--sidebar-foreground",
+    "--sidebar-ring",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-navigation.html",
+      "classes": [
+        "active",
+        "badge",
+        "is-disabled",
+        "nav-group",
+        "nav-link",
+        "nav-shell",
+        "sectioned",
+        "top",
+        "utility"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-navigation.html",
+    "source": "preview/component-navigation.html",
+    "css": {
+      "file": "components.css",
+      "marker": "navigation"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "nav-shell",
+        "brand-mark",
+        "nav-link",
+        "active-indicator",
+        "utility-slot"
+      ],
+      "variantDimensions": {
+        "orientation": [
+          "top",
+          "sectioned"
+        ],
+        "state": [
+          "default",
+          "active",
+          "hover"
+        ],
+        "density": [
+          "comfortable",
+          "compact"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 5,
+    "evidence": "AI-inferred from sidebar-specific token family and dashboard IA needs.",
+    "structures": [
+      {
+        "name": "Top Navigation, Active",
+        "notes": "Thin high-contrast rail with accent-selected item."
+      },
+      {
+        "name": "Section Navigation, Default",
+        "notes": "Supports dense dashboard wayfinding."
+      },
+      {
+        "name": "Utility Navigation, Compact",
+        "notes": "Pairs quick actions with context badges."
+      }
+    ],
+    "uiCopySamples": [
+      "Overview",
+      "Signals",
+      "Console"
+    ]
+  }
 }

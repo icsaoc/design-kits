@@ -1,42 +1,231 @@
 {
+  "schemaVersion": 2,
   "slug": "button",
   "name": "Button",
-  "purpose": "Primary and secondary call-to-action control for dense dashboard workflows.",
-  "productContext": "analytics dashboard",
-  "uiCopySamples": [
-    "Create View",
-    "Export CSV",
-    "Apply Filter",
-    "Pin Report"
+  "category": "component",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "btn modifier",
+      "root": "btn",
+      "values": [
+        "primary",
+        "secondary",
+        "accent",
+        "sm",
+        "destructive",
+        "lg"
+      ],
+      "evidence": "Classes rendered together with .btn in preview/component-button.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "tone": ["primary", "secondary", "accent", "destructive"],
-    "size": ["sm", "md", "lg"],
-    "state": ["default", "hover", "focus", "disabled"]
+  "coverageMatrix": {
+    "source": "preview/component-button.html",
+    "representativeSelectors": [
+      ".btn",
+      ".btn:hover",
+      ".btn:focus-visible",
+      ".btn:active",
+      ".btn[disabled]",
+      ".primary",
+      ".secondary",
+      ".accent",
+      ".destructive",
+      ".sm",
+      ".lg"
+    ],
+    "cssRuleCount": 11
   },
-  "tokenUsage": [
-    "--primary",
-    "--primary-foreground",
-    "--secondary",
-    "--secondary-foreground",
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn[disabled]"
+      ],
+      "focus-visible": [
+        ".btn:focus-visible"
+      ],
+      "hover": [
+        ".btn:hover"
+      ],
+      "pressed": [
+        ".btn:active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".btn.primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.secondary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.accent",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.sm",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.destructive",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.lg",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-button.html",
+    "selectors": [
+      ".btn"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-button.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .btn are .primary, .secondary, .accent, .sm, .destructive, .lg. A modifier outside this list needs its own evidence in the preview (rendered with .btn and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
     "--accent",
     "--accent-foreground",
     "--destructive",
     "--destructive-foreground",
-    "--border",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
     "--ring",
     "--shadow-sm",
+    "--shadow-xs",
+    "--spacing",
     "--tracking-normal"
   ],
-  "structures": [
-    {
-      "title": "Toolbar actions",
-      "description": "A compact row of actions showing the system's restrained accent strategy.",
-      "parts": ["primary button", "secondary button", "destructive button", "icon-leading button"],
-      "sampleContent": {
-        "headline": "Action cluster",
-        "body": "Use one dark or blue-emphasis action per row. Keep the rest neutral."
-      }
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-button.html",
+      "classes": [
+        "accent",
+        "btn",
+        "destructive",
+        "lg",
+        "primary",
+        "secondary",
+        "sm"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "source": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "button"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "tone": [
+          "primary",
+          "secondary",
+          "accent",
+          "destructive"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus",
+          "disabled"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Primary and secondary call-to-action control for dense dashboard workflows.",
+    "productContext": "analytics dashboard",
+    "uiCopySamples": [
+      "Create View",
+      "Export CSV",
+      "Apply Filter",
+      "Pin Report"
+    ],
+    "tokenUsage": [
+      "--primary",
+      "--primary-foreground",
+      "--secondary",
+      "--secondary-foreground",
+      "--accent",
+      "--accent-foreground",
+      "--destructive",
+      "--destructive-foreground",
+      "--border",
+      "--ring",
+      "--shadow-sm",
+      "--tracking-normal"
+    ],
+    "structures": [
+      {
+        "title": "Toolbar actions",
+        "description": "A compact row of actions showing the system's restrained accent strategy.",
+        "parts": [
+          "primary button",
+          "secondary button",
+          "destructive button",
+          "icon-leading button"
+        ],
+        "sampleContent": {
+          "headline": "Action cluster",
+          "body": "Use one dark or blue-emphasis action per row. Keep the rest neutral."
+        }
+      }
+    ]
+  }
 }

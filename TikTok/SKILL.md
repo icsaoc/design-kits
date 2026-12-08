@@ -44,8 +44,8 @@ Map the request to one of three scene archetypes, then assemble the listed compo
 | Scene archetype | When to use | Default surface (token) | Recommended components | Reference |
 | :-- | :-- | :-- | :-- | :-- |
 | **Mobile feed** (short-video) | Immersive full-screen 9:16 feed, FYP, live | `--video-bg` `#0F0F12`, white/alpha text | Mobile Top Tab, Right Rail, Bottom Info, Bottom Nav | `ui_kits/app/index.html`, `preview/{top-tab,right-rail,bottom-info,bottom-nav}.html` |
-| **Web discovery** | Explore grid, desktop browsing, tools | `--background` (`#FAFAFA` light / `#0B0B10` dark), `--foreground` text | Web Video Card, sidebar nav, trending rail | `preview/video-card.html` |
-| **Editorial** | Posters, campaign covers, banners | Black-on-white or white-on-black per case | Editorial Mag Cover | `preview/editorial-cover.html` |
+| **Web discovery** | Explore grid, desktop browsing, tools | `--background` (`#FAFAFA` light / `#0B0B10` dark), `--foreground` text | Web Video Card, sidebar nav, trending rail | `preview/component-video-card.html` |
+| **Editorial** | Posters, campaign covers, banners | Black-on-white or white-on-black per case | Editorial Mag Cover | `preview/component-editorial-cover.html` |
 
 Scene rules:
 - Only the **mobile feed** scene defaults to dark/black. Everything else defaults to `--background`. Never paint large areas with `--primary` / `--secondary` — red and cyan are ≤10% accent only.
@@ -58,19 +58,19 @@ Six documented components, each backed by a JSON spec and an HTML preview, all b
 
 | Component | Spec | Preview | Icons used (from `/icons`) |
 | :-- | :-- | :-- | :-- |
-| Mobile Top Tab | `components/mobile-top-tab.json` | `preview/component-mobile-top-tab.html` | none (text-only tabs + 1px underline) |
-| Mobile Right Rail | `components/mobile-right-rail.json` | `preview/component-mobile-right-rail.html` | `heart`, `message-circle-more`, `star`, `send-horizontal`, `user` |
-| Mobile Bottom Info | `components/mobile-bottom-info.json` | `preview/component-mobile-bottom-info.html` | none (caption + hashtag color + audio marquee) |
-| Mobile Bottom Nav | `components/mobile-bottom-nav.json` | `preview/component-mobile-bottom-nav.html` | `house`, `circle-play`, `message-circle-more`, `user` + publish key |
-| Web Video Card | `components/web-video-card.json` | `preview/component-web-video-card.html` | `circle-play`, `heart` |
-| Editorial Mag Cover | `components/editorial-mag-cover.json` | `preview/component-editorial-mag-cover.html` | minimal / none |
+| Mobile Top Tab | `components/top-tab.json` | `preview/component-top-tab.html` | none (text-only tabs + 1px underline) |
+| Mobile Right Rail | `components/right-rail.json` | `preview/component-right-rail.html` | `heart`, `message-circle-more`, `star`, `send-horizontal`, `user` |
+| Mobile Bottom Info | `components/bottom-info.json` | `preview/component-bottom-info.html` | none (caption + hashtag color + audio marquee) |
+| Mobile Bottom Nav | `components/bottom-nav.json` | `preview/component-bottom-nav.html` | `house`, `circle-play`, `message-circle-more`, `user` + publish key |
+| Web Video Card | `components/video-card.json` | `preview/component-video-card.html` | `circle-play`, `heart` |
+| Editorial Mag Cover | `components/editorial-cover.json` | `preview/component-editorial-cover.html` | minimal / none |
 
 To reuse: copy the preview markup, keep `<link rel="stylesheet" href=".../colors_and_type.css">`, inline icons from `/icons` (or load equivalents), and preserve the documented sizing/rhythm. The signature publish button (white fill, black `+`, red-cyan ±3px offset) and text-only top tabs must not be replaced with gradients.
 
 ## Essentials at a glance
 
 
-- solo-design prefix: `tk` (semantic aliases such as `--tk-background`, `--tk-foreground`, and `--tk-primary` are provided for stable consumption by `fill-html-head.mjs`).
+- Token prefix: `tk` (semantic aliases such as `--tk-background`, `--tk-foreground`, and `--tk-primary` give consumers a stable, namespaced token API).
 - Brand accent `--tk-red` `#FE2C55` + `--tk-cyan` `#25F4EE`; highlight-only, never fills or gradients.
 - Default surface `--background` `#FAFAFA`; immersive video switches to `--video-bg` `#0F0F12` (not pure black everywhere).
 - Core dark neutrals: `--tk-black` `#161823`, dark `--background` `#0B0B10`, `--card-elevated` `#1C1E2A`, `--border` `#262838`. Sharpness comes from rules and contrast, not heavy shadow.

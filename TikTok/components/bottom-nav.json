@@ -3,35 +3,190 @@
   "slug": "bottom-nav",
   "name": "Bottom Nav",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "mobile tab bar",
-    "media app navigation"
+    {
+      "type": "mobile tab bar",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "media app navigation",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "active tab",
-    "badge presence"
+    {
+      "name": "item modifier",
+      "root": "item",
+      "values": [
+        "publish"
+      ],
+      "evidence": "Classes rendered together with .item in preview/component-bottom-nav.html and styled in its marker block."
+    },
+    {
+      "name": "layer modifier",
+      "root": "layer",
+      "values": [
+        "cyan",
+        "red"
+      ],
+      "evidence": "Classes rendered together with .layer in preview/component-bottom-nav.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "nav.root",
-    "nav.item",
-    "nav.icon",
-    "nav.label",
-    "nav.activeIndicator"
+  "coverageMatrix": {
+    "source": "preview/component-bottom-nav.html",
+    "representativeSelectors": [
+      ".nav",
+      ".item",
+      ".item:hover",
+      ".item.active",
+      ".item.publish",
+      ".glyph",
+      ".nav.disabled",
+      ".nav.disabled .item",
+      ".publish-btn",
+      ".publish-btn:hover",
+      ".publish-btn:active",
+      ".publish-btn .layer",
+      ".publish-btn .cyan",
+      ".publish-btn .red",
+      ".publish-btn .core"
+    ],
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "active": [
+        ".item.active"
+      ],
+      "disabled": [
+        ".nav.disabled",
+        ".nav.disabled .item"
+      ],
+      "hover": [
+        ".item:hover",
+        ".publish-btn:hover"
+      ],
+      "pressed": [
+        ".publish-btn:active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".item.publish",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".layer.cyan",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".layer.red",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-bottom-nav.html",
+    "selectors": [
+      ".nav",
+      ".item",
+      ".glyph",
+      ".publish-btn",
+      ".publish-btn .layer",
+      ".publish-btn .cyan",
+      ".publish-btn .red",
+      ".publish-btn .core"
+    ]
+  },
   "structurePatterns": [
     "Keep tabs fixed-height and finger-sized.",
     "Use primary for active emphasis and on-media for inactive items."
   ],
   "usageHints": [
     "Keep tabs fixed-height and finger-sized.",
-    "Use primary for active emphasis and on-media for inactive items."
+    "Use primary for active emphasis and on-media for inactive items.",
+    "Copy component markup from preview/component-bottom-nav.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .item are .publish. A modifier outside this list needs its own evidence in the preview (rendered with .item and styled in CSS) before it is used.",
+    "Modifiers of .layer are .cyan, .red. A modifier outside this list needs its own evidence in the preview (rendered with .layer and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--on-accent",
+    "--on-media",
+    "--primary",
+    "--secondary",
+    "--video-bg"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-bottom-nav.html",
+      "classes": [
+        "active",
+        "core",
+        "cyan",
+        "disabled",
+        "glyph",
+        "item",
+        "layer",
+        "nav",
+        "publish",
+        "publish-btn",
+        "red"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-bottom-nav.html",
+    "source": "preview/component-bottom-nav.html",
+    "css": {
+      "file": "components.css",
+      "marker": "bottom-nav"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "nav.root",
+        "nav.item",
+        "nav.icon",
+        "nav.label",
+        "nav.activeIndicator"
+      ],
+      "variantDimensions": [
+        "active tab",
+        "badge presence"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

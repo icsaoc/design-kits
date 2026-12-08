@@ -1,38 +1,205 @@
 {
+  "schemaVersion": 2,
   "slug": "sidebar-nav",
   "name": "Sidebar Navigation",
-  "purpose": "Primary navigation shell for a control-room style dashboard.",
-  "productContext": "analytics dashboard",
-  "uiCopySamples": [
-    "Overview",
-    "Analytics",
-    "Workflows",
-    "Settings"
+  "category": "component",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "side modifier",
+      "root": "side",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .side in preview/component-sidebar-nav.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "itemType": ["default", "active", "section-label", "utility"],
-    "density": ["comfortable", "compact"],
-    "state": ["default", "hover", "active"]
+  "coverageMatrix": {
+    "source": "preview/component-sidebar-nav.html",
+    "representativeSelectors": [
+      ".side",
+      ".brand",
+      ".section",
+      ".nav",
+      ".spacer",
+      ".item",
+      ".item:hover",
+      ".item:focus-visible",
+      ".item.active",
+      ".item:disabled",
+      ".dot",
+      ".compact",
+      ".compact .brand",
+      ".compact .item",
+      ".compact .txt"
+    ],
+    "cssRuleCount": 15
   },
-  "tokenUsage": [
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".item.active"
+      ],
+      "disabled": [
+        ".item:disabled"
+      ],
+      "focus-visible": [
+        ".item:focus-visible"
+      ],
+      "hover": [
+        ".item:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".side.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-sidebar-nav.html",
+    "selectors": [
+      ".side",
+      ".brand",
+      ".section",
+      ".nav",
+      ".spacer",
+      ".item",
+      ".dot",
+      ".compact .brand",
+      ".compact .item",
+      ".compact .txt"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-sidebar-nav.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .side are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .side and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used.",
+    "CSS rules for classes or elements the preview does not render were left out of the contract: .side.disabled .item (not in markup: .disabled)."
+  ],
+  "tokensConsumed": [
+    "--radius",
+    "--shadow-sm",
+    "--shadow-xs",
     "--sidebar",
-    "--sidebar-foreground",
-    "--sidebar-primary",
-    "--sidebar-primary-foreground",
     "--sidebar-accent",
     "--sidebar-accent-foreground",
     "--sidebar-border",
-    "--sidebar-ring"
+    "--sidebar-foreground",
+    "--sidebar-primary",
+    "--sidebar-primary-foreground",
+    "--sidebar-ring",
+    "--spacing"
   ],
-  "structures": [
-    {
-      "title": "Dashboard shell",
-      "description": "Vertical rail with product label, core destinations, and utility shortcuts anchored at the bottom.",
-      "parts": ["brand block", "section label", "nav item", "active nav item", "utility row"],
-      "sampleContent": {
-        "headline": "21TH / CONTROL",
-        "body": "A sidebar that feels operational, not decorative."
-      }
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-sidebar-nav.html",
+      "classes": [
+        "active",
+        "brand",
+        "compact",
+        "dot",
+        "item",
+        "nav",
+        "section",
+        "side",
+        "spacer",
+        "txt"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-sidebar-nav.html",
+    "source": "preview/component-sidebar-nav.html",
+    "css": {
+      "file": "components.css",
+      "marker": "sidebar-nav"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "itemType": [
+          "default",
+          "active",
+          "section-label",
+          "utility"
+        ],
+        "density": [
+          "comfortable",
+          "compact"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "active"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Primary navigation shell for a control-room style dashboard.",
+    "productContext": "analytics dashboard",
+    "uiCopySamples": [
+      "Overview",
+      "Analytics",
+      "Workflows",
+      "Settings"
+    ],
+    "tokenUsage": [
+      "--sidebar",
+      "--sidebar-foreground",
+      "--sidebar-primary",
+      "--sidebar-primary-foreground",
+      "--sidebar-accent",
+      "--sidebar-accent-foreground",
+      "--sidebar-border",
+      "--sidebar-ring"
+    ],
+    "structures": [
+      {
+        "title": "Dashboard shell",
+        "description": "Vertical rail with product label, core destinations, and utility shortcuts anchored at the bottom.",
+        "parts": [
+          "brand block",
+          "section label",
+          "nav item",
+          "active nav item",
+          "utility row"
+        ],
+        "sampleContent": {
+          "headline": "21TH / CONTROL",
+          "body": "A sidebar that feels operational, not decorative."
+        }
+      }
+    ]
+  }
 }

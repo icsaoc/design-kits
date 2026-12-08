@@ -1,54 +1,203 @@
 {
+  "schemaVersion": 2,
   "slug": "sidebar",
   "name": "Sidebar",
   "category": "navigation",
-  "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
-  "keyInsightSeed": "Sidebar is a soft contextual frame, not a second accent canvas.",
-  "anatomy": [
-    "workspace-name",
-    "section-list",
-    "active-item",
-    "utility-footer"
-  ],
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
   "variantDimensions": [
     {
-      "name": "density",
+      "name": "footer modifier",
+      "root": "footer",
       "values": [
+        "section"
+      ],
+      "evidence": "Classes rendered together with .footer in preview/component-sidebar.html and styled in its marker block."
+    },
+    {
+      "name": "sidebar modifier",
+      "root": "sidebar",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .sidebar in preview/component-sidebar.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-sidebar.html",
+    "representativeSelectors": [
+      ".sidebar",
+      ".sidebar .workspace",
+      ".sidebar .section",
+      ".sidebar .item",
+      ".sidebar .item.active",
+      ".sidebar .item:not(.active):hover",
+      ".sidebar .footer",
+      ".sidebar.is-disabled",
+      ".sidebar .disabled",
+      ".sidebar.compact",
+      ".sidebar.compact .item"
+    ],
+    "cssRuleCount": 11
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".sidebar .item.active"
+      ],
+      "disabled": [
+        ".sidebar.is-disabled",
+        ".sidebar .disabled"
+      ],
+      "hover": [
+        ".sidebar .item:not(.active):hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".footer.section",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sidebar.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-sidebar.html",
+    "selectors": [
+      ".sidebar",
+      ".sidebar .workspace",
+      ".sidebar .section",
+      ".sidebar .item",
+      ".sidebar .footer"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-sidebar.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .footer are .section. A modifier outside this list needs its own evidence in the preview (rendered with .footer and styled in CSS) before it is used.",
+    "Modifiers of .sidebar are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .sidebar and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--radius",
+    "--shadow-sm",
+    "--sidebar",
+    "--sidebar-accent",
+    "--sidebar-accent-foreground",
+    "--sidebar-border",
+    "--sidebar-foreground",
+    "--sidebar-primary",
+    "--sidebar-primary-foreground",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-sidebar.html",
+      "classes": [
+        "active",
         "compact",
-        "default"
+        "disabled",
+        "footer",
+        "is-disabled",
+        "item",
+        "section",
+        "sidebar",
+        "workspace"
       ]
     },
-    {
-      "name": "state",
-      "values": [
-        "default",
-        "active"
-      ]
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ],
-  "variants": [
-    {
-      "id": "workspace",
-      "items": [
-        "Projects",
-        "Analytics",
-        "Storage",
-        "Integrations"
-      ]
+  },
+  "provenance": {
+    "preview": "preview/component-sidebar.html",
+    "source": "preview/component-sidebar.html",
+    "css": {
+      "file": "components.css",
+      "marker": "sidebar"
     },
-    {
-      "id": "settings",
-      "items": [
-        "Members",
-        "Billing",
-        "Security"
-      ]
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "workspace-name",
+        "section-list",
+        "active-item",
+        "utility-footer"
+      ],
+      "variantDimensions": [
+        {
+          "name": "density",
+          "values": [
+            "compact",
+            "default"
+          ]
+        },
+        {
+          "name": "state",
+          "values": [
+            "default",
+            "active"
+          ]
+        }
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ],
-  "uiCopySamples": [
-    "Projects",
-    "Analytics",
-    "Storage",
-    "Integrations"
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
+    "keyInsightSeed": "Sidebar is a soft contextual frame, not a second accent canvas.",
+    "variants": [
+      {
+        "id": "workspace",
+        "items": [
+          "Projects",
+          "Analytics",
+          "Storage",
+          "Integrations"
+        ]
+      },
+      {
+        "id": "settings",
+        "items": [
+          "Members",
+          "Billing",
+          "Security"
+        ]
+      }
+    ],
+    "uiCopySamples": [
+      "Projects",
+      "Analytics",
+      "Storage",
+      "Integrations"
+    ]
+  }
 }

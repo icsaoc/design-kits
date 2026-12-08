@@ -11,3 +11,6 @@ __MACOSX/
 
 # Local tooling config
 .claude/
+
+# Python
+__pycache__/

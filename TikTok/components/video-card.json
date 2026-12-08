@@ -3,37 +3,161 @@
   "slug": "video-card",
   "name": "Video Card",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "short video card",
-    "media thumbnail"
+    {
+      "type": "short video card",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "media thumbnail",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "overlay density",
-    "view count",
-    "live state"
+    {
+      "name": "video modifier",
+      "root": "video",
+      "values": [
+        "stacked"
+      ],
+      "evidence": "Classes rendered together with .video in preview/component-video-card.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "video.root",
-    "video.media",
-    "video.overlay",
-    "video.title",
-    "video.meta",
-    "video.badge"
+  "coverageMatrix": {
+    "source": "preview/component-video-card.html",
+    "representativeSelectors": [
+      ".video",
+      ".media",
+      ".video:hover .media",
+      ".views",
+      ".views iconify-icon",
+      ".live",
+      ".stacked .views",
+      ".fade",
+      ".caption",
+      ".meta",
+      ".disabled",
+      ".disabled .media"
+    ],
+    "cssRuleCount": 12
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled",
+        ".disabled .media"
+      ],
+      "hover": [
+        ".video:hover .media"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".video.stacked",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-video-card.html",
+    "selectors": [
+      ".video",
+      ".media",
+      ".views",
+      ".views iconify-icon",
+      ".live",
+      ".stacked .views",
+      ".fade",
+      ".caption",
+      ".meta"
+    ]
+  },
   "structurePatterns": [
     "Use aspect-ratio to prevent layout shifts.",
     "Overlay text uses on-media tokens and gradient scrims."
   ],
   "usageHints": [
     "Use aspect-ratio to prevent layout shifts.",
-    "Overlay text uses on-media tokens and gradient scrims."
+    "Overlay text uses on-media tokens and gradient scrims.",
+    "Copy component markup from preview/component-video-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .video are .stacked. A modifier outside this list needs its own evidence in the preview (rendered with .video and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--font-mono",
+    "--font-sans",
+    "--muted-foreground",
+    "--on-media",
+    "--primary",
+    "--secondary",
+    "--video-bg"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-video-card.html",
+      "classes": [
+        "caption",
+        "disabled",
+        "fade",
+        "live",
+        "media",
+        "meta",
+        "stacked",
+        "video",
+        "views"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-video-card.html",
+    "source": "preview/component-video-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "video-card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "video.root",
+        "video.media",
+        "video.overlay",
+        "video.title",
+        "video.meta",
+        "video.badge"
+      ],
+      "variantDimensions": [
+        "overlay density",
+        "view count",
+        "live state"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

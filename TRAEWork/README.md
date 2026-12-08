@@ -30,7 +30,7 @@ All pages are static HTML and link the shared files in this directory.
 |---|---|---|
 | Tokens | `colors_and_type.css`, `css.json` | Light-mode design language and compatibility aliases |
 | Components | `components.css`, `components/index.json`, `components/{slug}.json`, `preview/component-*.html` | Stable atoms, component markup, classes, consumed tokens, DOM anatomy, assets, and provenance |
-| UI Kits | `ui_kits/{type}/index.html`, `ui_kits/{type}/quality-report.json`, `uikit-plan.json` | Page-level showcase evidence and component usage map |
+| UI Kits | `ui_kits/{type}/index.html`, `uikit-plan.json` | Page-level showcase evidence and component usage map |
 | Icons | `assets/icons/*.svg` | Canonical bundled TraeWork icons |
 
 Start with `library-consumption.json` when consuming this package from another project. `ui_kits/*` pages are showcases, not production page templates; copy reusable component markup from `preview/` and write the downstream page shell for the target canvas.
@@ -40,7 +40,7 @@ Start with `library-consumption.json` when consuming this package from another p
 - `library-consumption.json` is the routing contract for downstream consumers. Use it to choose whether the task needs tokens, components, icons, or UI kit evidence.
 - `css.json` is not a flat `--token: value` map. It is grouped under top-level keys such as `color`, `font`, `radius`, `spacing`, `size`, and `shadow`; some groups are nested, while radius, spacing, and size are flat maps.
 - `components/{slug}.json` files are component contracts. The most useful fields are `tokensConsumed`, `domAnatomy`, `assetsConsumed`, `coverageMatrix`, and `provenance`.
-- `ui_kits/*/quality-report.json` records showcase usage evidence. Read `previewClassReuseRate` and `componentUsageBasis` before treating a UI kit page as strong component reuse evidence.
+- `.github/quality/TRAEWork/*/quality-report.json` (repo level, not shipped with a single-kit checkout) records showcase usage evidence. Read `previewClassReuseRate` and `componentUsageBasis` before treating a UI kit page as strong component reuse evidence.
 
 ## Token Highlights
 

@@ -1,61 +1,193 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
   "category": "surfaces",
-  "variantCount": 6,
-  "primitiveCount": 6,
-  "cssVariables": [
-    "background",
-    "card",
-    "card-foreground",
-    "muted",
-    "border",
-    "radius",
-    "shadow-sm",
-    "space-4"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "metric",
+        "detail"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "type": [
-      "metric",
-      "detail",
-      "summary"
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".metric",
+      ".detail",
+      ".eyebrow",
+      ".meta",
+      ".title",
+      ".value",
+      "[aria-disabled=\"true\"]",
+      "[aria-disabled=\"true\"] .value",
+      "[aria-disabled=\"true\"] .title",
+      ".pill"
     ],
-    "emphasis": [
-      "default",
-      "muted"
+    "cssRuleCount": 11
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        "[aria-disabled=\"true\"]",
+        "[aria-disabled=\"true\"] .value",
+        "[aria-disabled=\"true\"] .title"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.metric",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.detail",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".meta",
+      ".title",
+      ".value",
+      ".pill"
     ]
   },
-  "anatomy": [
-    "container",
-    "eyebrow",
-    "title",
-    "value",
-    "supporting-text"
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "structures": [
-    {
-      "name": "Metric, Emphasis=default",
-      "slots": [
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .metric, .detail. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--color-border",
+    "--color-primary",
+    "--color-primary-foreground",
+    "--color-surface",
+    "--color-surface-muted",
+    "--color-text-muted",
+    "--radius-md",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "card",
+        "detail",
         "eyebrow",
-        "value",
-        "supporting-text"
-      ]
-    },
-    {
-      "name": "Detail, Emphasis=muted",
-      "slots": [
-        "title",
-        "supporting-text"
-      ]
-    },
-    {
-      "name": "Summary, Emphasis=default",
-      "slots": [
+        "meta",
+        "metric",
+        "pill",
         "title",
         "value"
       ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ],
-  "evidence": "AI-inferred from the presence of surface, border, and muted token groups.",
-  "keyInsight": "Cards should read as framed content blocks, relying on border contrast rather than depth."
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "eyebrow",
+        "title",
+        "value",
+        "supporting-text"
+      ],
+      "variantDimensions": {
+        "type": [
+          "metric",
+          "detail",
+          "summary"
+        ],
+        "emphasis": [
+          "default",
+          "muted"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 6,
+    "primitiveCount": 6,
+    "cssVariables": [
+      "background",
+      "card",
+      "card-foreground",
+      "muted",
+      "border",
+      "radius",
+      "shadow-sm",
+      "space-4"
+    ],
+    "structures": [
+      {
+        "name": "Metric, Emphasis=default",
+        "slots": [
+          "eyebrow",
+          "value",
+          "supporting-text"
+        ]
+      },
+      {
+        "name": "Detail, Emphasis=muted",
+        "slots": [
+          "title",
+          "supporting-text"
+        ]
+      },
+      {
+        "name": "Summary, Emphasis=default",
+        "slots": [
+          "title",
+          "value"
+        ]
+      }
+    ],
+    "evidence": "AI-inferred from the presence of surface, border, and muted token groups.",
+    "keyInsight": "Cards should read as framed content blocks, relying on border contrast rather than depth."
+  }
 }

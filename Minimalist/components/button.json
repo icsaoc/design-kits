@@ -1,63 +1,224 @@
 {
+  "schemaVersion": 2,
   "slug": "button",
   "name": "Button",
   "category": "actions",
-  "variantCount": 12,
-  "primitiveCount": 12,
-  "cssVariables": [
-    "color-primary",
-    "color-primary-foreground",
-    "color-surface",
-    "color-text",
-    "color-border",
-    "color-danger-600",
-    "radius-md",
-    "space-4",
-    "shadow-sm"
-  ],
-  "variantDimensions": {
-    "style": [
-      "primary",
-      "secondary",
-      "ghost",
-      "danger"
-    ],
-    "size": [
-      "sm",
-      "md",
-      "lg"
-    ],
-    "state": [
-      "default",
-      "disabled"
-    ]
-  },
-  "anatomy": [
-    "container",
-    "label",
-    "leading-icon"
-  ],
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Primary, Size=md, State=default",
-      "slots": [
-        "label"
-      ]
-    },
-    {
-      "name": "Secondary, Size=md, State=default",
-      "slots": [
-        "label"
-      ]
-    },
-    {
-      "name": "Ghost, Size=sm, State=disabled",
-      "slots": [
-        "leading-icon",
-        "label"
-      ]
+      "name": "btn modifier",
+      "root": "btn",
+      "values": [
+        "primary",
+        "secondary",
+        "ghost",
+        "danger"
+      ],
+      "evidence": "Classes rendered together with .btn in preview/component-button.html and styled in its marker block."
     }
   ],
-  "evidence": "AI-inferred based on Dashboard product type and structured CSS tokens.",
-  "keyInsight": "Actions should feel dense and calm, with high contrast fills and no decorative shadow."
+  "coverageMatrix": {
+    "source": "preview/component-button.html",
+    "representativeSelectors": [
+      ".btn",
+      ".btn:focus-visible",
+      ".btn:disabled",
+      ".primary",
+      ".primary:hover:not(:disabled)",
+      ".primary:active:not(:disabled)",
+      ".secondary",
+      ".secondary:hover:not(:disabled)",
+      ".secondary:active:not(:disabled)",
+      ".ghost",
+      ".ghost:hover:not(:disabled)",
+      ".ghost:active:not(:disabled)",
+      ".danger",
+      ".danger:hover:not(:disabled)",
+      ".danger:active:not(:disabled)"
+    ],
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn:disabled"
+      ],
+      "focus-visible": [
+        ".btn:focus-visible"
+      ],
+      "hover": [
+        ".primary:hover:not(:disabled)",
+        ".secondary:hover:not(:disabled)",
+        ".ghost:hover:not(:disabled)",
+        ".danger:hover:not(:disabled)"
+      ],
+      "pressed": [
+        ".primary:active:not(:disabled)",
+        ".secondary:active:not(:disabled)",
+        ".ghost:active:not(:disabled)",
+        ".danger:active:not(:disabled)"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".btn.primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.secondary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.ghost",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.danger",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-button.html",
+    "selectors": [
+      ".btn"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-button.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .btn are .primary, .secondary, .ghost, .danger. A modifier outside this list needs its own evidence in the preview (rendered with .btn and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--color-border",
+    "--color-danger-600",
+    "--color-primary",
+    "--color-primary-foreground",
+    "--color-surface",
+    "--color-surface-muted",
+    "--color-text",
+    "--font-sans",
+    "--radius-md",
+    "--shadow-sm",
+    "--space-4"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-button.html",
+      "classes": [
+        "btn",
+        "danger",
+        "ghost",
+        "primary",
+        "secondary"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "source": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "button"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "label",
+        "leading-icon"
+      ],
+      "variantDimensions": {
+        "style": [
+          "primary",
+          "secondary",
+          "ghost",
+          "danger"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "disabled"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 12,
+    "primitiveCount": 12,
+    "cssVariables": [
+      "color-primary",
+      "color-primary-foreground",
+      "color-surface",
+      "color-text",
+      "color-border",
+      "color-danger-600",
+      "radius-md",
+      "space-4",
+      "shadow-sm"
+    ],
+    "structures": [
+      {
+        "name": "Primary, Size=md, State=default",
+        "slots": [
+          "label"
+        ]
+      },
+      {
+        "name": "Secondary, Size=md, State=default",
+        "slots": [
+          "label"
+        ]
+      },
+      {
+        "name": "Ghost, Size=sm, State=disabled",
+        "slots": [
+          "leading-icon",
+          "label"
+        ]
+      }
+    ],
+    "evidence": "AI-inferred based on Dashboard product type and structured CSS tokens.",
+    "keyInsight": "Actions should feel dense and calm, with high contrast fills and no decorative shadow."
+  }
 }

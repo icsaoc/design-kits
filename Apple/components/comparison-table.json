@@ -1,60 +1,239 @@
 {
+  "schemaVersion": 2,
   "slug": "comparison-table",
   "name": "Comparison Table",
-  "nameEn": "Comparison Table",
   "category": "data-display",
-  "summary": "Model comparison cards that translate technical choices into calm visual structure.",
-  "variantCount": 3,
-  "primitiveCount": 2,
-  "variantDimensions": {
-    "columns": [
-      "3",
-      "4"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "c modifier",
+      "root": "c",
+      "values": [
+        "m",
+        "h",
+        "b",
+        "v",
+        "n"
+      ],
+      "evidence": "Classes rendered together with .c in preview/component-comparison-table.html and styled in its marker block."
+    },
+    {
+      "name": "t modifier",
+      "root": "t",
+      "values": [
+        "q"
+      ],
+      "evidence": "Classes rendered together with .t in preview/component-comparison-table.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-comparison-table.html",
+    "representativeSelectors": [
+      ".t",
+      ".q",
+      ".c",
+      ".t>.c:nth-child(4n)",
+      ".q>.c:nth-child(5n)",
+      ".t>.c:nth-last-child(-n+4)",
+      ".q>.c:nth-last-child(-n+5)",
+      ".m",
+      ".h",
+      ".k",
+      ".s",
+      ".b .k",
+      ".v",
+      ".n",
+      ".x"
     ],
-    "density": [
-      "compact",
-      "default"
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
     ],
-    "theme": [
-      "light",
-      "dark"
+    "evidence": {
+      "disabled": [
+        ".x"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".c.m",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".c.h",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".c.b",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".c.v",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".c.n",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".t.x",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".t.q",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-comparison-table.html",
+    "selectors": [
+      ".t",
+      ".c",
+      ".k",
+      ".s",
+      ".b .k"
     ]
   },
-  "cssVariables": [
-    "card",
-    "card-foreground",
-    "border",
-    "muted-foreground",
-    "chart-1",
-    "chart-2"
-  ],
-  "uiCopySamples": [
-    "Compare models",
-    "Battery life",
-    "Storage",
-    "Camera system"
-  ],
   "structurePatterns": [
     "Side-by-side product cards with strong scanning rhythm",
     "Specs pair concise labels with icon or metric emphasis"
   ],
-  "structures": [
-    {
-      "name": "Model Compare Stack",
-      "description": "A comparison shelf of multiple models with price, image, and standout specs.",
-      "anatomy": [
-        "product-image",
-        "model-name",
-        "price",
-        "spec-list",
-        "cta"
-      ],
-      "states": [
-        "default"
-      ],
-      "notes": [
-        "Keep the copy short and highly comparable"
+  "usageHints": [
+    "Copy component markup from preview/component-comparison-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .c are .m, .h, .b, .v, .n. A modifier outside this list needs its own evidence in the preview (rendered with .c and styled in CSS) before it is used.",
+    "Modifiers of .t are .q. A modifier outside this list needs its own evidence in the preview (rendered with .t and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--chart-2",
+    "--font-mono",
+    "--muted-foreground",
+    "--radius",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-comparison-table.html",
+      "classes": [
+        "b",
+        "c",
+        "dark",
+        "h",
+        "k",
+        "m",
+        "n",
+        "q",
+        "s",
+        "t",
+        "v",
+        "x"
       ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ]
+  },
+  "provenance": {
+    "preview": "preview/component-comparison-table.html",
+    "source": "preview/component-comparison-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "comparison-table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "columns": [
+          "3",
+          "4"
+        ],
+        "density": [
+          "compact",
+          "default"
+        ],
+        "theme": [
+          "light",
+          "dark"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Comparison Table",
+    "summary": "Model comparison cards that translate technical choices into calm visual structure.",
+    "variantCount": 3,
+    "primitiveCount": 2,
+    "cssVariables": [
+      "card",
+      "card-foreground",
+      "border",
+      "muted-foreground",
+      "chart-1",
+      "chart-2"
+    ],
+    "uiCopySamples": [
+      "Compare models",
+      "Battery life",
+      "Storage",
+      "Camera system"
+    ],
+    "structures": [
+      {
+        "name": "Model Compare Stack",
+        "description": "A comparison shelf of multiple models with price, image, and standout specs.",
+        "anatomy": [
+          "product-image",
+          "model-name",
+          "price",
+          "spec-list",
+          "cta"
+        ],
+        "states": [
+          "default"
+        ],
+        "notes": [
+          "Keep the copy short and highly comparable"
+        ]
+      }
+    ]
+  }
 }

@@ -1,62 +1,246 @@
 {
+  "schemaVersion": 2,
   "slug": "button",
   "name": "Button",
-  "purpose": "Primary and secondary call-to-action control for dashboard flows and AI task execution.",
-  "variantDimensions": {
-    "style": [
-      "primary",
-      "secondary",
-      "ghost",
-      "destructive"
-    ],
-    "size": [
-      "sm",
-      "md",
-      "lg"
-    ],
-    "state": [
-      "default",
-      "hover",
-      "focus",
-      "disabled"
-    ]
-  },
-  "structures": [
+  "category": "action",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Text Button",
-      "anatomy": [
-        "container",
-        "label"
+      "name": "btn modifier",
+      "root": "btn",
+      "values": [
+        "primary",
+        "sm",
+        "lg",
+        "ghost",
+        "outline",
+        "icon-only",
+        "destructive"
       ],
-      "notes": "Fully rounded pill action with medium weight label and low visual noise."
-    },
-    {
-      "name": "Icon Leading Button",
-      "anatomy": [
-        "container",
-        "leading-icon",
-        "label"
-      ],
-      "notes": "Used for search, create, or run actions in toolbars."
-    },
-    {
-      "name": "Split Emphasis Row",
-      "anatomy": [
-        "primary-button",
-        "secondary-button"
-      ],
-      "notes": "Primary action carries the accent color, companion action stays quiet."
+      "evidence": "Classes rendered together with .btn in preview/component-button.html and styled in its marker block."
     }
   ],
-  "contentExamples": [
-    "创建 AI 智能体",
-    "发送",
-    "我创建的",
-    "删除对话"
+  "coverageMatrix": {
+    "source": "preview/component-button.html",
+    "representativeSelectors": [
+      ".icon",
+      ".btn",
+      ".btn:active",
+      ".btn:focus-visible",
+      ".btn:disabled",
+      ".primary",
+      ".primary:hover",
+      ".ghost",
+      ".ghost:hover",
+      ".outline",
+      ".outline:hover",
+      ".destructive",
+      ".destructive:hover",
+      ".sm",
+      ".lg",
+      ".icon-only"
+    ],
+    "cssRuleCount": 16
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn:disabled"
+      ],
+      "focus-visible": [
+        ".btn:focus-visible"
+      ],
+      "hover": [
+        ".primary:hover",
+        ".ghost:hover",
+        ".outline:hover",
+        ".destructive:hover"
+      ],
+      "pressed": [
+        ".btn:active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".btn.primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.sm",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.lg",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.ghost",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.outline",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.icon-only",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.destructive",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
-  "interactionNotes": [
-    "Default height should feel compact and suitable for dense work surfaces.",
-    "Focus state should emphasize the ring token rather than heavy shadow."
+  "anatomy": {
+    "source": "preview/component-button.html",
+    "selectors": [
+      ".icon",
+      ".btn"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-button.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "category": "action"
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .btn are .primary, .sm, .lg, .ghost, .outline, .icon-only, .destructive. A modifier outside this list needs its own evidence in the preview (rendered with .btn and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .group, .label, .row, .stack) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--destructive",
+    "--destructive-foreground",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--primary",
+    "--primary-foreground",
+    "--ring"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-button.html",
+      "classes": [
+        "btn",
+        "destructive",
+        "ghost",
+        "icon",
+        "icon-only",
+        "lg",
+        "outline",
+        "primary",
+        "sm"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "source": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "button"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "style": [
+          "primary",
+          "secondary",
+          "ghost",
+          "destructive"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus",
+          "disabled"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Primary and secondary call-to-action control for dashboard flows and AI task execution.",
+    "structures": [
+      {
+        "name": "Text Button",
+        "anatomy": [
+          "container",
+          "label"
+        ],
+        "notes": "Fully rounded pill action with medium weight label and low visual noise."
+      },
+      {
+        "name": "Icon Leading Button",
+        "anatomy": [
+          "container",
+          "leading-icon",
+          "label"
+        ],
+        "notes": "Used for search, create, or run actions in toolbars."
+      },
+      {
+        "name": "Split Emphasis Row",
+        "anatomy": [
+          "primary-button",
+          "secondary-button"
+        ],
+        "notes": "Primary action carries the accent color, companion action stays quiet."
+      }
+    ],
+    "contentExamples": [
+      "创建 AI 智能体",
+      "发送",
+      "我创建的",
+      "删除对话"
+    ],
+    "interactionNotes": [
+      "Default height should feel compact and suitable for dense work surfaces.",
+      "Focus state should emphasize the ring token rather than heavy shadow."
+    ]
+  }
 }

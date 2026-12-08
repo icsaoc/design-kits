@@ -1,32 +1,77 @@
 {
+  "schemaVersion": 2,
   "slug": "avatar",
   "name": "Avatar",
   "category": "identity",
-  "variantCount": 6,
-  "evidence": "AI-inferred from profile, leaderboard, and coach contexts.",
-  "anatomy": [
-    "frame",
-    "imageOrInitial",
-    "statusDot?"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "avatar modifier",
+      "root": "avatar",
+      "values": [
+        "sm",
+        "md",
+        "lg",
+        "highlight"
+      ],
+      "evidence": "Classes rendered together with .avatar in preview/component-avatar.html and styled in its marker block."
+    }
   ],
-  "childComponents": [],
-  "cssVariables": [
-    "muted",
-    "foreground",
-    "primary",
-    "secondary",
-    "border",
-    "radius"
-  ],
-  "variantDimensions": {
-    "size": [
-      "sm",
-      "md",
-      "lg"
+  "coverageMatrix": {
+    "source": "preview/component-avatar.html",
+    "representativeSelectors": [
+      ".avatar",
+      ".sm",
+      ".md",
+      ".lg",
+      ".disabled",
+      ".highlight"
     ],
-    "state": [
-      "default",
-      "highlighted"
+    "cssRuleCount": 6
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".avatar.sm",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".avatar.md",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".avatar.lg",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".avatar.highlight",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-avatar.html",
+    "selectors": [
+      ".avatar"
     ]
   },
   "structurePatterns": [
@@ -34,21 +79,108 @@
     "initial-based fallback",
     "accent status ring"
   ],
-  "structures": [
-    {
-      "name": "Size=SM, State=Default",
-      "layout": "initial in framed tile",
-      "copy": "MF"
+  "usageHints": [
+    "Copy component markup from preview/component-avatar.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .avatar are .sm, .md, .lg, .highlight. A modifier outside this list needs its own evidence in the preview (rendered with .avatar and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--foreground",
+    "--muted",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--shadow-sm",
+    "--tracking-normal"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-avatar.html",
+      "classes": [
+        "avatar",
+        "disabled",
+        "highlight",
+        "lg",
+        "md",
+        "sm"
+      ]
     },
-    {
-      "name": "Size=MD, State=Highlighted",
-      "layout": "initial + ring",
-      "copy": "AL"
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-avatar.html",
+    "source": "preview/component-avatar.html",
+    "css": {
+      "file": "components.css",
+      "marker": "avatar"
     },
-    {
-      "name": "Size=LG, State=Default",
-      "layout": "initial in large tile",
-      "copy": "KT"
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "frame",
+        "imageOrInitial",
+        "statusDot?"
+      ],
+      "variantDimensions": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "highlighted"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 6,
+    "evidence": "AI-inferred from profile, leaderboard, and coach contexts.",
+    "childComponents": [],
+    "cssVariables": [
+      "muted",
+      "foreground",
+      "primary",
+      "secondary",
+      "border",
+      "radius"
+    ],
+    "structures": [
+      {
+        "name": "Size=SM, State=Default",
+        "layout": "initial in framed tile",
+        "copy": "MF"
+      },
+      {
+        "name": "Size=MD, State=Highlighted",
+        "layout": "initial + ring",
+        "copy": "AL"
+      },
+      {
+        "name": "Size=LG, State=Default",
+        "layout": "initial in large tile",
+        "copy": "KT"
+      }
+    ]
+  }
 }

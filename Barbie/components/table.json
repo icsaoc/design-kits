@@ -1,47 +1,225 @@
 {
+  "schemaVersion": 2,
   "slug": "table",
   "name": "Table",
   "category": "data-display",
-  "evidence": "AI-inferred from dashboard preset and source tokens",
-  "anatomy": [
-    "header row",
-    "body rows",
-    "status pill",
-    "numeric column"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "pill modifier",
+      "root": "pill",
+      "values": [
+        "soft"
+      ],
+      "evidence": "Classes rendered together with .pill in preview/component-table.html and styled in its marker block."
+    },
+    {
+      "name": "th modifier",
+      "root": "th",
+      "values": [
+        "num"
+      ],
+      "evidence": "Classes rendered together with .th in preview/component-table.html and styled in its marker block."
+    },
+    {
+      "name": "td modifier",
+      "root": "td",
+      "values": [
+        "num"
+      ],
+      "evidence": "Classes rendered together with .td in preview/component-table.html and styled in its marker block."
+    },
+    {
+      "name": "sheet modifier",
+      "root": "sheet",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .sheet in preview/component-table.html and styled in its marker block."
+    }
   ],
-  "cssVariables": [
-    "background",
-    "foreground",
-    "muted",
-    "muted-foreground",
-    "border",
-    "primary",
-    "radius",
-    "font-sans"
-  ],
-  "variantDimensions": {
-    "density": [
-      "comfortable",
-      "compact"
+  "coverageMatrix": {
+    "source": "preview/component-table.html",
+    "representativeSelectors": [
+      ".sheet",
+      ".meta",
+      ".pill",
+      ".pill.soft",
+      "table",
+      ".th",
+      ".td",
+      ".num",
+      ".row-selected td",
+      ".row-highlight td",
+      ".compact .th",
+      ".compact .td"
     ],
-    "rowState": [
-      "default",
-      "highlighted",
+    "cssRuleCount": 13
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
       "selected"
+    ],
+    "evidence": {
+      "selected": [
+        ".row-selected td"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".pill.soft",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".th.num",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".td.num",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sheet.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-table.html",
+    "selectors": [
+      ".sheet",
+      ".meta",
+      ".pill",
+      "table",
+      ".th",
+      ".td",
+      ".row-highlight td",
+      ".compact .th",
+      ".compact .td"
     ]
   },
-  "structures": [
-    {
-      "name": "Comfortable, Default",
-      "description": "Readable performance table with airy row rhythm."
+  "structurePatterns": [
+    "Qualifier .row-highlight (family of state .row-selected): carried by <tr> (1 of 4 same-tag siblings); renders .row-highlight td {background:color-mix(in oklab,var(--accent) 22%,var(--card))}."
+  ],
+  "usageHints": [
+    "Copy component markup from preview/component-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are selected. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .pill are .soft. A modifier outside this list needs its own evidence in the preview (rendered with .pill and styled in CSS) before it is used.",
+    "Modifiers of .th are .num. A modifier outside this list needs its own evidence in the preview (rendered with .th and styled in CSS) before it is used.",
+    "Modifiers of .td are .num. A modifier outside this list needs its own evidence in the preview (rendered with .td and styled in CSS) before it is used.",
+    "Modifiers of .sheet are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .sheet and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--radius",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-table.html",
+      "classes": [
+        "compact",
+        "meta",
+        "num",
+        "pill",
+        "row-highlight",
+        "row-selected",
+        "sheet",
+        "soft",
+        "td",
+        "th"
+      ]
     },
-    {
-      "name": "Compact, Highlighted",
-      "description": "Dense operations table with pink focus row."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-table.html",
+    "source": "preview/component-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "table"
     },
-    {
-      "name": "Comfortable, Selected",
-      "description": "Selection state with primary-tinted row background."
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "header row",
+        "body rows",
+        "status pill",
+        "numeric column"
+      ],
+      "variantDimensions": {
+        "density": [
+          "comfortable",
+          "compact"
+        ],
+        "rowState": [
+          "default",
+          "highlighted",
+          "selected"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred from dashboard preset and source tokens",
+    "cssVariables": [
+      "background",
+      "foreground",
+      "muted",
+      "muted-foreground",
+      "border",
+      "primary",
+      "radius",
+      "font-sans"
+    ],
+    "structures": [
+      {
+        "name": "Comfortable, Default",
+        "description": "Readable performance table with airy row rhythm."
+      },
+      {
+        "name": "Compact, Highlighted",
+        "description": "Dense operations table with pink focus row."
+      },
+      {
+        "name": "Comfortable, Selected",
+        "description": "Selection state with primary-tinted row background."
+      }
+    ]
+  }
 }

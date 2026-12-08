@@ -3,33 +3,149 @@
   "slug": "top-tab",
   "name": "Top Tab",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "feed tabs",
-    "section switcher"
+    {
+      "type": "feed tabs",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "section switcher",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "active tab",
-    "scroll state"
+    {
+      "name": "tabs modifier",
+      "root": "tabs",
+      "values": [
+        "reduced"
+      ],
+      "evidence": "Classes rendered together with .tabs in preview/component-top-tab.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "tabs.root",
-    "tabs.item",
-    "tabs.activeIndicator"
+  "coverageMatrix": {
+    "source": "preview/component-top-tab.html",
+    "representativeSelectors": [
+      ".tabs",
+      ".tab",
+      ".tab:hover",
+      ".tab:focus-visible",
+      ".tab.active",
+      ".tab.active::after",
+      ".tabs[aria-disabled=true] .tab",
+      ".tabs[aria-disabled=true] .tab.active::after",
+      ".tabs.reduced .tab"
+    ],
+    "cssRuleCount": 9
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".tab.active",
+        ".tab.active::after",
+        ".tabs[aria-disabled=true] .tab.active::after"
+      ],
+      "disabled": [
+        ".tabs[aria-disabled=true] .tab",
+        ".tabs[aria-disabled=true] .tab.active::after"
+      ],
+      "focus-visible": [
+        ".tab:focus-visible"
+      ],
+      "hover": [
+        ".tab:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".tabs.reduced",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-top-tab.html",
+    "selectors": [
+      ".tabs",
+      ".tab",
+      ".tab.active::after"
+    ]
+  },
   "structurePatterns": [
     "Keep active tab centered with a compact underline.",
     "Avoid card framing; tabs sit directly on media/surface."
   ],
   "usageHints": [
     "Keep active tab centered with a compact underline.",
-    "Avoid card framing; tabs sit directly on media/surface."
+    "Avoid card framing; tabs sit directly on media/surface.",
+    "Copy component markup from preview/component-top-tab.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .tabs are .reduced. A modifier outside this list needs its own evidence in the preview (rendered with .tabs and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row, .sheet) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--font-sans",
+    "--foreground",
+    "--muted-foreground",
+    "--primary",
+    "--secondary"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-top-tab.html",
+      "classes": [
+        "active",
+        "reduced",
+        "tab",
+        "tabs"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-top-tab.html",
+    "source": "preview/component-top-tab.html",
+    "css": {
+      "file": "components.css",
+      "marker": "top-tab"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "tabs.root",
+        "tabs.item",
+        "tabs.activeIndicator"
+      ],
+      "variantDimensions": [
+        "active tab",
+        "scroll state"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

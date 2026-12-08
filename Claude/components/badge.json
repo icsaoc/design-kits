@@ -3,34 +3,167 @@
   "slug": "badge",
   "name": "Badge",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "status badge",
-    "metadata pill"
+    {
+      "type": "status badge",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "metadata pill",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "tone",
-    "density",
-    "icon presence"
+    {
+      "name": "badge modifier",
+      "root": "badge",
+      "values": [
+        "filled",
+        "muted",
+        "outline"
+      ],
+      "evidence": "Classes rendered together with .badge in preview/component-badge.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "badge.root",
-    "badge.label",
-    "badge.icon"
+  "coverageMatrix": {
+    "source": "preview/component-badge.html",
+    "representativeSelectors": [
+      ".badge",
+      ".badge:hover",
+      ".filled",
+      ".filled:hover",
+      ".muted",
+      ".outline",
+      ".is-disabled",
+      ".filled.is-disabled",
+      ".muted.is-disabled",
+      ".outline.is-disabled"
+    ],
+    "cssRuleCount": 10
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".is-disabled",
+        ".filled.is-disabled",
+        ".muted.is-disabled",
+        ".outline.is-disabled"
+      ],
+      "hover": [
+        ".badge:hover",
+        ".filled:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".badge.filled",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".badge.muted",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".badge.outline",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-badge.html",
+    "selectors": [
+      ".badge"
+    ]
+  },
   "structurePatterns": [
     "Use a compact inline-flex root with calm editorial spacing.",
     "Pair muted labels with stronger foreground only for active or priority states."
   ],
   "usageHints": [
     "Use a compact inline-flex root with calm editorial spacing.",
-    "Pair muted labels with stronger foreground only for active or priority states."
+    "Pair muted labels with stronger foreground only for active or priority states.",
+    "Copy component markup from preview/component-badge.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .badge are .filled, .muted, .outline. A modifier outside this list needs its own evidence in the preview (rendered with .badge and styled in CSS) before it is used.",
+    "Preview scaffold classes (.label, .preview, .row, .section) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--card",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--popover",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--secondary",
+    "--shadow-sm",
+    "--shadow-xs",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-badge.html",
+      "classes": [
+        "badge",
+        "filled",
+        "is-disabled",
+        "muted",
+        "outline"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-badge.html",
+    "source": "preview/component-badge.html",
+    "css": {
+      "file": "components.css",
+      "marker": "badge"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "badge.root",
+        "badge.label",
+        "badge.icon"
+      ],
+      "variantDimensions": [
+        "tone",
+        "density",
+        "icon presence"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

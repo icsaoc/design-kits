@@ -1,36 +1,74 @@
 {
+  "schemaVersion": 2,
   "slug": "input",
   "name": "Input",
   "category": "form",
-  "variantCount": 6,
-  "evidence": "AI-inferred from onboarding, search, and goal setup flows.",
-  "anatomy": [
-    "field",
-    "label",
-    "value",
-    "helperText?"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "f modifier",
+      "root": "f",
+      "values": [
+        "err"
+      ],
+      "evidence": "Classes rendered together with .f in preview/component-input.html and styled in its marker block."
+    }
   ],
-  "childComponents": [],
-  "cssVariables": [
-    "input",
-    "foreground",
-    "muted-foreground",
-    "border",
-    "ring",
-    "destructive",
-    "destructive-foreground",
-    "radius",
-    "spacing"
-  ],
-  "variantDimensions": {
-    "type": [
-      "text",
-      "search"
+  "coverageMatrix": {
+    "source": "preview/component-input.html",
+    "representativeSelectors": [
+      ".f",
+      ".t",
+      ".i",
+      ".i:focus-within",
+      ".i input",
+      ".i input::placeholder",
+      ".f.err .i",
+      ".h",
+      ".f.err .h",
+      ".d"
     ],
-    "state": [
-      "default",
-      "focused",
-      "error"
+    "cssRuleCount": 10
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus"
+    ],
+    "evidence": {
+      "disabled": [
+        ".d"
+      ],
+      "focus": [
+        ".i:focus-within"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".f.d",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".f.err",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-input.html",
+    "selectors": [
+      ".f",
+      ".t",
+      ".i",
+      ".i input",
+      ".h"
     ]
   },
   "structurePatterns": [
@@ -38,21 +76,110 @@
     "sharp corners",
     "contrast-led focus ring"
   ],
-  "structures": [
-    {
-      "name": "Type=Text, State=Default",
-      "layout": "label over field",
-      "copy": "Weekly Goal"
+  "usageHints": [
+    "Copy component markup from preview/component-input.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .f are .err. A modifier outside this list needs its own evidence in the preview (rendered with .f and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--destructive",
+    "--foreground",
+    "--input",
+    "--muted-foreground",
+    "--radius",
+    "--ring",
+    "--shadow-xs",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-input.html",
+      "classes": [
+        "d",
+        "err",
+        "f",
+        "h",
+        "i",
+        "t"
+      ]
     },
-    {
-      "name": "Type=Search, State=Focused",
-      "layout": "icon + input",
-      "copy": "Search workout plans"
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-input.html",
+    "source": "preview/component-input.html",
+    "css": {
+      "file": "components.css",
+      "marker": "input"
     },
-    {
-      "name": "Type=Text, State=Error",
-      "layout": "label + field + helper",
-      "copy": "Target Heart Rate"
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "field",
+        "label",
+        "value",
+        "helperText?"
+      ],
+      "variantDimensions": {
+        "type": [
+          "text",
+          "search"
+        ],
+        "state": [
+          "default",
+          "focused",
+          "error"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 6,
+    "evidence": "AI-inferred from onboarding, search, and goal setup flows.",
+    "childComponents": [],
+    "cssVariables": [
+      "input",
+      "foreground",
+      "muted-foreground",
+      "border",
+      "ring",
+      "destructive",
+      "destructive-foreground",
+      "radius",
+      "spacing"
+    ],
+    "structures": [
+      {
+        "name": "Type=Text, State=Default",
+        "layout": "label over field",
+        "copy": "Weekly Goal"
+      },
+      {
+        "name": "Type=Search, State=Focused",
+        "layout": "icon + input",
+        "copy": "Search workout plans"
+      },
+      {
+        "name": "Type=Text, State=Error",
+        "layout": "label + field + helper",
+        "copy": "Target Heart Rate"
+      }
+    ]
+  }
 }

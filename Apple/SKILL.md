@@ -33,7 +33,7 @@ If the user invokes this skill without further guidance, ask what they want to b
 ## Essentials at a glance
 
 
-- solo-design prefix: `apple` (semantic aliases such as `--apple-background`, `--apple-foreground`, and `--apple-primary` are provided for stable consumption by `fill-html-head.mjs`).
+- Token prefix: `apple` (semantic aliases such as `--apple-background`, `--apple-foreground`, and `--apple-primary` give consumers a stable, namespaced token API).
 - Primary accent is Pinguo Blue `#0066cc`: cool, commerce-aware, and precise; pair it with Space Black `#0a0a0a` and Silver Mist `#f5f5f7`, not loud multi-hue palettes.
 - Radius is intentionally soft at `1.2rem`, but the brand still feels restrained; keep cards and media rounded, and keep buttons fully pill-shaped rather than sharp or overly playful.
 - Spacing base is `0.24rem`; the system prefers whitespace over separators, with a practical scale of `4, 8, 12, 16, 24, 32, 48, 64, 96, 128`.

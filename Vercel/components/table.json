@@ -1,56 +1,212 @@
 {
+  "schemaVersion": 2,
   "slug": "table",
   "name": "Table",
   "category": "data-display",
-  "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
-  "keyInsightSeed": "Data tables should stay dense, readable, and operational rather than decorative.",
-  "anatomy": [
-    "header-row",
-    "data-row",
-    "status-pill",
-    "row-action"
-  ],
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
   "variantDimensions": [
     {
-      "name": "density",
+      "name": "pill modifier",
+      "root": "pill",
       "values": [
+        "warn"
+      ],
+      "evidence": "Classes rendered together with .pill in preview/component-table.html and styled in its marker block."
+    },
+    {
+      "name": "table modifier",
+      "root": "table",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .table in preview/component-table.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-table.html",
+    "representativeSelectors": [
+      ".sheet",
+      ".table",
+      ".table th",
+      ".table td",
+      ".table tr:last-child td",
+      ".table tbody tr:hover",
+      ".selected",
+      ".mono",
+      ".pill",
+      ".pill.warn",
+      ".act",
+      ".act:disabled",
+      ".compact th",
+      ".compact td"
+    ],
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover",
+      "selected"
+    ],
+    "evidence": {
+      "disabled": [
+        ".act:disabled"
+      ],
+      "hover": [
+        ".table tbody tr:hover"
+      ],
+      "selected": [
+        ".selected"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".pill.warn",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".table.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-table.html",
+    "selectors": [
+      ".sheet",
+      ".table",
+      ".table th",
+      ".table td",
+      ".mono",
+      ".pill",
+      ".act"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover, selected. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .pill are .warn. A modifier outside this list needs its own evidence in the preview (rendered with .pill and styled in CSS) before it is used.",
+    "Modifiers of .table are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .table and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--destructive",
+    "--font-mono",
+    "--font-sans",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--radius",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-table.html",
+      "classes": [
+        "act",
         "compact",
-        "default"
-      ]
-    },
-    {
-      "name": "row-state",
-      "values": [
-        "default",
+        "mono",
+        "pill",
         "selected",
-        "hover"
-      ]
-    }
-  ],
-  "variants": [
-    {
-      "id": "deployments",
-      "columns": [
-        "Project",
-        "Status",
-        "Duration",
-        "Region"
+        "sheet",
+        "table",
+        "warn"
       ]
     },
-    {
-      "id": "analytics",
-      "columns": [
-        "Route",
-        "Requests",
-        "Errors",
-        "Latency"
-      ]
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ],
-  "uiCopySamples": [
-    "Project",
-    "Status",
-    "Duration",
-    "Region"
-  ]
+  },
+  "provenance": {
+    "preview": "preview/component-table.html",
+    "source": "preview/component-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "header-row",
+        "data-row",
+        "status-pill",
+        "row-action"
+      ],
+      "variantDimensions": [
+        {
+          "name": "density",
+          "values": [
+            "compact",
+            "default"
+          ]
+        },
+        {
+          "name": "row-state",
+          "values": [
+            "default",
+            "selected",
+            "hover"
+          ]
+        }
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
+    "keyInsightSeed": "Data tables should stay dense, readable, and operational rather than decorative.",
+    "variants": [
+      {
+        "id": "deployments",
+        "columns": [
+          "Project",
+          "Status",
+          "Duration",
+          "Region"
+        ]
+      },
+      {
+        "id": "analytics",
+        "columns": [
+          "Route",
+          "Requests",
+          "Errors",
+          "Latency"
+        ]
+      }
+    ],
+    "uiCopySamples": [
+      "Project",
+      "Status",
+      "Duration",
+      "Region"
+    ]
+  }
 }

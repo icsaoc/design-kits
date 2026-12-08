@@ -1,48 +1,200 @@
 {
+  "schemaVersion": 2,
   "slug": "button",
   "name": "Button",
   "category": "Actions",
-  "variantCount": 9,
-  "evidence": "AI-inferred from structured CSS token spec for a dark, high-contrast dashboard system.",
-  "anatomy": [
-    "container",
-    "label",
-    "leading-icon",
-    "focus-ring"
-  ],
-  "variantDimensions": {
-    "style": [
-      "primary",
-      "secondary",
-      "ghost"
-    ],
-    "size": [
-      "sm",
-      "md",
-      "lg"
-    ],
-    "state": [
-      "default",
-      "disabled"
-    ]
-  },
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Primary Action, Default",
-      "notes": "Uses primary/accent emphasis and rounded silhouette."
-    },
-    {
-      "name": "Secondary Action, Default",
-      "notes": "Uses darker surface treatment with light text."
-    },
-    {
-      "name": "Ghost Action, Disabled",
-      "notes": "Low-emphasis control for dense panel layouts."
+      "name": "btn modifier",
+      "root": "btn",
+      "values": [
+        "btn-primary",
+        "sm",
+        "lg",
+        "btn-secondary",
+        "btn-ghost"
+      ],
+      "evidence": "Classes rendered together with .btn in preview/component-button.html and styled in its marker block."
     }
   ],
-  "uiCopySamples": [
-    "Launch Scan",
-    "Acknowledge",
-    "Create Report"
-  ]
+  "coverageMatrix": {
+    "source": "preview/component-button.html",
+    "representativeSelectors": [
+      ".btn",
+      ".btn:focus-visible",
+      ".btn:disabled",
+      ".btn-primary",
+      ".btn-primary:hover:not(:disabled)",
+      ".btn-secondary",
+      ".btn-secondary:hover:not(:disabled)",
+      ".btn-ghost",
+      ".btn-ghost:hover:not(:disabled)",
+      ".sm",
+      ".lg"
+    ],
+    "cssRuleCount": 11
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn:disabled"
+      ],
+      "focus-visible": [
+        ".btn:focus-visible"
+      ],
+      "hover": [
+        ".btn-primary:hover:not(:disabled)",
+        ".btn-secondary:hover:not(:disabled)",
+        ".btn-ghost:hover:not(:disabled)"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".btn.btn-primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.sm",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.btn-secondary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.btn-ghost",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-button.html",
+    "selectors": [
+      ".btn"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-button.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .btn are .btn-primary, .sm, .lg, .btn-secondary, .btn-ghost. A modifier outside this list needs its own evidence in the preview (rendered with .btn and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-button.html",
+      "classes": [
+        "btn",
+        "btn-ghost",
+        "btn-primary",
+        "btn-secondary",
+        "lg",
+        "sm"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "source": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "button"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "label",
+        "leading-icon",
+        "focus-ring"
+      ],
+      "variantDimensions": {
+        "style": [
+          "primary",
+          "secondary",
+          "ghost"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "disabled"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 9,
+    "evidence": "AI-inferred from structured CSS token spec for a dark, high-contrast dashboard system.",
+    "structures": [
+      {
+        "name": "Primary Action, Default",
+        "notes": "Uses primary/accent emphasis and rounded silhouette."
+      },
+      {
+        "name": "Secondary Action, Default",
+        "notes": "Uses darker surface treatment with light text."
+      },
+      {
+        "name": "Ghost Action, Disabled",
+        "notes": "Low-emphasis control for dense panel layouts."
+      }
+    ],
+    "uiCopySamples": [
+      "Launch Scan",
+      "Acknowledge",
+      "Create Report"
+    ]
+  }
 }

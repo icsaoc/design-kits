@@ -32,8 +32,8 @@ This system can be used two ways, both built on the same foundation (`/icons` + 
 | Scene archetype | Default surface (token) | Components | Reference |
 | :-- | :-- | :-- | :-- |
 | **Mobile feed** (short-video) | `--video-bg` `#0F0F12` | Mobile Top Tab / Right Rail / Bottom Info / Bottom Nav | `ui_kits/app/index.html`, `preview/{top-tab,right-rail,bottom-info,bottom-nav}.html` |
-| **Web discovery** | `--background` (`#FAFAFA` / `#0B0B10`) | Web Video Card + sidebar + trending rail | `preview/video-card.html` |
-| **Editorial** | black-on-white / white-on-black | Editorial Mag Cover | `preview/editorial-cover.html` |
+| **Web discovery** | `--background` (`#FAFAFA` / `#0B0B10`) | Web Video Card + sidebar + trending rail | `preview/component-video-card.html` |
+| **Editorial** | black-on-white / white-on-black | Editorial Mag Cover | `preview/component-editorial-cover.html` |
 
 Every preview links `colors_and_type.css` for color/type and pulls glyphs from `/icons`. To restyle the brand, edit the token in `colors_and_type.css` (the visual token editor in `linshi/` reads and writes back to this file); to change an icon, reference a different file in `/icons`.
 
@@ -122,12 +122,12 @@ There is no exported shadow token family in `css.json`, and the design language 
 
 ## Component Patterns
 
-- **Mobile Top Tab** — `preview/top-tab.html` and `components/mobile-top-tab.json`: three text-only tabs with a `1px` underline keep navigation almost invisible over video.
-- **Mobile Right Rail** — `preview/right-rail.html` and `components/mobile-right-rail.json`: avatar, engagement actions, and music disc stack vertically with `28-32px` icon sizing and a `20px` rhythm.
-- **Mobile Bottom Info** — `preview/bottom-info.html` and `components/mobile-bottom-info.json`: captions, hashtags, and audio metadata occupy a bottom-safe block that leaves room for the right rail.
-- **Mobile Bottom Nav** — `preview/bottom-nav.html` and `components/mobile-bottom-nav.json`: the five-item black bar centers the signature publish control with red-cyan offset layers.
-- **Web Video Card** — `preview/video-card.html` and `components/web-video-card.json`: a `9:16` shell with minimal overlays keeps metadata compact and media-first.
-- **Editorial Mag Cover** — `preview/editorial-cover.html` and `components/editorial-mag-cover.json`: a `4:3` editorial composition uses mono metadata, compressed display type, and highly selective accent words.
+- **Mobile Top Tab** — `preview/component-top-tab.html` and `components/top-tab.json`: three text-only tabs with a `1px` underline keep navigation almost invisible over video.
+- **Mobile Right Rail** — `preview/component-right-rail.html` and `components/right-rail.json`: avatar, engagement actions, and music disc stack vertically with `28-32px` icon sizing and a `20px` rhythm.
+- **Mobile Bottom Info** — `preview/component-bottom-info.html` and `components/bottom-info.json`: captions, hashtags, and audio metadata occupy a bottom-safe block that leaves room for the right rail.
+- **Mobile Bottom Nav** — `preview/component-bottom-nav.html` and `components/bottom-nav.json`: the five-item black bar centers the signature publish control with red-cyan offset layers.
+- **Web Video Card** — `preview/component-video-card.html` and `components/video-card.json`: a `9:16` shell with minimal overlays keeps metadata compact and media-first.
+- **Editorial Mag Cover** — `preview/component-editorial-cover.html` and `components/editorial-cover.json`: a `4:3` editorial composition uses mono metadata, compressed display type, and highly selective accent words.
 
 ## Index
 

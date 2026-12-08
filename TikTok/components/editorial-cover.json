@@ -3,37 +3,181 @@
   "slug": "editorial-cover",
   "name": "Editorial Cover",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "campaign cover",
-    "editorial media card"
+    {
+      "type": "campaign cover",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "editorial media card",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "light/dark surface",
-    "brand accent split"
+    {
+      "name": "cover modifier",
+      "root": "cover",
+      "values": [
+        "dark",
+        "light"
+      ],
+      "evidence": "Classes rendered together with .cover in preview/component-editorial-cover.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "cover.root",
-    "cover.brand",
-    "cover.meta",
-    "cover.kicker",
-    "cover.headline",
-    "cover.body",
-    "cover.url"
+  "coverageMatrix": {
+    "source": "preview/component-editorial-cover.html",
+    "representativeSelectors": [
+      ".cover",
+      ".brand",
+      ".brand svg",
+      ".meta",
+      ".story",
+      ".kick",
+      ".hed",
+      ".hed em",
+      ".red",
+      ".cyan",
+      ".bodycopy",
+      ".url",
+      ".dark",
+      ".dark .meta",
+      ".dark .kick",
+      ".dark .bodycopy",
+      ".light",
+      ".light .meta",
+      ".light .kick",
+      ".light .bodycopy"
+    ],
+    "cssRuleCount": 20
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [],
+    "evidence": {}
+  },
+  "representativeVariants": [
+    {
+      "selector": ".cover.dark",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".cover.light",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-editorial-cover.html",
+    "selectors": [
+      ".cover",
+      ".brand",
+      ".brand svg",
+      ".meta",
+      ".story",
+      ".kick",
+      ".hed",
+      ".hed em",
+      ".red",
+      ".cyan",
+      ".bodycopy",
+      ".url",
+      ".dark .meta",
+      ".dark .kick",
+      ".dark .bodycopy",
+      ".light .meta",
+      ".light .kick",
+      ".light .bodycopy"
+    ]
+  },
   "structurePatterns": [
     "Preserve high-contrast headline scale.",
     "Use red/cyan accent spans sparingly inside large type."
   ],
   "usageHints": [
     "Preserve high-contrast headline scale.",
-    "Use red/cyan accent spans sparingly inside large type."
+    "Use red/cyan accent spans sparingly inside large type.",
+    "Copy component markup from preview/component-editorial-cover.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "The preview renders no interactive states. A state needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .cover are .dark, .light. A modifier outside this list needs its own evidence in the preview (rendered with .cover and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--card",
+    "--font-display",
+    "--font-mono",
+    "--font-serif",
+    "--foreground",
+    "--muted-foreground",
+    "--on-media",
+    "--primary",
+    "--secondary",
+    "--tk-black-1000",
+    "--tk-white-100",
+    "--tk-white-800",
+    "--video-bg"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-editorial-cover.html",
+      "classes": [
+        "bodycopy",
+        "brand",
+        "cover",
+        "cyan",
+        "dark",
+        "hed",
+        "kick",
+        "light",
+        "meta",
+        "red",
+        "story",
+        "url"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-editorial-cover.html",
+    "source": "preview/component-editorial-cover.html",
+    "css": {
+      "file": "components.css",
+      "marker": "editorial-cover"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "cover.root",
+        "cover.brand",
+        "cover.meta",
+        "cover.kicker",
+        "cover.headline",
+        "cover.body",
+        "cover.url"
+      ],
+      "variantDimensions": [
+        "light/dark surface",
+        "brand accent split"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

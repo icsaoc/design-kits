@@ -1,37 +1,194 @@
 {
+  "schemaVersion": 2,
   "slug": "input",
   "name": "Input",
-  "purpose": "Search and filter field for dashboard command bars and inspector panels.",
-  "productContext": "analytics dashboard",
-  "uiCopySamples": [
-    "Search accounts",
-    "Filter by owner",
-    "Region",
-    "Date range"
-  ],
-  "variantDimensions": {
-    "type": ["text", "search", "select-like"],
-    "size": ["md", "lg"],
-    "state": ["default", "focus", "filled", "disabled"]
-  },
-  "tokenUsage": [
-    "--input",
-    "--foreground",
-    "--muted-foreground",
-    "--border",
-    "--ring",
-    "--shadow-xs",
-    "--tracking-normal"
-  ],
-  "structures": [
+  "category": "component",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "title": "Filter row fields",
-      "description": "Monospace-friendly fields paired with labels, helper text, and visible focus treatment.",
-      "parts": ["label", "input shell", "placeholder", "helper text"],
-      "sampleContent": {
-        "headline": "Search accounts",
-        "body": "Type an account ID or workspace name"
-      }
+      "name": "field modifier",
+      "root": "field",
+      "values": [
+        "search",
+        "select",
+        "lg"
+      ],
+      "evidence": "Classes rendered together with .field in preview/component-input.html and styled in its marker block."
     }
-  ]
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-input.html",
+    "representativeSelectors": [
+      ".field",
+      ".field input",
+      ".field input::placeholder",
+      ".field:focus-within",
+      ".field[data-filled=true]",
+      ".field[aria-disabled=true]",
+      ".field[aria-disabled=true] input",
+      ".field.search::before",
+      ".field.select",
+      ".caret",
+      ".lg"
+    ],
+    "cssRuleCount": 11
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "filled",
+      "focus"
+    ],
+    "evidence": {
+      "disabled": [
+        ".field[aria-disabled=true]",
+        ".field[aria-disabled=true] input"
+      ],
+      "filled": [
+        ".field[data-filled=true]"
+      ],
+      "focus": [
+        ".field:focus-within"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".field.search",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".field.select",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".field.lg",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-input.html",
+    "selectors": [
+      ".field",
+      ".field input",
+      ".caret"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-input.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, filled, focus. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .field are .search, .select, .lg. A modifier outside this list needs its own evidence in the preview (rendered with .field and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--card",
+    "--foreground",
+    "--input",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--ring",
+    "--shadow-xs"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-input.html",
+      "classes": [
+        "caret",
+        "field",
+        "lg",
+        "search",
+        "select"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-input.html",
+    "source": "preview/component-input.html",
+    "css": {
+      "file": "components.css",
+      "marker": "input"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "type": [
+          "text",
+          "search",
+          "select-like"
+        ],
+        "size": [
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "focus",
+          "filled",
+          "disabled"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Search and filter field for dashboard command bars and inspector panels.",
+    "productContext": "analytics dashboard",
+    "uiCopySamples": [
+      "Search accounts",
+      "Filter by owner",
+      "Region",
+      "Date range"
+    ],
+    "tokenUsage": [
+      "--input",
+      "--foreground",
+      "--muted-foreground",
+      "--border",
+      "--ring",
+      "--shadow-xs",
+      "--tracking-normal"
+    ],
+    "structures": [
+      {
+        "title": "Filter row fields",
+        "description": "Monospace-friendly fields paired with labels, helper text, and visible focus treatment.",
+        "parts": [
+          "label",
+          "input shell",
+          "placeholder",
+          "helper text"
+        ],
+        "sampleContent": {
+          "headline": "Search accounts",
+          "body": "Type an account ID or workspace name"
+        }
+      }
+    ]
+  }
 }

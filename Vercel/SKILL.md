@@ -21,7 +21,7 @@ If invoked without a specific task, ask what the user wants to build and then re
 ## Essentials at a glance
 
 
-- solo-design prefix: `vercel` (semantic aliases such as `--vercel-background`, `--vercel-foreground`, and `--vercel-primary` are provided for stable consumption by `fill-html-head.mjs`).
+- Token prefix: `vercel` (semantic aliases such as `--vercel-background`, `--vercel-foreground`, and `--vercel-primary` give consumers a stable, namespaced token API).
 - Primary emphasis flips between near-black `#121212` in light mode and soft neutral `#e5e5e5` in dark mode; the brand stays deliberately monochrome.
 - Radius is a single `0.5rem`; cards and controls stay precise, square-leaning, and never playful.
 - Density starts from a `0.25rem` spacing unit; dashboard layouts should feel compact and operational.

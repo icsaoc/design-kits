@@ -1,61 +1,234 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
-  "nameEn": "Card",
   "category": "container",
-  "variantCount": 6,
-  "primitiveCount": 4,
-  "variants": {
-    "type": [
-      "stat",
-      "detail",
-      "panel"
-    ],
-    "state": [
-      "default",
-      "interactive"
-    ]
-  },
-  "variantDimensions": {
-    "type": [
-      "stat",
-      "detail",
-      "panel"
-    ],
-    "state": [
-      "default",
-      "interactive"
-    ]
-  },
-  "evidence": "AI-inferred from background, card, border, muted, and shadow token set.",
-  "anatomy": [
-    "surface",
-    "header",
-    "body",
-    "footer"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "stat",
+        "interactive",
+        "detail",
+        "panel"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
   ],
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".stat",
+      ".detail",
+      ".panel",
+      ".eyebrow",
+      ".metric",
+      ".trend",
+      ".interactive",
+      ".interactive:hover",
+      ".interactive:focus-visible",
+      ".disabled",
+      ".disabled .trend",
+      ".copy",
+      ".meta",
+      ".list",
+      ".item",
+      ".pill"
+    ],
+    "cssRuleCount": 17
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".disabled",
+        ".disabled .trend"
+      ],
+      "focus-visible": [
+        ".interactive:focus-visible"
+      ],
+      "hover": [
+        ".interactive:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.stat",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.interactive",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.detail",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".card.panel",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".metric",
+      ".trend",
+      ".copy",
+      ".meta",
+      ".list",
+      ".item",
+      ".pill"
+    ]
+  },
   "structurePatterns": [
     "metric summary",
     "information card",
     "section panel"
   ],
-  "childComponents": [
-    "button",
-    "badge"
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "structures": [
-    {
-      "name": "Stat Card",
-      "notes": "Compact summary with headline metric and trend label."
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .stat, .interactive, .detail, .panel. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-md",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "card",
+        "copy",
+        "detail",
+        "disabled",
+        "eyebrow",
+        "interactive",
+        "item",
+        "list",
+        "meta",
+        "metric",
+        "panel",
+        "pill",
+        "stat",
+        "trend"
+      ]
     },
-    {
-      "name": "Detail Card",
-      "notes": "Longer body copy with subtle muted background blocks."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
     },
-    {
-      "name": "Panel Card",
-      "notes": "Section wrapper for forms and tables."
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "surface",
+        "header",
+        "body",
+        "footer"
+      ],
+      "variantDimensions": {
+        "type": [
+          "stat",
+          "detail",
+          "panel"
+        ],
+        "state": [
+          "default",
+          "interactive"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ],
-  "keyInsightSeed": "Cards are low-noise containers that rely on border and tonal contrast more than depth."
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Card",
+    "variantCount": 6,
+    "primitiveCount": 4,
+    "variants": {
+      "type": [
+        "stat",
+        "detail",
+        "panel"
+      ],
+      "state": [
+        "default",
+        "interactive"
+      ]
+    },
+    "evidence": "AI-inferred from background, card, border, muted, and shadow token set.",
+    "childComponents": [
+      "button",
+      "badge"
+    ],
+    "structures": [
+      {
+        "name": "Stat Card",
+        "notes": "Compact summary with headline metric and trend label."
+      },
+      {
+        "name": "Detail Card",
+        "notes": "Longer body copy with subtle muted background blocks."
+      },
+      {
+        "name": "Panel Card",
+        "notes": "Section wrapper for forms and tables."
+      }
+    ],
+    "keyInsightSeed": "Cards are low-noise containers that rely on border and tonal contrast more than depth."
+  }
 }

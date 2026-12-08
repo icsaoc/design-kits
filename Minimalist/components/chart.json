@@ -1,60 +1,201 @@
 {
+  "schemaVersion": 2,
   "slug": "chart",
   "name": "Chart",
   "category": "data-viz",
-  "variantCount": 5,
-  "primitiveCount": 5,
-  "cssVariables": [
-    "chart-1",
-    "chart-2",
-    "chart-3",
-    "chart-4",
-    "chart-5",
-    "color-text-muted",
-    "color-border",
-    "space-4"
-  ],
-  "variantDimensions": {
-    "type": [
-      "bar",
-      "line",
-      "donut"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-chart.html",
+    "representativeSelectors": [
+      ".p",
+      "[aria-disabled=true]",
+      ".h",
+      ".f",
+      ".t",
+      ".b",
+      ".b i",
+      ".b i:nth-child(1)",
+      ".b i:nth-child(2)",
+      ".b i:nth-child(3)",
+      ".b i:nth-child(4)",
+      ".n",
+      ".n svg",
+      ".n polyline",
+      ".n .down",
+      ".n i",
+      ".n i:nth-of-type(1)",
+      ".n i:nth-of-type(2)",
+      ".n i:nth-of-type(3)",
+      ".x",
+      ".d",
+      ".d:after",
+      ".s",
+      ".s span",
+      ".s i",
+      ".s span:nth-child(2) i",
+      ".s span:nth-child(3) i"
     ],
-    "state": [
-      "default",
-      "highlighted"
-    ]
+    "cssRuleCount": 27
   },
-  "anatomy": [
-    "canvas-frame",
-    "axis",
-    "series",
-    "legend"
-  ],
-  "structures": [
-    {
-      "name": "Bar, State=default",
-      "slots": [
-        "axis",
-        "series"
-      ]
-    },
-    {
-      "name": "Line, State=highlighted",
-      "slots": [
-        "axis",
-        "series",
-        "legend"
-      ]
-    },
-    {
-      "name": "Donut, State=default",
-      "slots": [
-        "series",
-        "legend"
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        "[aria-disabled=true]"
       ]
     }
+  },
+  "representativeVariants": [],
+  "anatomy": {
+    "source": "preview/component-chart.html",
+    "selectors": [
+      ".p",
+      ".h",
+      ".f",
+      ".t",
+      ".b",
+      ".b i",
+      ".n",
+      ".n svg",
+      ".n polyline",
+      ".n .down",
+      ".n i",
+      ".x",
+      ".d",
+      ".s",
+      ".s span",
+      ".s i"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-chart.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "evidence": "Directly inferred from explicit chart-1 through chart-5 tokens in source CSS.",
-  "keyInsight": "Charts are the only vivid accent in the system; they carry the brand's chromatic energy."
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Preview scaffold classes (.l, .r) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "CSS rules for classes or elements the preview does not render were left out of the contract: .w (not in markup: .w)."
+  ],
+  "tokensConsumed": [
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--chart-5",
+    "--color-border",
+    "--color-surface",
+    "--color-surface-muted",
+    "--color-text",
+    "--color-text-muted",
+    "--radius-md",
+    "--shadow-sm",
+    "--space-4"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chart.html",
+      "classes": [
+        "b",
+        "d",
+        "down",
+        "f",
+        "h",
+        "n",
+        "p",
+        "s",
+        "t",
+        "up",
+        "x"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-chart.html",
+    "source": "preview/component-chart.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chart"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "canvas-frame",
+        "axis",
+        "series",
+        "legend"
+      ],
+      "variantDimensions": {
+        "type": [
+          "bar",
+          "line",
+          "donut"
+        ],
+        "state": [
+          "default",
+          "highlighted"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 5,
+    "primitiveCount": 5,
+    "cssVariables": [
+      "chart-1",
+      "chart-2",
+      "chart-3",
+      "chart-4",
+      "chart-5",
+      "color-text-muted",
+      "color-border",
+      "space-4"
+    ],
+    "structures": [
+      {
+        "name": "Bar, State=default",
+        "slots": [
+          "axis",
+          "series"
+        ]
+      },
+      {
+        "name": "Line, State=highlighted",
+        "slots": [
+          "axis",
+          "series",
+          "legend"
+        ]
+      },
+      {
+        "name": "Donut, State=default",
+        "slots": [
+          "series",
+          "legend"
+        ]
+      }
+    ],
+    "evidence": "Directly inferred from explicit chart-1 through chart-5 tokens in source CSS.",
+    "keyInsight": "Charts are the only vivid accent in the system; they carry the brand's chromatic energy."
+  }
 }

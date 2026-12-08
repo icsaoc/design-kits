@@ -1,48 +1,307 @@
 {
+  "schemaVersion": 2,
   "slug": "chart",
   "name": "Chart",
   "category": "Data Visualization",
-  "variantCount": 5,
-  "evidence": "Directly supported by chart-1 through chart-5 tokens in the source CSS.",
-  "anatomy": [
-    "chart-frame",
-    "legend",
-    "series",
-    "axis-labels",
-    "tooltip-anchor"
-  ],
-  "variantDimensions": {
-    "type": [
-      "bar",
-      "line",
-      "donut"
-    ],
-    "density": [
-      "compact",
-      "default"
-    ],
-    "emphasis": [
-      "single-series",
-      "multi-series"
-    ]
-  },
-  "structures": [
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
     {
-      "name": "Pulse Bar Chart",
-      "notes": "Leans on vivid chart palette against dark surface."
+      "name": "bar h-scale",
+      "root": "bar",
+      "values": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "evidence": "Numeric utility classes rendered with .bar in preview/component-chart.html; a value scale, not a variant set."
     },
     {
-      "name": "Trend Line Chart",
-      "notes": "Supports cool/cyan secondary series contrast."
+      "name": "sw sw-scale",
+      "root": "sw",
+      "values": [
+        "sw1",
+        "sw2",
+        "sw3",
+        "sw4",
+        "sw5"
+      ],
+      "evidence": "Numeric utility classes rendered with .sw in preview/component-chart.html; a value scale, not a variant set."
     },
     {
-      "name": "Share Donut Chart",
-      "notes": "Best for compact KPI side panels."
+      "name": "donut modifier",
+      "root": "donut",
+      "values": [
+        "mix-a",
+        "mix-b"
+      ],
+      "evidence": "Classes rendered together with .donut in preview/component-chart.html and styled in its marker block."
     }
   ],
-  "uiCopySamples": [
-    "Traffic Pulse",
-    "Signal Load",
-    "System Mix"
-  ]
+  "coverageMatrix": {
+    "source": "preview/component-chart.html",
+    "representativeSelectors": [
+      ".panel",
+      ".is-disabled",
+      ".title",
+      ".meta",
+      ".legend",
+      ".bars",
+      ".col",
+      ".bar",
+      ".h1",
+      ".h2",
+      ".h3",
+      ".h4",
+      ".h5",
+      ".tick",
+      ".sw",
+      ".sw1",
+      ".sw2",
+      ".sw3",
+      ".sw4",
+      ".sw5",
+      ".donuts",
+      ".donut",
+      ".mix-a",
+      ".mix-b",
+      ".donut:after",
+      ".center",
+      ".stack"
+    ],
+    "cssRuleCount": 28
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled"
+    ],
+    "evidence": {
+      "disabled": [
+        ".is-disabled"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".bar.h1",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h2",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h3",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h4",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".bar.h5",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sw.sw1",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sw.sw4",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sw.sw2",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sw.sw5",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sw.sw3",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".donut.mix-a",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".donut.mix-b",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-chart.html",
+    "selectors": [
+      ".panel",
+      ".title",
+      ".meta",
+      ".legend",
+      ".bars",
+      ".col",
+      ".bar",
+      ".tick",
+      ".sw",
+      ".donuts",
+      ".donut",
+      ".center",
+      ".stack"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-chart.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "The h-scale on .bar (.h1, .h2, .h3, .h4, .h5) is a numeric utility scale rendered by the preview; its classes carry values, not variants. A step the preview lacks needs its utility class added to the preview first.",
+    "The sw-scale on .sw (.sw1, .sw2, .sw3, .sw4, .sw5) is a numeric utility scale rendered by the preview; its classes carry values, not variants. A step the preview lacks needs its utility class added to the preview first.",
+    "Modifiers of .donut are .mix-a, .mix-b. A modifier outside this list needs its own evidence in the preview (rendered with .donut and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--chart-5",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-chart.html",
+      "classes": [
+        "bar",
+        "bars",
+        "center",
+        "col",
+        "donut",
+        "donuts",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "is-disabled",
+        "legend",
+        "meta",
+        "mix-a",
+        "mix-b",
+        "panel",
+        "stack",
+        "sw",
+        "sw1",
+        "sw2",
+        "sw3",
+        "sw4",
+        "sw5",
+        "tick",
+        "title"
+      ]
+    },
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-chart.html",
+    "source": "preview/component-chart.html",
+    "css": {
+      "file": "components.css",
+      "marker": "chart"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "chart-frame",
+        "legend",
+        "series",
+        "axis-labels",
+        "tooltip-anchor"
+      ],
+      "variantDimensions": {
+        "type": [
+          "bar",
+          "line",
+          "donut"
+        ],
+        "density": [
+          "compact",
+          "default"
+        ],
+        "emphasis": [
+          "single-series",
+          "multi-series"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 5,
+    "evidence": "Directly supported by chart-1 through chart-5 tokens in the source CSS.",
+    "structures": [
+      {
+        "name": "Pulse Bar Chart",
+        "notes": "Leans on vivid chart palette against dark surface."
+      },
+      {
+        "name": "Trend Line Chart",
+        "notes": "Supports cool/cyan secondary series contrast."
+      },
+      {
+        "name": "Share Donut Chart",
+        "notes": "Best for compact KPI side panels."
+      }
+    ],
+    "uiCopySamples": [
+      "Traffic Pulse",
+      "Signal Load",
+      "System Mix"
+    ]
+  }
 }

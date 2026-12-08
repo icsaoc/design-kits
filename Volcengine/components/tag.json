@@ -26,6 +26,9 @@
     { "tagType": "digital-tag", "shape": "rect", "color": "green", "size": "default" },
     { "tagType": "add-tag", "size": "default" }
   ],
+  "coverageMatrix": {
+    "source": "preview/ui-tag.html"
+  },
   "anatomy": ["tag-container", "tag-icon", "tag-text", "tag-close", "status-tag-icon"],
   "structurePatterns": [
     "Default tag: inline-flex pill with optional icon prefix and close suffix",

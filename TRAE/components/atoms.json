@@ -62,7 +62,7 @@
     "ds-section-title"
   ],
   "structurePatterns": [
-    "utility class aggregation — single-class atoms picked up by extract-components-css.mjs from preview/component-atoms.html"
+    "utility class aggregation — single-class atoms aggregated from the marker block in preview/component-atoms.html"
   ],
   "usageHints": [
     "Use .row / .col / .grid-* / .stack-* as layout primitives; legacy aliases (.row vs .ds-row) both exist for backward-compatible markup.",

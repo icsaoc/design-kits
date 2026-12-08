@@ -1,56 +1,201 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
   "category": "surfaces",
-  "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
-  "keyInsightSeed": "Quiet surfaces with sharp information hierarchy and minimal ornament.",
-  "anatomy": [
-    "eyebrow",
-    "title",
-    "supporting-text",
-    "meta-row",
-    "actions"
-  ],
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
   "variantDimensions": [
     {
-      "name": "type",
+      "name": "card modifier",
+      "root": "card",
       "values": [
-        "metric",
-        "activity",
-        "status"
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
+  ],
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".compact",
+      ".eyebrow",
+      ".title",
+      ".value",
+      ".compact .value",
+      ".support",
+      ".meta",
+      ".actions",
+      ".btn",
+      ".btn:hover",
+      ".btn:disabled",
+      ".is-disabled",
+      ".is-disabled .btn"
+    ],
+    "cssRuleCount": 16
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn:disabled",
+        ".is-disabled",
+        ".is-disabled .btn"
+      ],
+      "hover": [
+        ".card:hover",
+        ".btn:hover"
       ]
-    },
+    }
+  },
+  "representativeVariants": [
     {
-      "name": "density",
-      "values": [
+      "selector": ".card.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".title",
+      ".value",
+      ".compact .value",
+      ".support",
+      ".meta",
+      ".actions",
+      ".btn"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--font-mono",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--radius",
+    "--shadow-md",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "actions",
+        "btn",
+        "card",
         "compact",
-        "comfortable"
+        "eyebrow",
+        "is-disabled",
+        "meta",
+        "support",
+        "title",
+        "value"
       ]
-    }
-  ],
-  "variants": [
-    {
-      "id": "metric",
-      "title": "Deployment Success",
-      "value": "99.98%",
-      "type": "metric"
     },
-    {
-      "id": "activity",
-      "title": "Recent Releases",
-      "value": "12 today",
-      "type": "activity"
-    },
-    {
-      "id": "status",
-      "title": "Incident Review",
-      "value": "Resolved",
-      "type": "status"
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ],
-  "uiCopySamples": [
-    "Deployment Success",
-    "Recent Releases",
-    "Incident Review"
-  ]
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "eyebrow",
+        "title",
+        "supporting-text",
+        "meta-row",
+        "actions"
+      ],
+      "variantDimensions": [
+        {
+          "name": "type",
+          "values": [
+            "metric",
+            "activity",
+            "status"
+          ]
+        },
+        {
+          "name": "density",
+          "values": [
+            "compact",
+            "comfortable"
+          ]
+        }
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on developer platform dashboard product type and the source token system.",
+    "keyInsightSeed": "Quiet surfaces with sharp information hierarchy and minimal ornament.",
+    "variants": [
+      {
+        "id": "metric",
+        "title": "Deployment Success",
+        "value": "99.98%",
+        "type": "metric"
+      },
+      {
+        "id": "activity",
+        "title": "Recent Releases",
+        "value": "12 today",
+        "type": "activity"
+      },
+      {
+        "id": "status",
+        "title": "Incident Review",
+        "value": "Resolved",
+        "type": "status"
+      }
+    ],
+    "uiCopySamples": [
+      "Deployment Success",
+      "Recent Releases",
+      "Incident Review"
+    ]
+  }
 }

@@ -1,103 +1,258 @@
 {
+  "schemaVersion": 2,
   "slug": "table",
   "name": "Table",
   "category": "data-display",
-  "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
-  "anatomy": [
-    "container",
-    "header-row",
-    "body-rows",
-    "status-cell(optional)",
-    "row-action(optional)"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "table modifier",
+      "root": "table",
+      "values": [
+        "compact"
+      ],
+      "evidence": "Classes rendered together with .table in preview/component-table.html and styled in its marker block."
+    },
+    {
+      "name": "sel modifier",
+      "root": "sel",
+      "values": [
+        "on"
+      ],
+      "evidence": "Classes rendered together with .sel in preview/component-table.html and styled in its marker block."
+    }
   ],
-  "variantDimensions": {
-    "density": [
-      "compact",
-      "default",
-      "comfortable"
+  "coverageMatrix": {
+    "source": "preview/component-table.html",
+    "representativeSelectors": [
+      ".panel",
+      ".table",
+      ".table th",
+      ".table td",
+      ".table tr:last-child td",
+      ".tag",
+      ".btn",
+      ".btn:disabled",
+      ".off td",
+      ".compact th",
+      ".compact td",
+      ".compact tbody tr:hover",
+      ".sel",
+      ".sel.on"
     ],
-    "state": [
-      "default",
+    "cssRuleCount": 15
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
       "hover"
     ],
-    "selection": [
-      "none",
-      "single",
-      "multi"
-    ]
-  },
-  "structures": [
-    {
-      "name": "Roster Table, Default, Comfortable",
-      "description": "Primary listing for members, sessions, or reports.",
-      "elements": [
-        "container",
-        "header-row",
-        "body-rows",
-        "status-cell",
-        "row-action"
+    "evidence": {
+      "disabled": [
+        ".btn:disabled"
       ],
-      "copyExamples": [
-        "Stage",
-        "Capacity",
-        "Host",
-        "Status"
-      ],
-      "cssVariables": [
-        "card",
-        "foreground",
-        "muted-foreground",
-        "border",
-        "accent",
-        "primary",
-        "radius",
-        "spacing"
-      ]
-    },
-    {
-      "name": "Compact Table, Hover, Default",
-      "description": "Dense internal admin listing with hover affordances.",
-      "elements": [
-        "container",
-        "header-row",
-        "body-rows"
-      ],
-      "copyExamples": [
-        "Check-in",
-        "Capacity",
-        "Lead"
-      ],
-      "cssVariables": [
-        "background",
-        "foreground",
-        "border",
-        "muted",
-        "spacing",
-        "font-sans"
-      ]
-    },
-    {
-      "name": "Selectable Table, Default, Single",
-      "description": "Selection-ready table for moderation or bulk operations.",
-      "elements": [
-        "container",
-        "header-row",
-        "body-rows",
-        "selection-cell"
-      ],
-      "copyExamples": [
-        "Select",
-        "Update",
-        "Assign"
-      ],
-      "cssVariables": [
-        "accent",
-        "ring",
-        "border",
-        "foreground",
-        "radius",
-        "spacing"
+      "hover": [
+        ".compact tbody tr:hover"
       ]
     }
-  ]
+  },
+  "representativeVariants": [
+    {
+      "selector": ".table.compact",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".sel.on",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-table.html",
+    "selectors": [
+      ".panel",
+      ".table",
+      ".table th",
+      ".table td",
+      ".tag",
+      ".btn",
+      ".off td",
+      ".sel"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-table.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .table are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .table and styled in CSS) before it is used.",
+    "Modifiers of .sel are .on. A modifier outside this list needs its own evidence in the preview (rendered with .sel and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-table.html",
+      "classes": [
+        "btn",
+        "compact",
+        "off",
+        "on",
+        "panel",
+        "sel",
+        "table",
+        "tag"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-table.html",
+    "source": "preview/component-table.html",
+    "css": {
+      "file": "components.css",
+      "marker": "table"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "header-row",
+        "body-rows",
+        "status-cell(optional)",
+        "row-action(optional)"
+      ],
+      "variantDimensions": {
+        "density": [
+          "compact",
+          "default",
+          "comfortable"
+        ],
+        "state": [
+          "default",
+          "hover"
+        ],
+        "selection": [
+          "none",
+          "single",
+          "multi"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred based on Dashboard product type and structured token semantics from the source CSS.",
+    "structures": [
+      {
+        "name": "Roster Table, Default, Comfortable",
+        "description": "Primary listing for members, sessions, or reports.",
+        "elements": [
+          "container",
+          "header-row",
+          "body-rows",
+          "status-cell",
+          "row-action"
+        ],
+        "copyExamples": [
+          "Stage",
+          "Capacity",
+          "Host",
+          "Status"
+        ],
+        "cssVariables": [
+          "card",
+          "foreground",
+          "muted-foreground",
+          "border",
+          "accent",
+          "primary",
+          "radius",
+          "spacing"
+        ]
+      },
+      {
+        "name": "Compact Table, Hover, Default",
+        "description": "Dense internal admin listing with hover affordances.",
+        "elements": [
+          "container",
+          "header-row",
+          "body-rows"
+        ],
+        "copyExamples": [
+          "Check-in",
+          "Capacity",
+          "Lead"
+        ],
+        "cssVariables": [
+          "background",
+          "foreground",
+          "border",
+          "muted",
+          "spacing",
+          "font-sans"
+        ]
+      },
+      {
+        "name": "Selectable Table, Default, Single",
+        "description": "Selection-ready table for moderation or bulk operations.",
+        "elements": [
+          "container",
+          "header-row",
+          "body-rows",
+          "selection-cell"
+        ],
+        "copyExamples": [
+          "Select",
+          "Update",
+          "Assign"
+        ],
+        "cssVariables": [
+          "accent",
+          "ring",
+          "border",
+          "foreground",
+          "radius",
+          "spacing"
+        ]
+      }
+    ]
+  }
 }

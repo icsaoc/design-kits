@@ -1,63 +1,209 @@
 {
+  "schemaVersion": 2,
   "slug": "sidebar-nav",
   "name": "Sidebar Navigation",
-  "purpose": "Primary application navigation for a dashboard or AI workspace shell.",
-  "variantDimensions": {
-    "itemType": [
-      "default",
+  "category": "navigation",
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-sidebar-nav.html",
+    "representativeSelectors": [
+      ".rail",
+      ".search-wrap",
+      ".search",
+      ".search input",
+      ".search input::placeholder",
+      ".kbd",
+      ".nav",
+      ".item",
+      ".item:hover",
+      ".item.active",
+      ".item .lbl",
+      ".item .icon",
+      ".item.active .icon",
+      ".sc",
+      ".section",
+      ".hist",
+      ".hist:hover",
+      ".av",
+      ".hist .lbl",
+      ".footer",
+      ".uav",
+      ".uname",
+      ".icon"
+    ],
+    "cssRuleCount": 23
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
       "active",
-      "nested",
-      "utility"
+      "hover"
     ],
-    "density": [
-      "compact",
-      "comfortable"
-    ],
-    "badge": [
-      "none",
-      "count",
-      "status-dot"
+    "evidence": {
+      "active": [
+        ".item.active",
+        ".item.active .icon"
+      ],
+      "hover": [
+        ".item:hover",
+        ".hist:hover"
+      ]
+    }
+  },
+  "representativeVariants": [],
+  "anatomy": {
+    "source": "preview/component-sidebar-nav.html",
+    "selectors": [
+      ".rail",
+      ".search-wrap",
+      ".search",
+      ".search input",
+      ".kbd",
+      ".nav",
+      ".item",
+      ".item .lbl",
+      ".item .icon",
+      ".sc",
+      ".section",
+      ".hist",
+      ".av",
+      ".hist .lbl",
+      ".footer",
+      ".uav",
+      ".uname",
+      ".icon"
     ]
   },
-  "structures": [
-    {
-      "name": "Main Nav Group",
-      "anatomy": [
-        "group-label",
-        "item-list",
-        "item-icon",
-        "item-label",
-        "item-badge"
-      ],
-      "notes": "Supports top-level workspace navigation."
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-sidebar-nav.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--chart-1",
+    "--chart-4",
+    "--font-sans",
+    "--foreground",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--sidebar",
+    "--sidebar-border",
+    "--sidebar-foreground"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-sidebar-nav.html",
+      "classes": [
+        "active",
+        "av",
+        "footer",
+        "hist",
+        "icon",
+        "item",
+        "kbd",
+        "lbl",
+        "nav",
+        "rail",
+        "sc",
+        "search",
+        "search-wrap",
+        "section",
+        "uav",
+        "uname"
+      ]
     },
-    {
-      "name": "Nested Nav Item",
-      "anatomy": [
-        "parent-item",
-        "child-list",
-        "child-item"
-      ],
-      "notes": "Used for saved spaces or section drill-down."
-    },
-    {
-      "name": "Utility Footer Nav",
-      "anatomy": [
-        "divider",
-        "item-list"
-      ],
-      "notes": "Contains settings, help, or upgrade entries."
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
     }
-  ],
-  "contentExamples": [
-    "新对话",
-    "AI 创作",
-    "发现智能体",
-    "历史对话"
-  ],
-  "interactionNotes": [
-    "Use sidebar-specific tokens for the shell instead of generic surface tokens.",
-    "Selected state should feel filled and stable rather than loud."
-  ],
-  "category": "navigation"
+  },
+  "provenance": {
+    "preview": "preview/component-sidebar-nav.html",
+    "source": "preview/component-sidebar-nav.html",
+    "css": {
+      "file": "components.css",
+      "marker": "sidebar-nav"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "variantDimensions": {
+        "itemType": [
+          "default",
+          "active",
+          "nested",
+          "utility"
+        ],
+        "density": [
+          "compact",
+          "comfortable"
+        ],
+        "badge": [
+          "none",
+          "count",
+          "status-dot"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "purpose": "Primary application navigation for a dashboard or AI workspace shell.",
+    "structures": [
+      {
+        "name": "Main Nav Group",
+        "anatomy": [
+          "group-label",
+          "item-list",
+          "item-icon",
+          "item-label",
+          "item-badge"
+        ],
+        "notes": "Supports top-level workspace navigation."
+      },
+      {
+        "name": "Nested Nav Item",
+        "anatomy": [
+          "parent-item",
+          "child-list",
+          "child-item"
+        ],
+        "notes": "Used for saved spaces or section drill-down."
+      },
+      {
+        "name": "Utility Footer Nav",
+        "anatomy": [
+          "divider",
+          "item-list"
+        ],
+        "notes": "Contains settings, help, or upgrade entries."
+      }
+    ],
+    "contentExamples": [
+      "新对话",
+      "AI 创作",
+      "发现智能体",
+      "历史对话"
+    ],
+    "interactionNotes": [
+      "Use sidebar-specific tokens for the shell instead of generic surface tokens.",
+      "Selected state should feel filled and stable rather than loud."
+    ]
+  }
 }

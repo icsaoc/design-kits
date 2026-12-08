@@ -3,36 +3,176 @@
   "slug": "button",
   "name": "Button",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "primary action",
-    "secondary action",
-    "quiet icon button"
+    {
+      "type": "primary action",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "secondary action",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "quiet icon button",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
   "variantDimensions": [
-    "priority",
-    "size",
-    "icon placement",
-    "disabled state"
+    {
+      "name": "btn modifier",
+      "root": "btn",
+      "values": [
+        "primary",
+        "secondary",
+        "ghost"
+      ],
+      "evidence": "Classes rendered together with .btn in preview/component-button.html and styled in its marker block."
+    }
   ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
-  "representativeVariants": [],
-  "anatomy": [
-    "button.root",
-    "button.icon",
-    "button.label"
+  "coverageMatrix": {
+    "source": "preview/component-button.html",
+    "representativeSelectors": [
+      ".btn",
+      ".btn:hover",
+      ".btn:focus-visible",
+      ".btn:disabled",
+      ".primary",
+      ".primary:disabled",
+      ".secondary",
+      ".secondary:disabled",
+      ".ghost",
+      ".ghost:hover",
+      ".ghost:focus-visible",
+      ".ghost:disabled"
+    ],
+    "cssRuleCount": 14
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn:disabled",
+        ".primary:disabled",
+        ".secondary:disabled",
+        ".ghost:disabled"
+      ],
+      "focus-visible": [
+        ".btn:focus-visible",
+        ".ghost:focus-visible"
+      ],
+      "hover": [
+        ".btn:hover",
+        ".ghost:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".btn.primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.secondary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.ghost",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
   ],
+  "anatomy": {
+    "source": "preview/component-button.html",
+    "selectors": [
+      ".btn"
+    ]
+  },
   "structurePatterns": [
     "Keep button height stable across variants.",
     "Use primary only for the strongest action and quiet surfaces for secondary actions."
   ],
   "usageHints": [
     "Keep button height stable across variants.",
-    "Use primary only for the strongest action and quiet surfaces for secondary actions."
+    "Use primary only for the strongest action and quiet surfaces for secondary actions.",
+    "Copy component markup from preview/component-button.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .btn are .primary, .secondary, .ghost. A modifier outside this list needs its own evidence in the preview (rendered with .btn and styled in CSS) before it is used.",
+    "Preview scaffold classes (.examples, .label, .preview, .section) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--shadow-md",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-button.html",
+      "classes": [
+        "btn",
+        "ghost",
+        "primary",
+        "secondary"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "source": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "button"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "button.root",
+        "button.icon",
+        "button.label"
+      ],
+      "variantDimensions": [
+        "priority",
+        "size",
+        "icon placement",
+        "disabled state"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

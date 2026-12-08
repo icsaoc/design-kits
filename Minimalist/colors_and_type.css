@@ -11,7 +11,7 @@
    ============================================================ */
 :root {
   
-  /* solo-design consumption aliases: explicit prefix for fill-html-head.mjs */
+  /* Prefixed semantic aliases: a stable, namespaced token API for consumers */
   --minimal-background: var(--background, #ffffff);
   --minimal-foreground: var(--foreground, #0f172a);
   --minimal-card: var(--card, var(--background));

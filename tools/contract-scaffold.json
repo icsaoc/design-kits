@@ -1,0 +1,203 @@
+{
+  "_comment": "Reviewed per kit: preview-page chrome classes that are never part of a component contract. * / html / body are always scaffold. extract-contract.py refuses --write for kits not listed here.",
+  "Claude": [
+    "preview",
+    "section",
+    "label",
+    "row",
+    "examples"
+  ],
+  "TikTok": [
+    "row",
+    "label",
+    "divider",
+    "sheet"
+  ],
+  "Apple": [
+    "row",
+    "label",
+    "divider",
+    "surface"
+  ],
+  "Doubao": [
+    "stack",
+    "group",
+    "row",
+    "label",
+    "divider",
+    "grid",
+    "wrap"
+  ],
+  "Minimalist": [
+    "row",
+    "label",
+    "divider",
+    "r",
+    "l",
+    "hr"
+  ],
+  "Vercel": [
+    "row",
+    "label",
+    "divider"
+  ],
+  "VibeCamp": [
+    "row",
+    "label",
+    "divider",
+    "r",
+    "l"
+  ],
+  "21th": [
+    "row",
+    "label",
+    "divider",
+    "r",
+    "l",
+    "d"
+  ],
+  "Barbie": [
+    "row",
+    "label",
+    "divider"
+  ],
+  "Google": [
+    "row",
+    "label",
+    "divider",
+    "r",
+    "l",
+    "d"
+  ],
+  "MotionFit": [
+    "row",
+    "label",
+    "divider"
+  ],
+  "Nerv": [
+    "row",
+    "label",
+    "divider"
+  ],
+  "GoldenTime": {
+    "*": [
+      "row",
+      "divider",
+      "r",
+      "l",
+      "d"
+    ],
+    "component-data-table.html": [
+      "anatomy-grid",
+      "anatomy-note",
+      "annotation",
+      "card",
+      "card-header",
+      "dashboard-bar",
+      "dashboard-kpis",
+      "dashboard-preview",
+      "eyebrow",
+      "footer-note",
+      "guidelines",
+      "hero",
+      "kpi",
+      "lede",
+      "legend-item",
+      "meta",
+      "muted",
+      "page",
+      "panel",
+      "pill",
+      "section-grid",
+      "shell",
+      "spec-card",
+      "state-grid",
+      "token",
+      "token-grid",
+      "token-list",
+      "usage-grid",
+      "variant-grid"
+    ],
+    "component-sidebar-navigation.html": [
+      "anatomy-demo",
+      "anatomy-grid",
+      "anatomy-note",
+      "anatomy-pane",
+      "annotation",
+      "card",
+      "card-header",
+      "content-card",
+      "content-grid",
+      "content-head",
+      "content-kpis",
+      "content-list",
+      "content-pane",
+      "dashboard-bar",
+      "dashboard-frame",
+      "dashboard-preview",
+      "eyebrow",
+      "footer-note",
+      "guidelines",
+      "hero",
+      "kpi",
+      "lede",
+      "meta",
+      "mini-card",
+      "mini-pane",
+      "mini-preview",
+      "muted",
+      "page",
+      "panel",
+      "pill",
+      "section-grid",
+      "shell",
+      "spec-card",
+      "state-body",
+      "state-grid",
+      "state-mini",
+      "story",
+      "token",
+      "token-grid",
+      "token-list",
+      "usage-grid",
+      "variant-grid"
+    ],
+    "component-input.html": [
+      "anatomy-note",
+      "anatomy-stack",
+      "annotation",
+      "card",
+      "card-header",
+      "dashboard-bar",
+      "dashboard-kpis",
+      "dashboard-preview",
+      "eyebrow",
+      "footer-note",
+      "guidelines",
+      "hero",
+      "kpi",
+      "lede",
+      "meta",
+      "muted",
+      "page",
+      "panel",
+      "pill",
+      "section-grid",
+      "shell",
+      "spec-card",
+      "state-grid",
+      "story",
+      "token",
+      "token-grid",
+      "token-list",
+      "usage-grid",
+      "variant-grid"
+    ],
+    "component-button.html": [
+      "label"
+    ],
+    "component-card.html": [
+      "label"
+    ]
+  }
+}

@@ -1,54 +1,176 @@
 {
+  "schemaVersion": 2,
   "slug": "sidebar",
   "name": "Sidebar",
-  "nameEn": "Sidebar",
   "category": "navigation",
-  "variantCount": 4,
-  "primitiveCount": 4,
-  "variants": {
-    "type": [
-      "expanded",
-      "condensed"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-sidebar.html",
+    "representativeSelectors": [
+      ".sidebar",
+      ".rail",
+      ".brand",
+      ".section",
+      ".item",
+      ".mini",
+      ".item:hover",
+      ".mini:hover",
+      ".item.active",
+      ".mini.active",
+      ".item[aria-disabled=true]",
+      ".mini[aria-disabled=true]",
+      ".icon",
+      ".badge"
     ],
-    "state": [
-      "default",
-      "active"
+    "cssRuleCount": 22
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".item.active",
+        ".mini.active"
+      ],
+      "disabled": [
+        ".item[aria-disabled=true]",
+        ".mini[aria-disabled=true]"
+      ],
+      "hover": [
+        ".item:hover",
+        ".mini:hover"
+      ]
+    }
+  },
+  "representativeVariants": [],
+  "anatomy": {
+    "source": "preview/component-sidebar.html",
+    "selectors": [
+      ".sidebar",
+      ".rail",
+      ".brand",
+      ".section",
+      ".item",
+      ".mini",
+      ".icon",
+      ".badge"
     ]
   },
-  "variantDimensions": {
-    "type": [
-      "expanded",
-      "condensed"
-    ],
-    "state": [
-      "default",
-      "active"
-    ]
-  },
-  "evidence": "Directly supported by dedicated sidebar token family in the source CSS.",
-  "anatomy": [
-    "frame",
-    "section label",
-    "item",
-    "active pill"
-  ],
   "structurePatterns": [
     "analytics rail",
     "workspace switcher"
   ],
-  "childComponents": [
-    "icon",
-    "badge"
+  "usageHints": [
+    "Copy component markup from preview/component-sidebar.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "structures": [
-    {
-      "name": "Expanded Rail",
-      "notes": "Dedicated tinted surface with clear active state."
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--muted-foreground",
+    "--radius",
+    "--shadow-sm",
+    "--sidebar",
+    "--sidebar-accent",
+    "--sidebar-accent-foreground",
+    "--sidebar-border",
+    "--sidebar-foreground",
+    "--sidebar-primary",
+    "--sidebar-primary-foreground"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-sidebar.html",
+      "classes": [
+        "active",
+        "badge",
+        "brand",
+        "icon",
+        "item",
+        "mini",
+        "rail",
+        "section",
+        "sidebar"
+      ]
     },
-    {
-      "name": "Condensed Rail",
-      "notes": "Compact icon-first rail for dense dashboards."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-sidebar.html",
+    "source": "preview/component-sidebar.html",
+    "css": {
+      "file": "components.css",
+      "marker": "sidebar"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "frame",
+        "section label",
+        "item",
+        "active pill"
+      ],
+      "variantDimensions": {
+        "type": [
+          "expanded",
+          "condensed"
+        ],
+        "state": [
+          "default",
+          "active"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ],
-  "keyInsightSeed": "The dedicated sidebar palette makes navigation feel like a branded workspace shell, not a generic list."
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Sidebar",
+    "variantCount": 4,
+    "primitiveCount": 4,
+    "variants": {
+      "type": [
+        "expanded",
+        "condensed"
+      ],
+      "state": [
+        "default",
+        "active"
+      ]
+    },
+    "evidence": "Directly supported by dedicated sidebar token family in the source CSS.",
+    "childComponents": [
+      "icon",
+      "badge"
+    ],
+    "structures": [
+      {
+        "name": "Expanded Rail",
+        "notes": "Dedicated tinted surface with clear active state."
+      },
+      {
+        "name": "Condensed Rail",
+        "notes": "Compact icon-first rail for dense dashboards."
+      }
+    ],
+    "keyInsightSeed": "The dedicated sidebar palette makes navigation feel like a branded workspace shell, not a generic list."
+  }
 }

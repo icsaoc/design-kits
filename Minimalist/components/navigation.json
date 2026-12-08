@@ -1,59 +1,182 @@
 {
+  "schemaVersion": 2,
   "slug": "navigation",
   "name": "Navigation",
   "category": "navigation",
-  "variantCount": 6,
-  "primitiveCount": 6,
-  "cssVariables": [
-    "background",
-    "foreground",
-    "muted",
-    "muted-foreground",
-    "border",
-    "primary",
-    "primary-foreground",
-    "space-4",
-    "radius-md"
-  ],
-  "variantDimensions": {
-    "type": [
-      "topbar",
-      "tabs",
-      "breadcrumb"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-navigation.html",
+    "representativeSelectors": [
+      ".topbar",
+      ".tabs",
+      ".crumbs",
+      ".topbar a",
+      ".tabs a",
+      ".crumbs a",
+      ".topbar a:hover",
+      ".tabs a:hover",
+      ".crumbs a:hover",
+      ".topbar .active",
+      ".tabs .active",
+      ".topbar.is-disabled a",
+      ".tabs.is-disabled a",
+      ".crumbs .current",
+      ".sep"
     ],
-    "state": [
-      "default",
-      "active"
-    ]
+    "cssRuleCount": 18
   },
-  "anatomy": [
-    "container",
-    "item",
-    "active-indicator",
-    "meta-action"
-  ],
-  "structures": [
-    {
-      "name": "Topbar, State=default",
-      "slots": [
-        "item",
-        "meta-action"
-      ]
-    },
-    {
-      "name": "Tabs, State=active",
-      "slots": [
-        "item",
-        "active-indicator"
-      ]
-    },
-    {
-      "name": "Breadcrumb, State=default",
-      "slots": [
-        "item"
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "active",
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "active": [
+        ".topbar .active",
+        ".tabs .active",
+        ".crumbs .current"
+      ],
+      "disabled": [
+        ".topbar.is-disabled a",
+        ".tabs.is-disabled a"
+      ],
+      "hover": [
+        ".topbar a:hover",
+        ".tabs a:hover",
+        ".crumbs a:hover"
       ]
     }
+  },
+  "representativeVariants": [],
+  "anatomy": {
+    "source": "preview/component-navigation.html",
+    "selectors": [
+      ".topbar",
+      ".tabs",
+      ".crumbs",
+      ".topbar a",
+      ".tabs a",
+      ".crumbs a",
+      ".sep"
+    ]
+  },
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-navigation.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "evidence": "AI-inferred from dashboard product type and high-contrast neutral token set.",
-  "keyInsight": "Navigation should feel editorial and quiet, using spacing and weight shifts over bright fills."
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are active, disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--color-border",
+    "--color-primary",
+    "--color-primary-foreground",
+    "--color-text",
+    "--color-text-muted",
+    "--muted",
+    "--radius-md"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-navigation.html",
+      "classes": [
+        "active",
+        "crumbs",
+        "current",
+        "is-disabled",
+        "sep",
+        "tabs",
+        "topbar"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-navigation.html",
+    "source": "preview/component-navigation.html",
+    "css": {
+      "file": "components.css",
+      "marker": "navigation"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "item",
+        "active-indicator",
+        "meta-action"
+      ],
+      "variantDimensions": {
+        "type": [
+          "topbar",
+          "tabs",
+          "breadcrumb"
+        ],
+        "state": [
+          "default",
+          "active"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "variantCount": 6,
+    "primitiveCount": 6,
+    "cssVariables": [
+      "background",
+      "foreground",
+      "muted",
+      "muted-foreground",
+      "border",
+      "primary",
+      "primary-foreground",
+      "space-4",
+      "radius-md"
+    ],
+    "structures": [
+      {
+        "name": "Topbar, State=default",
+        "slots": [
+          "item",
+          "meta-action"
+        ]
+      },
+      {
+        "name": "Tabs, State=active",
+        "slots": [
+          "item",
+          "active-indicator"
+        ]
+      },
+      {
+        "name": "Breadcrumb, State=default",
+        "slots": [
+          "item"
+        ]
+      }
+    ],
+    "evidence": "AI-inferred from dashboard product type and high-contrast neutral token set.",
+    "keyInsight": "Navigation should feel editorial and quiet, using spacing and weight shifts over bright fills."
+  }
 }

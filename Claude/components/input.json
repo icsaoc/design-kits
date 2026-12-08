@@ -3,37 +3,137 @@
   "slug": "input",
   "name": "Input",
   "category": "component",
-  "sourceKind": "preview-derived",
+  "sourceKind": "preview-contract",
   "confidence": "medium",
   "semanticTypeCandidates": [
-    "prompt input",
-    "field control",
-    "composer"
+    {
+      "type": "prompt input",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "field control",
+      "evidence": "Carried over from the v1.0.0 spec."
+    },
+    {
+      "type": "composer",
+      "evidence": "Carried over from the v1.0.0 spec."
+    }
   ],
-  "variantDimensions": [
-    "state",
-    "leading icon",
-    "helper text"
-  ],
-  "coverageMatrix": {},
-  "sizeDeltas": {},
-  "stateCoverage": {},
+  "variantDimensions": [],
+  "coverageMatrix": {
+    "source": "preview/component-input.html",
+    "representativeSelectors": [
+      ".field",
+      ".bar",
+      ".field::placeholder",
+      ".bar input::placeholder",
+      ".field:focus",
+      ".bar:focus-within",
+      ".field:disabled",
+      ".bar.disabled",
+      ".bar input",
+      ".dot"
+    ],
+    "cssRuleCount": 14
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus"
+    ],
+    "evidence": {
+      "disabled": [
+        ".field:disabled",
+        ".bar.disabled"
+      ],
+      "focus": [
+        ".field:focus",
+        ".bar:focus-within"
+      ]
+    }
+  },
   "representativeVariants": [],
-  "anatomy": [
-    "field.root",
-    "field.label",
-    "field.control",
-    "field.helper",
-    "field.action"
-  ],
+  "anatomy": {
+    "source": "preview/component-input.html",
+    "selectors": [
+      ".field",
+      ".bar",
+      ".bar input",
+      ".dot"
+    ]
+  },
   "structurePatterns": [
     "Use border and surface contrast for state, not bright fills.",
     "Keep helper/error text close to the control."
   ],
   "usageHints": [
     "Use border and surface contrast for state, not bright fills.",
-    "Keep helper/error text close to the control."
+    "Keep helper/error text close to the control.",
+    "Copy component markup from preview/component-input.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "doNotInvent": [],
-  "unknowns": []
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Preview scaffold classes (.label, .preview, .row, .section) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview."
+  ],
+  "tokensConsumed": [
+    "--background",
+    "--border",
+    "--card",
+    "--foreground",
+    "--muted-foreground",
+    "--radius",
+    "--radius-full",
+    "--ring",
+    "--shadow-sm",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-input.html",
+      "classes": [
+        "bar",
+        "disabled",
+        "dot",
+        "field"
+      ]
+    },
+    "componentCssMarker": {
+      "start": "/* @component-css-start */",
+      "end": "/* @component-css-end */"
+    }
+  },
+  "provenance": {
+    "preview": "preview/component-input.html",
+    "source": "preview/component-input.html",
+    "css": {
+      "file": "components.css",
+      "marker": "input"
+    },
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "field.root",
+        "field.label",
+        "field.control",
+        "field.helper",
+        "field.action"
+      ],
+      "variantDimensions": [
+        "state",
+        "leading icon",
+        "helper text"
+      ],
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
+    }
+  },
+  "assetsConsumed": []
 }

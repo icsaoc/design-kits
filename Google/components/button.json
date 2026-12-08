@@ -1,69 +1,231 @@
 {
+  "schemaVersion": 2,
   "slug": "button",
   "name": "Button",
-  "nameEn": "Button",
   "category": "action",
-  "variantCount": 9,
-  "primitiveCount": 3,
-  "variants": {
-    "style": [
-      "primary",
-      "secondary",
-      "ghost"
-    ],
-    "size": [
-      "sm",
-      "md",
-      "lg"
-    ],
-    "state": [
-      "default",
-      "disabled"
-    ]
-  },
-  "variantDimensions": {
-    "style": [
-      "primary",
-      "secondary",
-      "ghost"
-    ],
-    "size": [
-      "sm",
-      "md",
-      "lg"
-    ],
-    "state": [
-      "default",
-      "disabled"
-    ]
-  },
-  "evidence": "AI-inferred based on dashboard product type and source tokens for primary, secondary, border, ring, radius, and shadow.",
-  "anatomy": [
-    "container",
-    "label",
-    "leading icon"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "btn modifier",
+      "root": "btn",
+      "values": [
+        "primary",
+        "secondary",
+        "sm",
+        "ghost",
+        "lg"
+      ],
+      "evidence": "Classes rendered together with .btn in preview/component-button.html and styled in its marker block."
+    }
   ],
+  "coverageMatrix": {
+    "source": "preview/component-button.html",
+    "representativeSelectors": [
+      ".btn",
+      ".btn:focus-visible",
+      ".btn:active",
+      ".primary",
+      ".primary:hover",
+      ".secondary",
+      ".secondary:hover",
+      ".ghost:hover",
+      ".ghost",
+      ".sm",
+      ".lg",
+      ".btn:disabled"
+    ],
+    "cssRuleCount": 12
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "focus-visible",
+      "hover",
+      "pressed"
+    ],
+    "evidence": {
+      "disabled": [
+        ".btn:disabled"
+      ],
+      "focus-visible": [
+        ".btn:focus-visible"
+      ],
+      "hover": [
+        ".primary:hover",
+        ".secondary:hover",
+        ".ghost:hover"
+      ],
+      "pressed": [
+        ".btn:active"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".btn.primary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.secondary",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.sm",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.ghost",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    },
+    {
+      "selector": ".btn.lg",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-button.html",
+    "selectors": [
+      ".btn"
+    ]
+  },
   "structurePatterns": [
     "solid CTA",
     "tonal action",
     "quiet tertiary action"
   ],
-  "childComponents": [
-    "icon"
+  "usageHints": [
+    "Copy component markup from preview/component-button.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
   ],
-  "structures": [
-    {
-      "name": "Primary CTA",
-      "notes": "Filled action using --primary and --primary-foreground."
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, focus-visible, hover, pressed. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .btn are .primary, .secondary, .sm, .ghost, .lg. A modifier outside this list needs its own evidence in the preview (rendered with .btn and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--font-sans",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--radius",
+    "--ring",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-sm"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-button.html",
+      "classes": [
+        "btn",
+        "ghost",
+        "lg",
+        "primary",
+        "secondary",
+        "sm"
+      ]
     },
-    {
-      "name": "Secondary Action",
-      "notes": "Soft surface action using --secondary and --secondary-foreground."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-button.html",
+    "source": "preview/component-button.html",
+    "css": {
+      "file": "components.css",
+      "marker": "button"
     },
-    {
-      "name": "Ghost Action",
-      "notes": "Border-light action for toolbar and table rows."
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "container",
+        "label",
+        "leading icon"
+      ],
+      "variantDimensions": {
+        "style": [
+          "primary",
+          "secondary",
+          "ghost"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "state": [
+          "default",
+          "disabled"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ],
-  "keyInsightSeed": "Actions feel crisp and flat, with color carrying emphasis instead of elevation."
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "nameEn": "Button",
+    "variantCount": 9,
+    "primitiveCount": 3,
+    "variants": {
+      "style": [
+        "primary",
+        "secondary",
+        "ghost"
+      ],
+      "size": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "state": [
+        "default",
+        "disabled"
+      ]
+    },
+    "evidence": "AI-inferred based on dashboard product type and source tokens for primary, secondary, border, ring, radius, and shadow.",
+    "childComponents": [
+      "icon"
+    ],
+    "structures": [
+      {
+        "name": "Primary CTA",
+        "notes": "Filled action using --primary and --primary-foreground."
+      },
+      {
+        "name": "Secondary Action",
+        "notes": "Soft surface action using --secondary and --secondary-foreground."
+      },
+      {
+        "name": "Ghost Action",
+        "notes": "Border-light action for toolbar and table rows."
+      }
+    ],
+    "keyInsightSeed": "Actions feel crisp and flat, with color carrying emphasis instead of elevation."
+  }
 }

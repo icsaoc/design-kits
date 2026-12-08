@@ -1,49 +1,200 @@
 {
+  "schemaVersion": 2,
   "slug": "card",
   "name": "Card",
   "category": "containers",
-  "evidence": "AI-inferred from dashboard preset and source tokens",
-  "anatomy": [
-    "surface",
-    "eyebrow",
-    "title",
-    "supporting text",
-    "meta row"
+  "sourceKind": "preview-contract",
+  "confidence": "medium",
+  "semanticTypeCandidates": [],
+  "variantDimensions": [
+    {
+      "name": "card modifier",
+      "root": "card",
+      "values": [
+        "accent"
+      ],
+      "evidence": "Classes rendered together with .card in preview/component-card.html and styled in its marker block."
+    }
   ],
-  "cssVariables": [
-    "card",
-    "card-foreground",
-    "muted",
-    "muted-foreground",
-    "border",
-    "radius",
-    "shadow-md",
-    "font-sans"
-  ],
-  "variantDimensions": {
-    "tone": [
-      "default",
-      "accent",
-      "quiet"
+  "coverageMatrix": {
+    "source": "preview/component-card.html",
+    "representativeSelectors": [
+      ".card",
+      ".card:hover",
+      ".eyebrow",
+      ".title",
+      ".support",
+      ".meta",
+      ".pill",
+      ".value",
+      ".accent",
+      ".accent .eyebrow",
+      ".accent .support",
+      ".accent .value",
+      ".accent .pill",
+      ".is-disabled",
+      ".is-disabled:hover",
+      ".is-disabled .title",
+      ".is-disabled .value",
+      ".is-disabled .pill"
     ],
-    "elevation": [
-      "flat",
-      "raised",
-      "spotlight"
+    "cssRuleCount": 19
+  },
+  "sizeDeltas": [],
+  "stateCoverage": {
+    "states": [
+      "disabled",
+      "hover"
+    ],
+    "evidence": {
+      "disabled": [
+        ".is-disabled",
+        ".is-disabled:hover",
+        ".is-disabled .title",
+        ".is-disabled .value",
+        ".is-disabled .pill"
+      ],
+      "hover": [
+        ".card:hover",
+        ".is-disabled:hover"
+      ]
+    }
+  },
+  "representativeVariants": [
+    {
+      "selector": ".card.accent",
+      "whySelected": "Modifier rendered in the preview.",
+      "traits": [],
+      "childrenDigest": []
+    }
+  ],
+  "anatomy": {
+    "source": "preview/component-card.html",
+    "selectors": [
+      ".card",
+      ".eyebrow",
+      ".title",
+      ".support",
+      ".meta",
+      ".pill",
+      ".value",
+      ".accent .eyebrow",
+      ".accent .support",
+      ".accent .value",
+      ".accent .pill"
     ]
   },
-  "structures": [
-    {
-      "name": "Default, Raised",
-      "description": "Core insight card with elevated pink-shadow treatment."
+  "structurePatterns": [],
+  "usageHints": [
+    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "Use colors_and_type.css + components.css as the executable rendering contract."
+  ],
+  "doNotInvent": [
+    "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
+    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not treat this inferred JSON as original Figma evidence.",
+    "Rendered states are disabled, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
+    "Modifiers of .card are .accent. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
+    "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
+  ],
+  "unknowns": [
+    "Original design evidence was not available; this contract is derived from the preview.",
+    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+  ],
+  "tokensConsumed": [
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--card",
+    "--card-foreground",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--radius",
+    "--secondary",
+    "--secondary-foreground",
+    "--shadow-lg",
+    "--shadow-md",
+    "--spacing"
+  ],
+  "domAnatomy": {
+    "root": {
+      "tag": "preview-fragment",
+      "source": "preview/component-card.html",
+      "classes": [
+        "accent",
+        "card",
+        "eyebrow",
+        "is-disabled",
+        "meta",
+        "pill",
+        "support",
+        "title",
+        "value"
+      ]
     },
-    {
-      "name": "Accent, Spotlight",
-      "description": "Hero card using accent tint and bold value hierarchy."
+    "componentCssMarker": null
+  },
+  "provenance": {
+    "preview": "preview/component-card.html",
+    "source": "preview/component-card.html",
+    "css": {
+      "file": "components.css",
+      "marker": "card"
     },
-    {
-      "name": "Quiet, Flat",
-      "description": "Low-noise metadata card for secondary content."
+    "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
+    "replaced": {
+      "anatomy": [
+        "surface",
+        "eyebrow",
+        "title",
+        "supporting text",
+        "meta row"
+      ],
+      "variantDimensions": {
+        "tone": [
+          "default",
+          "accent",
+          "quiet"
+        ],
+        "elevation": [
+          "flat",
+          "raised",
+          "spotlight"
+        ]
+      },
+      "reason": "v1.0.0 values not rendered by the preview; kept for traceability only."
     }
-  ]
+  },
+  "assetsConsumed": [],
+  "legacy": {
+    "_note": "v1.0.0 fields outside the canonical schema: descriptive only, not contract.",
+    "evidence": "AI-inferred from dashboard preset and source tokens",
+    "cssVariables": [
+      "card",
+      "card-foreground",
+      "muted",
+      "muted-foreground",
+      "border",
+      "radius",
+      "shadow-md",
+      "font-sans"
+    ],
+    "structures": [
+      {
+        "name": "Default, Raised",
+        "description": "Core insight card with elevated pink-shadow treatment."
+      },
+      {
+        "name": "Accent, Spotlight",
+        "description": "Hero card using accent tint and bold value hierarchy."
+      },
+      {
+        "name": "Quiet, Flat",
+        "description": "Low-noise metadata card for secondary content."
+      }
+    ]
+  }
 }
