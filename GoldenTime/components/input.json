@@ -99,12 +99,12 @@
   },
   "structurePatterns": [],
   "usageHints": [
-    "Copy component markup from preview/component-input.html; keep page/demo-only styles outside shared component CSS.",
-    "Use colors_and_type.css + components.css as the executable rendering contract."
+    "[gen:copy-markup] Copy component markup from preview/component-input.html; keep page/demo-only styles outside shared component CSS.",
+    "[gen:rendering-contract] Use colors_and_type.css for tokens. This kit has no components.css: the component CSS is the <style> block of preview/component-input.html, so copy it together with the markup."
   ],
   "doNotInvent": [
     "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
-    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not add visual states or component parts not present in the preview.",
     "Do not treat this inferred JSON as original Figma evidence.",
     "Rendered states are error. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
     "Modifiers of .input-preview are .validated-focus, .focused. A modifier outside this list needs its own evidence in the preview (rendered with .input-preview and styled in CSS) before it is used.",
@@ -113,15 +113,15 @@
     "Preview scaffold classes (.anatomy-note, .anatomy-stack, .annotation, .card, .card-header, .dashboard-bar, .dashboard-kpis, .dashboard-preview, .eyebrow, .footer-note, .guidelines, .hero, .kpi, .lede, .meta, .muted, .page, .panel, .pill, .section-grid, .shell, .spec-card, .state-grid, .story, .token, .token-grid, .token-list, .usage-grid, .variant-grid) are page chrome, not part of this component."
   ],
   "unknowns": [
-    "Original design evidence was not available; this contract is derived from the preview.",
-    "Preview has no @component-css markers; the whole <style> block minus scaffold was used.",
-    "Wrapper class .disabled sits on preview chrome (section.spec-card.disabled) and styles the component from outside through .disabled .field, .disabled input; it is not a property of the component, so copying the component alone does not carry it.",
-    "Wrapper class .filled sits on preview chrome (section.spec-card.filled) and styles the component from outside through .filled .field; it is not a property of the component, so copying the component alone does not carry it.",
-    "Wrapper class .hovered sits on preview chrome (section.spec-card.hovered) and styles the component from outside through .hovered .field; it is not a property of the component, so copying the component alone does not carry it.",
-    "Wrapper class .invalid sits on preview chrome (section.spec-card.invalid) and styles the component from outside through .invalid .field; it is not a property of the component, so copying the component alone does not carry it.",
-    "Wrapper class .quiet sits on preview chrome (section.spec-card.quiet) and styles the component from outside through .quiet .field; it is not a property of the component, so copying the component alone does not carry it.",
-    "Wrapper class .readonly sits on preview chrome (section.spec-card.readonly) and styles the component from outside through .readonly .field, .readonly input; it is not a property of the component, so copying the component alone does not carry it.",
-    "CSS rules for classes or elements the preview does not render were left out of the contract: .validated-error .field (not in markup: .validated-error)."
+    "[gen:derived-from-preview] Original design evidence was not available; this contract is derived from the preview.",
+    "[gen:no-markers] Preview has no @component-css markers; the whole <style> block minus scaffold was used.",
+    "[gen:wrapper-state:disabled] Wrapper class .disabled sits on preview chrome (section.spec-card.disabled) and styles the component from outside through .disabled .field, .disabled input; it is not a property of the component, so copying the component alone does not carry it.",
+    "[gen:wrapper-state:filled] Wrapper class .filled sits on preview chrome (section.spec-card.filled) and styles the component from outside through .filled .field; it is not a property of the component, so copying the component alone does not carry it.",
+    "[gen:wrapper-state:hovered] Wrapper class .hovered sits on preview chrome (section.spec-card.hovered) and styles the component from outside through .hovered .field; it is not a property of the component, so copying the component alone does not carry it.",
+    "[gen:wrapper-state:invalid] Wrapper class .invalid sits on preview chrome (section.spec-card.invalid) and styles the component from outside through .invalid .field; it is not a property of the component, so copying the component alone does not carry it.",
+    "[gen:wrapper-state:quiet] Wrapper class .quiet sits on preview chrome (section.spec-card.quiet) and styles the component from outside through .quiet .field; it is not a property of the component, so copying the component alone does not carry it.",
+    "[gen:wrapper-state:readonly] Wrapper class .readonly sits on preview chrome (section.spec-card.readonly) and styles the component from outside through .readonly .field, .readonly input; it is not a property of the component, so copying the component alone does not carry it.",
+    "[gen:dead-rules] CSS rules for classes or elements the preview does not render were left out of the contract: .validated-error .field (not in markup: .validated-error)."
   ],
   "tokensConsumed": [
     "--accent-foreground",
@@ -162,8 +162,8 @@
     "preview": "preview/component-input.html",
     "source": "preview/component-input.html",
     "css": {
-      "file": "components.css",
-      "marker": "input"
+      "file": "preview/component-input.html",
+      "marker": null
     },
     "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
     "replaced": {

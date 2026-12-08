@@ -118,8 +118,8 @@
   },
   "structurePatterns": [],
   "usageHints": [
-    "Copy component markup from preview/component-data-table.html; keep page/demo-only styles outside shared component CSS.",
-    "Use colors_and_type.css + components.css as the executable rendering contract."
+    "[gen:copy-markup] Copy component markup from preview/component-data-table.html; keep page/demo-only styles outside shared component CSS.",
+    "[gen:rendering-contract] Use colors_and_type.css + components.css as the executable rendering contract."
   ],
   "doNotInvent": [
     "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
@@ -129,7 +129,7 @@
     "Modifiers of .status-chip are .run, .ok, .wait. A modifier outside this list needs its own evidence in the preview (rendered with .status-chip and styled in CSS) before it is used."
   ],
   "unknowns": [
-    "Original design evidence was not available; this contract is derived from the preview."
+    "[gen:derived-from-preview] Original design evidence was not available; this contract is derived from the preview."
   ],
   "tokensConsumed": [
     "--accent",

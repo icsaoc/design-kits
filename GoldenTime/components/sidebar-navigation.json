@@ -148,12 +148,12 @@
   },
   "structurePatterns": [],
   "usageHints": [
-    "Copy component markup from preview/component-sidebar-navigation.html; keep page/demo-only styles outside shared component CSS.",
-    "Use colors_and_type.css + components.css as the executable rendering contract."
+    "[gen:copy-markup] Copy component markup from preview/component-sidebar-navigation.html; keep page/demo-only styles outside shared component CSS.",
+    "[gen:rendering-contract] Use colors_and_type.css for tokens. This kit has no components.css: the component CSS is the <style> block of preview/component-sidebar-navigation.html, so copy it together with the markup."
   ],
   "doNotInvent": [
     "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
-    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not add visual states or component parts not present in the preview.",
     "Do not treat this inferred JSON as original Figma evidence.",
     "Rendered states are active. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
     "Modifiers of .sidebar-demo are .compact. A modifier outside this list needs its own evidence in the preview (rendered with .sidebar-demo and styled in CSS) before it is used.",
@@ -163,9 +163,9 @@
     "Preview scaffold classes (.anatomy-demo, .anatomy-grid, .anatomy-note, .anatomy-pane, .annotation, .card, .card-header, .content-card, .content-grid, .content-head, .content-kpis, .content-list, .content-pane, .dashboard-bar, .dashboard-frame, .dashboard-preview, .eyebrow, .footer-note, .guidelines, .hero, .kpi, .lede, .meta, .mini-card, .mini-pane, .mini-preview, .muted, .page, .panel, .pill, .section-grid, .shell, .spec-card, .state-body, .state-grid, .state-mini, .story, .token, .token-grid, .token-list, .usage-grid, .variant-grid) are page chrome, not part of this component."
   ],
   "unknowns": [
-    "Original design evidence was not available; this contract is derived from the preview.",
-    "Preview has no @component-css markers; the whole <style> block minus scaffold was used.",
-    "CSS rules for classes or elements the preview does not render were left out of the contract: .anatomy-callout (not in markup: .anatomy-callout). Tokens used only by those rules were left out of tokensConsumed: --border, --card."
+    "[gen:derived-from-preview] Original design evidence was not available; this contract is derived from the preview.",
+    "[gen:no-markers] Preview has no @component-css markers; the whole <style> block minus scaffold was used.",
+    "[gen:dead-rules] CSS rules for classes or elements the preview does not render were left out of the contract: .anatomy-callout (not in markup: .anatomy-callout). Tokens used only by those rules were left out of tokensConsumed: --border, --card."
   ],
   "tokensConsumed": [
     "--radius",
@@ -218,8 +218,8 @@
     "preview": "preview/component-sidebar-navigation.html",
     "source": "preview/component-sidebar-navigation.html",
     "css": {
-      "file": "components.css",
-      "marker": "sidebar-navigation"
+      "file": "preview/component-sidebar-navigation.html",
+      "marker": null
     },
     "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
     "replaced": {

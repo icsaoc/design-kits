@@ -88,20 +88,20 @@
   },
   "structurePatterns": [],
   "usageHints": [
-    "Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
-    "Use colors_and_type.css + components.css as the executable rendering contract."
+    "[gen:copy-markup] Copy component markup from preview/component-card.html; keep page/demo-only styles outside shared component CSS.",
+    "[gen:rendering-contract] Use colors_and_type.css for tokens. This kit has no components.css: the component CSS is the <style> block of preview/component-card.html, so copy it together with the markup."
   ],
   "doNotInvent": [
     "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
-    "Do not add visual states or component parts not present in the preview or components.css.",
+    "Do not add visual states or component parts not present in the preview.",
     "Do not treat this inferred JSON as original Figma evidence.",
     "Rendered states are disabled, focus, hover. A state outside this list needs its own evidence in the preview (attribute, pseudo-class, or canonical class name) before it is used.",
     "Modifiers of .card are .accented, .compact, .muted. A modifier outside this list needs its own evidence in the preview (rendered with .card and styled in CSS) before it is used.",
     "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
   ],
   "unknowns": [
-    "Original design evidence was not available; this contract is derived from the preview.",
-    "Preview has no @component-css markers; the whole <style> block minus scaffold was used."
+    "[gen:derived-from-preview] Original design evidence was not available; this contract is derived from the preview.",
+    "[gen:no-markers] Preview has no @component-css markers; the whole <style> block minus scaffold was used."
   ],
   "tokensConsumed": [
     "--accent",
@@ -142,8 +142,8 @@
     "preview": "preview/component-card.html",
     "source": "preview/component-card.html",
     "css": {
-      "file": "components.css",
-      "marker": "card"
+      "file": "preview/component-card.html",
+      "marker": null
     },
     "contractBasis": "Derived by tools/extract-contract.py from the preview marker block and rendered markup; original design evidence was not available.",
     "replaced": {

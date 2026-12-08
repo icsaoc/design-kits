@@ -101,8 +101,8 @@
   "usageHints": [
     "Preserve high-contrast headline scale.",
     "Use red/cyan accent spans sparingly inside large type.",
-    "Copy component markup from preview/component-editorial-cover.html; keep page/demo-only styles outside shared component CSS.",
-    "Use colors_and_type.css + components.css as the executable rendering contract."
+    "[gen:copy-markup] Copy component markup from preview/component-editorial-cover.html; keep page/demo-only styles outside shared component CSS.",
+    "[gen:rendering-contract] Use colors_and_type.css + components.css as the executable rendering contract."
   ],
   "doNotInvent": [
     "Do not add variants or states that are absent from the preview marker block without updating the component contract.",
@@ -113,7 +113,7 @@
     "Preview scaffold classes (.divider, .label, .row) are page chrome, not part of this component."
   ],
   "unknowns": [
-    "Original design evidence was not available; this contract is derived from the preview."
+    "[gen:derived-from-preview] Original design evidence was not available; this contract is derived from the preview."
   ],
   "tokensConsumed": [
     "--card",

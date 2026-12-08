@@ -41,9 +41,11 @@ read are the public interface.
 
 - README rebuilt on the XAOC README Kit v1.2.1: local SVG badges instead of shields.io, collection
   totals in the Overview text, and the same brand disclaimer and trademark terms.
-- `extract-contract.py` no longer points to `components.css` in kits that do not ship one
-  (21th, Barbie, GoldenTime, Google, MotionFit, Nerv). There, the contract names the preview's
-  `<style>` block as the component CSS.
+- Contracts in kits that do not ship `components.css` (21th, Barbie, GoldenTime, Google, MotionFit,
+  Nerv) no longer point to it. They name the preview's `<style>` block as the component CSS.
+- Generated lines in `usageHints`, `unknowns` and `structurePatterns` carry a `[gen:<id>]` marker, so a
+  regenerated contract replaces its own notes instead of stacking a reworded copy. Text without a
+  marker is original and is kept.
 
 ### Fixed
 
@@ -55,11 +57,6 @@ read are the public interface.
 - Volcengine `README.md` no longer tells agents to read `snippets/sidenav-icons.json`, which never
   shipped. The icons are inline in the sidenav preview, as `library-consumption.json` already said.
   The file tree lists all eight UI kit pages.
-
-### Known issues
-
-- Contracts in 21th, Barbie, GoldenTime, Google, MotionFit and Nerv still name `components.css`, which
-  those kits do not ship. The extractor fix above applies when the contracts are next regenerated.
 
 ## 1.0.0
 
