@@ -467,6 +467,10 @@ def extract(kit_dir, slug, prev, scaffold):
     assets = sorted(set(re.findall(r"(assets/[\w./-]+\.(?:svg|png|jpg|webp))", prev.html)))
 
     dni = list(FIXED_DO_NOT_INVENT)
+    # Six kits ship no shared components.css: their component CSS lives only in each preview.
+    has_components_css = os.path.isfile(os.path.join(kit_dir, "components.css"))
+    if not has_components_css:
+        dni[1] = "Do not add visual states or component parts not present in the preview."
     shaped = sorted(c for c in markup if STATE_SHAPED.match(c))
     # "Underived" means: no evidence selector proves it, not merely "missing from the vocabulary"
     # (a vocabulary class like .is-open with no CSS rule is still unproven).
@@ -531,6 +535,7 @@ def extract(kit_dir, slug, prev, scaffold):
         "markupClasses": sorted(markup),
         "doNotInvent": dni,
         "hasMarkers": prev.has_markers,
+        "componentsCss": has_components_css,
         "linkedCss": prev.linked,
         "underivedStateClasses": underived,
         "wrapperStates": [(c, sorted({n.tag + "." + ".".join(n.classes) for n in carriers[c]}),
@@ -613,7 +618,10 @@ def build(old, slug, x):
                             for k in ("unknowns", "usageHints", "structurePatterns") for l in old.get(k) or [])
     hints = merge_generated(old.get("usageHints"), [
         ("copy-markup", f"Copy component markup from {x['source']}; keep page/demo-only styles outside shared component CSS."),
-        ("rendering-contract", "Use colors_and_type.css + components.css as the executable rendering contract."),
+        ("rendering-contract", "Use colors_and_type.css + components.css as the executable rendering contract."
+         if x["componentsCss"] else
+         f"Use colors_and_type.css for tokens. This kit has no components.css: the component CSS is the "
+         f"<style> block of {x['source']}, so copy it together with the markup."),
     ], ours)
     notes = [("derived-from-preview", "Original design evidence was not available; this contract is derived from the preview.")]
     if not x["hasMarkers"]:
@@ -648,7 +656,8 @@ def build(old, slug, x):
     provenance = {
         "preview": x["source"],
         "source": x["source"],
-        "css": {"file": "components.css", "marker": slug},
+        "css": {"file": "components.css", "marker": slug} if x["componentsCss"]
+               else {"file": x["source"], "marker": slug if x["hasMarkers"] else None},
         "contractBasis": f"Derived by {TOOL} from the preview marker block and rendered markup; original design evidence was not available.",
     }
     if replaced:

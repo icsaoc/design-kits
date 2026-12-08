@@ -1,6 +1,6 @@
 ---
 name: "tiktok-design"
-description: "Use this skill to generate well-branded interfaces and assets for TikTok — a social video platform. Invoke it by scene (mobile feed / web discovery / editorial) or by reusing the bundled UI kit and components. All UI kit and component output is built on the icons in `/icons` and the tokens in `colors_and_type.css`."
+description: "Use this skill to generate well-branded interfaces and assets for TikTok — a social video platform. Invoke it by scene (mobile feed / web discovery / editorial) or by reusing the bundled UI kit and components. All UI kit and component output is built on the Phosphor fill icons mirrored in `assets/icons/` and the tokens in `colors_and_type.css`."
 ---
 
 # TikTok Design Skill
@@ -10,7 +10,7 @@ Generate UI and assets that stay recognizably TikTok. There are two ways to use 
 1. **By scene** — pick a scene archetype below and follow its surface, layout, and component recipe.
 2. **By UI kit / components** — reuse the bundled previews, component specs, and full app kit directly.
 
-Both paths are **token-first** and **icon-first**: every color, type, spacing, and radius decision must trace back to `colors_and_type.css`, and every glyph must come from `/icons`. Never hardcode a hex value or invent an icon when a token or asset already exists.
+Both paths are **token-first** and **icon-first**: every color, type, spacing, and radius decision must trace back to `colors_and_type.css`, and every glyph must come from the kit's Phosphor set (`assets/icons/`). Never hardcode a hex value or invent an icon when a token or asset already exists.
 
 If the user invokes this skill without other guidance, ask what they want to design, clarify the scene (mobile feed / web / editorial) and platform, then act like an expert product designer who outputs static HTML artifacts or production code.
 
@@ -29,13 +29,13 @@ Whenever this design theme/skill is used, **default to mobile output**: unless t
 | :-- | :-- | :-- |
 | Color & type tokens | `colors_and_type.css` | Single source of truth for color, typography, semantic surfaces, and type metrics. `:root` = light, `.dark` = dark. |
 | Token JSON | `css.json` | Programmatic mirror of the same token names. |
-| Icon library | `/icons/*.svg` | 40 line icons, `stroke="currentColor"`, 2px stroke. The only icon source — do not substitute. |
+| Icon library | `assets/icons/*.svg` | 12 Phosphor fill icons, `fill="currentColor"`. Previews load them as `ph:<name>-fill` through Iconify. The only icon source — do not substitute. |
 | Component index | `components/index.json` | Component registry plus cross-component surface / type / motion / icon / content patterns. |
 | Component specs | `components/*.json` | Per-component structure, sizing, and content rules. |
 | Previews | `preview/component-*.html` | One rendered HTML preview per component. |
 | App UI kit | `ui_kits/app/index.html` | Full click-through app reference for layout, density, and content tone. |
 
-> **How UI kit and components consume the foundation:** every preview and the app kit link `colors_and_type.css` for color/type and pull glyphs from `/icons`. When you reuse or extend them, keep that wiring — change a brand color by editing the token in `colors_and_type.css`, and swap an icon by referencing a different file in `/icons`.
+> **How UI kit and components consume the foundation:** every preview and the app kit link `colors_and_type.css` for color/type and pull Phosphor glyphs (`ph:<name>-fill`, mirrored in `assets/icons/`). When you reuse or extend them, keep that wiring — change a brand color by editing the token in `colors_and_type.css`, and swap an icon by choosing a different Phosphor name.
 
 ## Use by scene
 
@@ -54,18 +54,18 @@ Scene rules:
 
 ## Use by UI kit / components
 
-Six documented components, each backed by a JSON spec and an HTML preview, all built on `/icons` + `colors_and_type.css`:
+Six documented components, each backed by a JSON spec and an HTML preview, all built on `assets/icons/` + `colors_and_type.css`:
 
-| Component | Spec | Preview | Icons used (from `/icons`) |
+| Component | Spec | Preview | Icons used (`ph:<name>-fill`) |
 | :-- | :-- | :-- | :-- |
 | Mobile Top Tab | `components/top-tab.json` | `preview/component-top-tab.html` | none (text-only tabs + 1px underline) |
-| Mobile Right Rail | `components/right-rail.json` | `preview/component-right-rail.html` | `heart`, `message-circle-more`, `star`, `send-horizontal`, `user` |
+| Mobile Right Rail | `components/right-rail.json` | `preview/component-right-rail.html` | `heart`, `chat-circle`, `bookmark-simple`, `share-fat`, `music-notes`, `plus` (bold) |
 | Mobile Bottom Info | `components/bottom-info.json` | `preview/component-bottom-info.html` | none (caption + hashtag color + audio marquee) |
-| Mobile Bottom Nav | `components/bottom-nav.json` | `preview/component-bottom-nav.html` | `house`, `circle-play`, `message-circle-more`, `user` + publish key |
-| Web Video Card | `components/video-card.json` | `preview/component-video-card.html` | `circle-play`, `heart` |
+| Mobile Bottom Nav | `components/bottom-nav.json` | `preview/component-bottom-nav.html` | `house`, `compass`, `chat-circle`, `user` + publish key (`plus`, bold) |
+| Web Video Card | `components/video-card.json` | `preview/component-video-card.html` | `play` |
 | Editorial Mag Cover | `components/editorial-cover.json` | `preview/component-editorial-cover.html` | minimal / none |
 
-To reuse: copy the preview markup, keep `<link rel="stylesheet" href="../colors_and_type.css">`, inline icons from `/icons` (or load equivalents), and preserve the documented sizing/rhythm. The signature publish button (white fill, black `+`, red-cyan ±3px offset) and text-only top tabs must not be replaced with gradients.
+To reuse: copy the preview markup, keep `<link rel="stylesheet" href="../colors_and_type.css">`, keep the Iconify script and `ph:<name>-fill` icons (or inline the matching file from `assets/icons/`), and preserve the documented sizing/rhythm. The signature publish button (white fill, black `+`, red-cyan ±3px offset) and text-only top tabs must not be replaced with gradients.
 
 ## Essentials at a glance
 
@@ -77,6 +77,6 @@ To reuse: copy the preview markup, keep `<link rel="stylesheet" href="../colors_
 - Type led by `--font-display` / `--font-sans` (Inter + TikTok fallbacks); display uses `--display-size` with `--display-letter-spacing: -0.02em`; body `--body-size` `14-15`, `--body-line-height` `1.6`.
 - Editorial contrast from sparing `--font-serif` italic + `--font-mono` metadata; kicker `--kicker-size` `11`, uppercase, `--kicker-letter-spacing` `0.14em`.
 - Spacing 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64; radius 2 / 6 / 8 / 12 + pill only when needed.
-- Icons: `/icons/*.svg`, line style, 2px stroke, `stroke="currentColor"`; size by use (inline 14-16, nav 20-24, action rail 28-32).
+- Icons: `assets/icons/*.svg`, Phosphor fill style, `fill="currentColor"`; size by use (inline 14-16, nav 20-24, action rail 28-32).
 - Motion vocabulary: marquee, heart pulse, disc spin, tab underline, chip swap; animate opacity/transform only, ≤3 visible animations per screen.
 - Voice: real handles, captions, hashtags, counts, audio strings — never lorem ipsum or generic placeholder copy.

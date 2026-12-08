@@ -18,13 +18,13 @@ The system is purpose-built for immersive mobile feed UI, lightweight web discov
 ## What this design system covers
 
 - **Foundations** — source token names such as `--tk-red`, `--tk-cyan`, `--video-bg`, `--font-display`, and `--font-sans`, plus semantic aliases like `--primary` and `--secondary`. All live in `colors_and_type.css` (`:root` = light, `.dark` = dark) and are mirrored in `css.json`.
-- **Icons** — 40 line SVGs in `/icons` (`stroke="currentColor"`, 2px stroke). This is the single icon source; the UI kit and components inline from here.
+- **Icons** — 12 Phosphor fill glyphs in `assets/icons/` (`fill="currentColor"`, 256×256 viewBox). Previews and the UI kit render the same glyphs through Iconify (`ph:<name>-fill`); the local files are the offline copy.
 - **Components** — 6 documented patterns spanning mobile navigation, action rails, content stacks, web video cards, and editorial covers
 - **Sample previews & UI kit** — 6 preview files in `preview/` and one interactive app prototype in `ui_kits/app/index.html`
 
 ### How to consume it
 
-This system can be used two ways, both built on the same foundation (`/icons` + `colors_and_type.css`):
+This system can be used two ways, both built on the same foundation (`assets/icons/` + `colors_and_type.css`):
 
 1. **By scene** — pick a scene archetype and follow its surface + component recipe.
 2. **By UI kit / components** — reuse the previews, component specs, and full app kit.
@@ -35,7 +35,7 @@ This system can be used two ways, both built on the same foundation (`/icons` + 
 | **Web discovery** | `--background` (`#FAFAFA` / `#0B0B10`) | Web Video Card + sidebar + trending rail | `preview/component-video-card.html` |
 | **Editorial** | black-on-white / white-on-black | Editorial Mag Cover | `preview/component-editorial-cover.html` |
 
-Every preview links `colors_and_type.css` for color/type and pulls glyphs from `/icons`. To restyle the brand, edit the token in `colors_and_type.css`; to change an icon, reference a different file in `/icons`.
+Every preview links `colors_and_type.css` for color/type and pulls Phosphor glyphs (`ph:<name>-fill`, mirrored in `assets/icons/`). To restyle the brand, edit the token in `colors_and_type.css`; to change an icon, swap the Phosphor name.
 
 ## CONTENT FUNDAMENTALS
 
@@ -114,7 +114,7 @@ There is no exported shadow token family in `css.json`, and the design language 
 
 ### Iconography
 
-- Icons ship as 40 line SVGs in `/icons` (e.g. `heart.svg`, `house.svg`, `circle-play.svg`, `user.svg`, `message-circle-more.svg`, `send-horizontal.svg`, `star.svg`), each with a 2px stroke and `stroke="currentColor"` so they inherit color from context.
+- Icons ship as 12 Phosphor fill glyphs in `assets/icons/` (`heart.svg`, `house.svg`, `play.svg`, `user.svg`, `chat-circle.svg`, `share-fat.svg`, `bookmark-simple.svg`, `compass.svg`, `music-notes.svg`, `plus.svg`, `arrow-left.svg`, `gear.svg`), each with `fill="currentColor"` so they inherit color from context.
 - The UI kit and component previews inline glyphs from this folder; do not substitute a different icon set or use textual stand-ins.
 - Size by use: inline 14-16, navigation 20-24, action rail 28-32, hero 40+.
 - Red is reserved for the heart/like emphasis, not for decorating every actionable icon.
@@ -134,7 +134,7 @@ There is no exported shadow token family in `css.json`, and the design language 
 - `README.md` — this document
 - `colors_and_type.css` — combined CSS variables for color, typography, semantic surfaces, and descriptive type metrics
 - `css.json` — programmatic token export for colors, font families, and semantic roles
-- `icons/` — 40 line SVG icons (`stroke="currentColor"`) used by the UI kit and components
+- `assets/icons/` — 12 Phosphor fill SVG icons (`fill="currentColor"`), the offline copy of the glyphs the UI kit and components load through Iconify
 - `components/index.json` — component registry plus cross-component patterns
 - `components/*.json` — six per-component analysis files
 - `preview/` — six HTML previews for component inspection
@@ -147,5 +147,5 @@ There is no exported shadow token family in `css.json`, and the design language 
 3. **Source token naming is preserved intentionally.** `--tk-red`, `--tk-cyan`, and `--video-bg` should remain the preferred documentation names for brand identity, even though `--primary` and `--secondary` exist as semantic aliases.
 4. **Radius, spacing, and several size tokens remain partly descriptive rather than fully atomic.** The canonical spacing rhythm (`4, 8, 12, 16, 24, 32, 48, 64`) and radius logic (`2, 6, 8, 12, pill`) come from the structured summary; reusable CSS radius tokens are now available in `colors_and_type.css`, with `shell` constrained to UI kit framing.
 5. **Typography sizes and weights include range values.** Tokens such as `600-700`, `28-32`, `18-20`, and `14-15` are preserved as written instead of being falsely normalized into single hard values.
-6. **Icons are line-style SVGs in `/icons`.** The library ships 40 glyphs with `stroke="currentColor"` and a 2px stroke; the UI kit and previews inline real SVGs from this folder rather than textual stand-ins.
+6. **Icons are Phosphor fill glyphs.** The kit ships 12 of them in `assets/icons/` with `fill="currentColor"`; the UI kit and previews load the same glyphs through Iconify (`ph:<name>-fill`), so they need network access.
 7. **No foundation shadow token set is exported.** Elevation behavior is therefore documented from the generated artifacts as a border-first, shadow-minimal system instead of a multi-level shadow scale.

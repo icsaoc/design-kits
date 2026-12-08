@@ -397,7 +397,7 @@ The script drives a headless Chromium-based browser (Edge or Chrome), captures e
 1440×900, and writes 720×450 PNGs into `.github/screenshots/`. It needs Python with Pillow for the resize
 step; set `BROWSER_BIN` if your browser is not in a standard location.
 
-Three read-only checks keep the kits and this README honest. They need Python 3 and nothing else, and
+Two read-only checks keep the kits and this README honest. They need Python 3 and nothing else, and
 CI runs them on every push:
 
 ```bash
@@ -409,7 +409,7 @@ python tools/audit-contracts.py
   on disk. It exits 1 on any FAIL; WARN lines report known debt.
 - `audit-contracts.py` checks every `components/<slug>.json` contract against the preview it describes.
   Pass `--baseline <path-to-v1.0.0-tree>` to also prove that no v1.0.0 value was dropped.
-- `extract-contract.py <Kit>` regenerates a kit's contracts from its previews. It writes only with
+- `extract-contract.py <Kit>` is the generator, not a check: it regenerates a kit's contracts from its previews. It writes only with
   `--write`, and only for kits whose preview chrome is declared in `tools/contract-scaffold.json`.
 
 ## Notes
